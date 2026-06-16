@@ -1,0 +1,40 @@
+{
+  "sample": {
+    "transactions": 100000,
+    "accountsRepresented": 18613,
+    "channelsObserved": 35,
+    "dateRange": {
+      "start": "2020-07-01T08:05:55",
+      "end": "2025-06-29T21:15:00"
+    }
+  },
+  "personaCounts": {
+    "College Student": 3,
+    "Salaried Professional": 3,
+    "Pensioner / Senior Citizen": 3,
+    "Small Business Owner": 3
+  },
+  "journeys": {
+    "payment": 24,
+    "recovery": 12,
+    "onboarding": 12
+  },
+  "headlineMetrics": [
+    {
+      "label": "Transactions modeled",
+      "value": "100,000"
+    },
+    {
+      "label": "Digital twins ready",
+      "value": "12"
+    },
+    {
+      "label": "Recurring obligations traced",
+      "value": "49"
+    },
+    {
+      "label": "Risk events staged",
+      "value": "48"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "college-student",
+    "label": "College Student",
+    "story": "High-frequency, low-ticket UPI behavior with flexible timing and light obligations.",
+    "palette": "#00d4ff",
+    "sampleSize": 3,
+    "avgAge": 22.0,
+    "typicalAmountBand": {
+      "p50": 500.0,
+      "p75": 750.0,
+      "p90": 900.0
+    },
+    "preferredChannels": {
+      "upi": 0.81,
+      "transfer": 0.09,
+      "recurring": 0.02
+    },
+    "expectedPatterns": {
+      "salaryMonths": 1.7,
+      "emiMonths": 1.0,
+      "pensionMonths": 1.7
+    },
+    "deviceTolerance": "medium",
+    "recoverySensitivity": "high",
+    "stepUpThreshold": 52
+  },
+  {
+    "id": "salaried-professional",
+    "label": "Salaried Professional",
+    "story": "Salary-driven monthly rhythm with EMI, bill-pay, and stable device habits.",
+    "palette": "#00ff88",
+    "sampleSize": 3,
+    "avgAge": 28.0,
+    "typicalAmountBand": {
+      "p50": 1000.0,
+      "p75": 1690.85,
+      "p90": 2105.35
+    },
+    "preferredChannels": {
+      "upi": 0.74,
+      "transfer": 0.12,
+      "recurring": 0.04
+    },
+    "expectedPatterns": {
+      "salaryMonths": 2.3,
+      "emiMonths": 1.3,
+      "pensionMonths": 2.7
+    },
+    "deviceTolerance": "medium",
+    "recoverySensitivity": "medium",
+    "stepUpThreshold": 58
+  },
+  {
+    "id": "pensioner-senior",
+    "label": "Pensioner / Senior Citizen",
+    "story": "Predictable monthly inflows, conservative transaction amounts, and low channel diversity.",
+    "palette": "#ffb020",
+    "sampleSize": 3,
+    "avgAge": 40.0,
+    "typicalAmountBand": {
+      "p50": 902.32,
+      "p75": 976.16,
+      "p90": 1020.46
+    },
+    "preferredChannels": {
+      "upi": 0.72,
+      "transfer": 0.13,
+      "recurring": 0.02
+    },
+    "expectedPatterns": {
+      "salaryMonths": 7.0,
+      "emiMonths": 2.0,
+      "pensionMonths": 10.7
+    },
+    "deviceTolerance": "low",
+    "recoverySensitivity": "very-high",
+    "stepUpThreshold": 46
+  },
+  {
+    "id": "small-business-owner",
+    "label": "Small Business Owner",
+    "story": "Higher transfer usage, broad counterparty network, and working-capital movement patterns.",
+    "palette": "#7c3aed",
+    "sampleSize": 3,
+    "avgAge": 42.3,
+    "typicalAmountBand": {
+      "p50": 400.0,
+      "p75": 2700.0,
+      "p90": 4080.0
+    },
+    "preferredChannels": {
+      "upi": 0.71,
+      "transfer": 0.15,
+      "recurring": 0.02
+    },
+    "expectedPatterns": {
+      "salaryMonths": 1.3,
+      "emiMonths": 0.3,
+      "pensionMonths": 1.7
+    },
+    "deviceTolerance": "medium",
+    "recoverySensitivity": "high",
+    "stepUpThreshold": 62
+  }
+]

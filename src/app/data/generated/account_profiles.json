@@ -1,0 +1,230 @@
+[
+  {
+    "accountId": "ACCT_043069",
+    "customerId": "CUST_042948",
+    "personaId": "college-student",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 72937.41,
+    "monthlyAvgBalance": 74157.85,
+    "dailyAvgBalance": 86696.74,
+    "channelMix": {
+      "upi": 0.76,
+      "transfer": 0.16,
+      "recurring": 0.03
+    },
+    "counterpartyDiversity": 0.04,
+    "burstRatio": 2.03,
+    "medianDebit": 835.52,
+    "maxDebit": 127600.0
+  },
+  {
+    "accountId": "ACCT_073913",
+    "customerId": "CUST_073696",
+    "personaId": "college-student",
+    "accountStatus": "active",
+    "productFamily": "O",
+    "avgBalance": 2407460.62,
+    "monthlyAvgBalance": 2697969.92,
+    "dailyAvgBalance": 2086275.0,
+    "channelMix": {
+      "upi": 0.75,
+      "transfer": 0.09,
+      "recurring": 0.04
+    },
+    "counterpartyDiversity": 0.36,
+    "burstRatio": 1.0,
+    "medianDebit": 323.97,
+    "maxDebit": 32317.16
+  },
+  {
+    "accountId": "ACCT_180783",
+    "customerId": "CUST_180244",
+    "personaId": "college-student",
+    "accountStatus": "active",
+    "productFamily": "O",
+    "avgBalance": 0.0,
+    "monthlyAvgBalance": 0.0,
+    "dailyAvgBalance": 0.0,
+    "channelMix": {
+      "upi": 0.9,
+      "transfer": 0.02,
+      "recurring": 0.0
+    },
+    "counterpartyDiversity": 0.42,
+    "burstRatio": 1.92,
+    "medianDebit": 1411.36,
+    "maxDebit": 46900.0
+  },
+  {
+    "accountId": "ACCT_123753",
+    "customerId": "CUST_123385",
+    "personaId": "salaried-professional",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 17503.47,
+    "monthlyAvgBalance": 16206.96,
+    "dailyAvgBalance": 22239.94,
+    "channelMix": {
+      "upi": 0.63,
+      "transfer": 0.21,
+      "recurring": 0.02
+    },
+    "counterpartyDiversity": 0.49,
+    "burstRatio": 1.86,
+    "medianDebit": 2381.69,
+    "maxDebit": 44500.0
+  },
+  {
+    "accountId": "ACCT_045284",
+    "customerId": "CUST_045155",
+    "personaId": "salaried-professional",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 73930.36,
+    "monthlyAvgBalance": 66502.14,
+    "dailyAvgBalance": 103675.3,
+    "channelMix": {
+      "upi": 0.85,
+      "transfer": 0.1,
+      "recurring": 0.03
+    },
+    "counterpartyDiversity": 0.26,
+    "burstRatio": 1.0,
+    "medianDebit": 287.63,
+    "maxDebit": 18900.0
+  },
+  {
+    "accountId": "ACCT_197274",
+    "customerId": "CUST_196682",
+    "personaId": "salaried-professional",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 1211.73,
+    "monthlyAvgBalance": 1079.13,
+    "dailyAvgBalance": 1290.15,
+    "channelMix": {
+      "upi": 0.76,
+      "transfer": 0.06,
+      "recurring": 0.06
+    },
+    "counterpartyDiversity": 0.7,
+    "burstRatio": 1.0,
+    "medianDebit": 1033.46,
+    "maxDebit": 53000.0
+  },
+  {
+    "accountId": "ACCT_007095",
+    "customerId": "CUST_007074",
+    "personaId": "pensioner-senior",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 11762.68,
+    "monthlyAvgBalance": 13498.57,
+    "dailyAvgBalance": 8685.72,
+    "channelMix": {
+      "upi": 0.78,
+      "transfer": 0.09,
+      "recurring": 0.02
+    },
+    "counterpartyDiversity": 0.27,
+    "burstRatio": 2.8,
+    "medianDebit": 578.63,
+    "maxDebit": 170000.0
+  },
+  {
+    "accountId": "ACCT_084980",
+    "customerId": "CUST_084722",
+    "personaId": "pensioner-senior",
+    "accountStatus": "active",
+    "productFamily": "K",
+    "avgBalance": 3818.55,
+    "monthlyAvgBalance": 3450.91,
+    "dailyAvgBalance": 4420.97,
+    "channelMix": {
+      "upi": 0.72,
+      "transfer": 0.12,
+      "recurring": 0.02
+    },
+    "counterpartyDiversity": 0.27,
+    "burstRatio": 2.69,
+    "medianDebit": 1271.2,
+    "maxDebit": 97921.95
+  },
+  {
+    "accountId": "ACCT_066065",
+    "customerId": "CUST_065872",
+    "personaId": "pensioner-senior",
+    "accountStatus": "active",
+    "productFamily": "O",
+    "avgBalance": -278897.75,
+    "monthlyAvgBalance": -241068.98,
+    "dailyAvgBalance": -239064.56,
+    "channelMix": {
+      "upi": 0.65,
+      "transfer": 0.19,
+      "recurring": 0.02
+    },
+    "counterpartyDiversity": 0.26,
+    "burstRatio": 1.91,
+    "medianDebit": 500.0,
+    "maxDebit": 24719.78
+  },
+  {
+    "accountId": "ACCT_119780",
+    "customerId": "CUST_119423",
+    "personaId": "small-business-owner",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 0.0,
+    "monthlyAvgBalance": 0.0,
+    "dailyAvgBalance": 24047.98,
+    "channelMix": {
+      "upi": 0.82,
+      "transfer": 0.05,
+      "recurring": 0.0
+    },
+    "counterpartyDiversity": 0.59,
+    "burstRatio": 1.0,
+    "medianDebit": 310.43,
+    "maxDebit": 2125904.34
+  },
+  {
+    "accountId": "ACCT_106706",
+    "customerId": "CUST_106390",
+    "personaId": "small-business-owner",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 0.0,
+    "monthlyAvgBalance": 0.0,
+    "dailyAvgBalance": 0.0,
+    "channelMix": {
+      "upi": 0.62,
+      "transfer": 0.29,
+      "recurring": 0.05
+    },
+    "counterpartyDiversity": 0.52,
+    "burstRatio": 1.0,
+    "medianDebit": 646.85,
+    "maxDebit": 833700.0
+  },
+  {
+    "accountId": "ACCT_125563",
+    "customerId": "CUST_125192",
+    "personaId": "small-business-owner",
+    "accountStatus": "active",
+    "productFamily": "S",
+    "avgBalance": 923.24,
+    "monthlyAvgBalance": 803.54,
+    "dailyAvgBalance": 640.76,
+    "channelMix": {
+      "upi": 0.68,
+      "transfer": 0.11,
+      "recurring": 0.0
+    },
+    "counterpartyDiversity": 0.84,
+    "burstRatio": 1.0,
+    "medianDebit": 20000.0,
+    "maxDebit": 367366.86
+  }
+]

@@ -1,0 +1,2063 @@
+[
+  {
+    "id": "CUST-TWIN-001",
+    "customerId": "CUST_042948",
+    "accountId": "ACCT_043069",
+    "displayName": "Aarav Mehta",
+    "personaId": "college-student",
+    "personaLabel": "College Student",
+    "zone": "Pune campus zone",
+    "trustScore": 71,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 66.58,
+        "salaried-professional": 15.33,
+        "pensioner-senior": 30.32,
+        "small-business-owner": 18.34
+      },
+      "evidence": [
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 22,
+      "relationshipYears": 21.4,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 68,
+      "preferredChannel": "upi",
+      "medianTxnHour": 14.5,
+      "typicalAmountBand": {
+        "p50": 10251.18,
+        "p75": 31509.71,
+        "p90": 44264.83
+      },
+      "counterpartyDiversity": 0.04,
+      "burstRatio": 2.03,
+      "baselineConfidence": 0.85
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 1,
+      "pensionLikeMonths": 1,
+      "emiMonths": 1,
+      "recurringObligations": [
+        {
+          "type": "emi",
+          "confidence": 0.72,
+          "window": "days 3-12",
+          "avgAmount": 1503.94
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 1002.62
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 292.43
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 381692.11,
+        "debitVolume": 315387.83,
+        "transferRatio": 0.16,
+        "upiRatio": 0.76
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary Android",
+        "Campus Laptop"
+      ],
+      "newDeviceTolerance": "adaptive"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 52,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Aarav Mehta usually uses UPI with median ticket near INR 1,000.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 91
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 86
+      },
+      {
+        "subject": "Transaction",
+        "score": 73
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 63
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 68
+      },
+      {
+        "label": "Device Match",
+        "score": 71
+      },
+      {
+        "label": "Current",
+        "score": 71
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-0-MOB",
+        "name": "Primary Android",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 91,
+        "status": "Trusted",
+        "lastSeen": "2m ago"
+      },
+      {
+        "id": "DEV-0-LAP",
+        "name": "Campus Laptop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 74,
+        "status": "Known",
+        "lastSeen": "6h ago"
+      },
+      {
+        "id": "DEV-0-NEW",
+        "name": "Fresh Browser Fingerprint",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 32,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-002",
+    "customerId": "CUST_073696",
+    "accountId": "ACCT_073913",
+    "displayName": "Ananya Rao",
+    "personaId": "college-student",
+    "personaLabel": "College Student",
+    "zone": "Bengaluru university belt",
+    "trustScore": 76,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 61.68,
+        "salaried-professional": 16.24,
+        "pensioner-senior": 28.64,
+        "small-business-owner": 26.56
+      },
+      "evidence": [
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 24,
+      "relationshipYears": 27.5,
+      "kycCompliant": "Y",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 56,
+      "preferredChannel": "upi",
+      "medianTxnHour": 14.0,
+      "typicalAmountBand": {
+        "p50": 4164.33,
+        "p75": 11082.17,
+        "p90": 15232.87
+      },
+      "counterpartyDiversity": 0.36,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 1,
+      "pensionLikeMonths": 1,
+      "emiMonths": 2,
+      "recurringObligations": [
+        {
+          "type": "emi",
+          "confidence": 0.76,
+          "window": "days 3-12",
+          "avgAmount": 583.14
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 388.76
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 113.39
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 90500.93,
+        "debitVolume": 142701.7,
+        "transferRatio": 0.09,
+        "upiRatio": 0.75
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary Android",
+        "Campus Laptop"
+      ],
+      "newDeviceTolerance": "adaptive"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 52,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Ananya Rao usually uses UPI with median ticket near INR 468.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 76
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 68
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 73
+      },
+      {
+        "label": "Device Match",
+        "score": 76
+      },
+      {
+        "label": "Current",
+        "score": 76
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-1-MOB",
+        "name": "Primary Android",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 91,
+        "status": "Trusted",
+        "lastSeen": "2m ago"
+      },
+      {
+        "id": "DEV-1-LAP",
+        "name": "Campus Laptop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 74,
+        "status": "Known",
+        "lastSeen": "6h ago"
+      },
+      {
+        "id": "DEV-1-NEW",
+        "name": "Fresh Browser Fingerprint",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 32,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-003",
+    "customerId": "CUST_180244",
+    "accountId": "ACCT_180783",
+    "displayName": "Ishaan Kapoor",
+    "personaId": "college-student",
+    "personaLabel": "College Student",
+    "zone": "Delhi student corridor",
+    "trustScore": 81,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 64.9,
+        "salaried-professional": 30.0,
+        "pensioner-senior": 57.38,
+        "small-business-owner": 16.64
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 20,
+      "relationshipYears": 30.3,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 52,
+      "preferredChannel": "upi",
+      "medianTxnHour": 12.0,
+      "typicalAmountBand": {
+        "p50": 7070.89,
+        "p75": 25229.05,
+        "p90": 36123.96
+      },
+      "counterpartyDiversity": 0.42,
+      "burstRatio": 1.92,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 3,
+      "pensionLikeMonths": 3,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.81,
+          "window": "days 1-5",
+          "avgAmount": 4365.5
+        },
+        {
+          "type": "pension",
+          "confidence": 0.8,
+          "window": "days 1-7",
+          "avgAmount": 4365.5
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 1693.63
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 493.98
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 170254.41,
+        "debitVolume": 197431.66,
+        "transferRatio": 0.02,
+        "upiRatio": 0.9
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary Android",
+        "Campus Laptop"
+      ],
+      "newDeviceTolerance": "adaptive"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 52,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Ishaan Kapoor usually uses UPI with median ticket near INR 500.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 74
+      },
+      {
+        "subject": "Transaction",
+        "score": 74
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 73
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 78
+      },
+      {
+        "label": "Device Match",
+        "score": 81
+      },
+      {
+        "label": "Current",
+        "score": 81
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-2-MOB",
+        "name": "Primary Android",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 91,
+        "status": "Trusted",
+        "lastSeen": "2m ago"
+      },
+      {
+        "id": "DEV-2-LAP",
+        "name": "Campus Laptop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 74,
+        "status": "Known",
+        "lastSeen": "6h ago"
+      },
+      {
+        "id": "DEV-2-NEW",
+        "name": "Fresh Browser Fingerprint",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 32,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-004",
+    "customerId": "CUST_123385",
+    "accountId": "ACCT_123753",
+    "displayName": "Riya Sharma",
+    "personaId": "salaried-professional",
+    "personaLabel": "Salaried Professional",
+    "zone": "Gurugram salary corridor",
+    "trustScore": 90,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 48.2,
+        "salaried-professional": 54.02,
+        "pensioner-senior": 38.93,
+        "small-business-owner": 25.31
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 24,
+      "relationshipYears": 15.5,
+      "kycCompliant": "Y",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 1,
+      "loanCount": 3,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 43,
+      "preferredChannel": "upi",
+      "medianTxnHour": 15.0,
+      "typicalAmountBand": {
+        "p50": 7296.88,
+        "p75": 11065.11,
+        "p90": 13326.04
+      },
+      "counterpartyDiversity": 0.49,
+      "burstRatio": 1.86,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 2,
+      "pensionLikeMonths": 2,
+      "emiMonths": 1,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.78,
+          "window": "days 1-5",
+          "avgAmount": 5292.68
+        },
+        {
+          "type": "pension",
+          "confidence": 0.78,
+          "window": "days 1-7",
+          "avgAmount": 5292.68
+        },
+        {
+          "type": "emi",
+          "confidence": 0.72,
+          "window": "days 3-12",
+          "avgAmount": 4287.04
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 2858.03
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 833.59
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 105853.62,
+        "debitVolume": 207912.27,
+        "transferRatio": 0.21,
+        "upiRatio": 0.63
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary iPhone",
+        "Work Laptop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Riya Sharma usually uses UPI with median ticket near INR 2,382.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 72
+      },
+      {
+        "subject": "Transaction",
+        "score": 75
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 82
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 87
+      },
+      {
+        "label": "Device Match",
+        "score": 90
+      },
+      {
+        "label": "Current",
+        "score": 90
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-3-IPH",
+        "name": "Primary iPhone",
+        "type": "Mobile",
+        "os": "iOS 17",
+        "trust": 93,
+        "status": "Trusted",
+        "lastSeen": "Now"
+      },
+      {
+        "id": "DEV-3-MAC",
+        "name": "Work Laptop",
+        "type": "Desktop",
+        "os": "macOS 14",
+        "trust": 87,
+        "status": "Trusted",
+        "lastSeen": "2h ago"
+      },
+      {
+        "id": "DEV-3-NEW",
+        "name": "Unseen Device",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 35,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-005",
+    "customerId": "CUST_045155",
+    "accountId": "ACCT_045284",
+    "displayName": "Karan Bhatia",
+    "personaId": "salaried-professional",
+    "personaLabel": "Salaried Professional",
+    "zone": "Mumbai commuter cluster",
+    "trustScore": 96,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 43.91,
+        "salaried-professional": 61.06,
+        "pensioner-senior": 57.38,
+        "small-business-owner": 15.93
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 29,
+      "relationshipYears": 1.8,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 3,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 39,
+      "preferredChannel": "upi",
+      "medianTxnHour": 15.0,
+      "typicalAmountBand": {
+        "p50": 3688.53,
+        "p75": 10947.62,
+        "p90": 15303.07
+      },
+      "counterpartyDiversity": 0.26,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 3,
+      "pensionLikeMonths": 3,
+      "emiMonths": 1,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.81,
+          "window": "days 1-5",
+          "avgAmount": 2116.35
+        },
+        {
+          "type": "pension",
+          "confidence": 0.8,
+          "window": "days 1-7",
+          "avgAmount": 2116.35
+        },
+        {
+          "type": "emi",
+          "confidence": 0.72,
+          "window": "days 3-12",
+          "avgAmount": 517.74
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 345.16
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 100.67
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 88886.63,
+        "debitVolume": 54966.15,
+        "transferRatio": 0.1,
+        "upiRatio": 0.85
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary iPhone",
+        "Work Laptop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Karan Bhatia usually uses UPI with median ticket near INR 301.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 79
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 88
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 93
+      },
+      {
+        "label": "Device Match",
+        "score": 96
+      },
+      {
+        "label": "Current",
+        "score": 96
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-4-IPH",
+        "name": "Primary iPhone",
+        "type": "Mobile",
+        "os": "iOS 17",
+        "trust": 93,
+        "status": "Trusted",
+        "lastSeen": "Now"
+      },
+      {
+        "id": "DEV-4-MAC",
+        "name": "Work Laptop",
+        "type": "Desktop",
+        "os": "macOS 14",
+        "trust": 87,
+        "status": "Trusted",
+        "lastSeen": "2h ago"
+      },
+      {
+        "id": "DEV-4-NEW",
+        "name": "Unseen Device",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 35,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-006",
+    "customerId": "CUST_196682",
+    "accountId": "ACCT_197274",
+    "displayName": "Neha Iyer",
+    "personaId": "salaried-professional",
+    "personaLabel": "Salaried Professional",
+    "zone": "Hyderabad tech district",
+    "trustScore": 84,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 35.68,
+        "salaried-professional": 54.49,
+        "pensioner-senior": 53.82,
+        "small-business-owner": 21.4
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 31,
+      "relationshipYears": 28.0,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 3,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 33,
+      "preferredChannel": "upi",
+      "medianTxnHour": 13.0,
+      "typicalAmountBand": {
+        "p50": 4878.92,
+        "p75": 11272.79,
+        "p90": 15109.12
+      },
+      "counterpartyDiversity": 0.7,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 2,
+      "pensionLikeMonths": 3,
+      "emiMonths": 2,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.78,
+          "window": "days 1-5",
+          "avgAmount": 1475.52
+        },
+        {
+          "type": "pension",
+          "confidence": 0.8,
+          "window": "days 1-7",
+          "avgAmount": 983.68
+        },
+        {
+          "type": "emi",
+          "confidence": 0.76,
+          "window": "days 3-12",
+          "avgAmount": 1860.23
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 1240.15
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 361.71
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 32461.47,
+        "debitVolume": 128542.83,
+        "transferRatio": 0.06,
+        "upiRatio": 0.76
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Primary iPhone",
+        "Work Laptop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Neha Iyer usually uses UPI with median ticket near INR 1,000.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 65
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 76
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 81
+      },
+      {
+        "label": "Device Match",
+        "score": 84
+      },
+      {
+        "label": "Current",
+        "score": 84
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-5-IPH",
+        "name": "Primary iPhone",
+        "type": "Mobile",
+        "os": "iOS 17",
+        "trust": 93,
+        "status": "Trusted",
+        "lastSeen": "Now"
+      },
+      {
+        "id": "DEV-5-MAC",
+        "name": "Work Laptop",
+        "type": "Desktop",
+        "os": "macOS 14",
+        "trust": 87,
+        "status": "Trusted",
+        "lastSeen": "2h ago"
+      },
+      {
+        "id": "DEV-5-NEW",
+        "name": "Unseen Device",
+        "type": "Mobile",
+        "os": "Android 14",
+        "trust": 35,
+        "status": "New",
+        "lastSeen": "Pending"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-007",
+    "customerId": "CUST_007074",
+    "accountId": "ACCT_007095",
+    "displayName": "Suresh Menon",
+    "personaId": "pensioner-senior",
+    "personaLabel": "Pensioner / Senior Citizen",
+    "zone": "Kochi pension cluster",
+    "trustScore": 91,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 34.2,
+        "salaried-professional": 69.0,
+        "pensioner-senior": 141.56,
+        "small-business-owner": 19.23
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 36,
+      "relationshipYears": 6.3,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 1,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 90,
+      "preferredChannel": "upi",
+      "medianTxnHour": 14.0,
+      "typicalAmountBand": {
+        "p50": 10163.57,
+        "p75": 37331.78,
+        "p90": 53632.71
+      },
+      "counterpartyDiversity": 0.27,
+      "burstRatio": 2.8,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 6,
+      "pensionLikeMonths": 9,
+      "emiMonths": 2,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.9,
+          "window": "days 1-5",
+          "avgAmount": 2872.83
+        },
+        {
+          "type": "pension",
+          "confidence": 0.92,
+          "window": "days 1-7",
+          "avgAmount": 1915.22
+        },
+        {
+          "type": "emi",
+          "confidence": 0.76,
+          "window": "days 3-12",
+          "avgAmount": 1041.54
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 694.36
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 202.52
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 361977.15,
+        "debitVolume": 552743.95,
+        "transferRatio": 0.09,
+        "upiRatio": 0.78
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "low",
+      "preferredDevices": [
+        "Trusted Smartphone",
+        "Family Tablet"
+      ],
+      "newDeviceTolerance": "strict"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Suresh Menon usually uses UPI with median ticket near INR 902.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 92
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 79
+      },
+      {
+        "subject": "Transaction",
+        "score": 67
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 83
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 88
+      },
+      {
+        "label": "Device Match",
+        "score": 91
+      },
+      {
+        "label": "Current",
+        "score": 91
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-6-MOB",
+        "name": "Trusted Smartphone",
+        "type": "Mobile",
+        "os": "Android 13",
+        "trust": 95,
+        "status": "Trusted",
+        "lastSeen": "5m ago"
+      },
+      {
+        "id": "DEV-6-TAB",
+        "name": "Family Tablet",
+        "type": "Tablet",
+        "os": "iPadOS",
+        "trust": 61,
+        "status": "Known",
+        "lastSeen": "3d ago"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-008",
+    "customerId": "CUST_084722",
+    "accountId": "ACCT_084980",
+    "displayName": "Madhavi Rao",
+    "personaId": "pensioner-senior",
+    "personaLabel": "Pensioner / Senior Citizen",
+    "zone": "Mysuru senior community",
+    "trustScore": 95,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 57.41,
+        "salaried-professional": 72.42,
+        "pensioner-senior": 183.0,
+        "small-business-owner": 17.98
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 25,
+      "relationshipYears": 15.0,
+      "kycCompliant": "Y",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 86,
+      "preferredChannel": "upi",
+      "medianTxnHour": 14.0,
+      "typicalAmountBand": {
+        "p50": 6492.0,
+        "p75": 19566.32,
+        "p90": 27410.92
+      },
+      "counterpartyDiversity": 0.27,
+      "burstRatio": 2.69,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 8,
+      "pensionLikeMonths": 12,
+      "emiMonths": 2,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.95,
+          "window": "days 1-5",
+          "avgAmount": 3359.7
+        },
+        {
+          "type": "pension",
+          "confidence": 0.96,
+          "window": "days 1-7",
+          "avgAmount": 2239.8
+        },
+        {
+          "type": "emi",
+          "confidence": 0.76,
+          "window": "days 3-12",
+          "avgAmount": 2288.16
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 1525.44
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 444.92
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 349409.08,
+        "debitVolume": 208902.77,
+        "transferRatio": 0.12,
+        "upiRatio": 0.72
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "low",
+      "preferredDevices": [
+        "Trusted Smartphone",
+        "Family Tablet"
+      ],
+      "newDeviceTolerance": "strict"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Madhavi Rao usually uses UPI with median ticket near INR 1,050.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 92
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 79
+      },
+      {
+        "subject": "Transaction",
+        "score": 68
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 87
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 92
+      },
+      {
+        "label": "Device Match",
+        "score": 95
+      },
+      {
+        "label": "Current",
+        "score": 95
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-7-MOB",
+        "name": "Trusted Smartphone",
+        "type": "Mobile",
+        "os": "Android 13",
+        "trust": 95,
+        "status": "Trusted",
+        "lastSeen": "5m ago"
+      },
+      {
+        "id": "DEV-7-TAB",
+        "name": "Family Tablet",
+        "type": "Tablet",
+        "os": "iPadOS",
+        "trust": 61,
+        "status": "Known",
+        "lastSeen": "3d ago"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-009",
+    "customerId": "CUST_065872",
+    "accountId": "ACCT_066065",
+    "displayName": "Harish Vora",
+    "personaId": "pensioner-senior",
+    "personaLabel": "Pensioner / Senior Citizen",
+    "zone": "Ahmedabad residential belt",
+    "trustScore": 96,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 35.73,
+        "salaried-professional": 58.82,
+        "pensioner-senior": 178.92,
+        "small-business-owner": 5.44
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 59,
+      "relationshipYears": 8.9,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "N",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 86,
+      "preferredChannel": "upi",
+      "medianTxnHour": 16.0,
+      "typicalAmountBand": {
+        "p50": 4325.21,
+        "p75": 14590.83,
+        "p90": 20750.21
+      },
+      "counterpartyDiversity": 0.26,
+      "burstRatio": 1.91,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 7,
+      "pensionLikeMonths": 11,
+      "emiMonths": 2,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.93,
+          "window": "days 1-5",
+          "avgAmount": 1175.98
+        },
+        {
+          "type": "pension",
+          "confidence": 0.96,
+          "window": "days 1-7",
+          "avgAmount": 748.35
+        },
+        {
+          "type": "emi",
+          "confidence": 0.76,
+          "window": "days 3-12",
+          "avgAmount": 900.0
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 600.0
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 175.0
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 246954.98,
+        "debitVolume": 125012.73,
+        "transferRatio": 0.19,
+        "upiRatio": 0.65
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "low",
+      "preferredDevices": [
+        "Trusted Smartphone",
+        "Family Tablet"
+      ],
+      "newDeviceTolerance": "strict"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Harish Vora usually uses UPI with median ticket near INR 570.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 92
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 79
+      },
+      {
+        "subject": "Transaction",
+        "score": 74
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 88
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 93
+      },
+      {
+        "label": "Device Match",
+        "score": 96
+      },
+      {
+        "label": "Current",
+        "score": 96
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-8-MOB",
+        "name": "Trusted Smartphone",
+        "type": "Mobile",
+        "os": "Android 13",
+        "trust": 95,
+        "status": "Trusted",
+        "lastSeen": "5m ago"
+      },
+      {
+        "id": "DEV-8-TAB",
+        "name": "Family Tablet",
+        "type": "Tablet",
+        "os": "iPadOS",
+        "trust": 61,
+        "status": "Known",
+        "lastSeen": "3d ago"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-010",
+    "customerId": "CUST_119423",
+    "accountId": "ACCT_119780",
+    "displayName": "Pooja Jain",
+    "personaId": "small-business-owner",
+    "personaLabel": "Small Business Owner",
+    "zone": "Jaipur trader network",
+    "trustScore": 90,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 40.6,
+        "salaried-professional": 26.8,
+        "pensioner-senior": 41.18,
+        "small-business-owner": 44.55
+      },
+      "evidence": [
+        "Observed month-start recurring credits suggest structured salary rhythm.",
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 38,
+      "relationshipYears": 15.8,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "N",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "Y"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 22,
+      "preferredChannel": "upi",
+      "medianTxnHour": 11.0,
+      "typicalAmountBand": {
+        "p50": 99775.9,
+        "p75": 404205.34,
+        "p90": 586863.0
+      },
+      "counterpartyDiversity": 0.59,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 2,
+      "pensionLikeMonths": 2,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "salary",
+          "confidence": 0.78,
+          "window": "days 1-5",
+          "avgAmount": 4077.45
+        },
+        {
+          "type": "pension",
+          "confidence": 0.78,
+          "window": "days 1-7",
+          "avgAmount": 4077.45
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 372.51
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 108.65
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 48929.37,
+        "debitVolume": 2146140.36,
+        "transferRatio": 0.05,
+        "upiRatio": 0.82
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Merchant Tablet",
+        "Office Desktop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 62,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Pooja Jain usually uses UPI with median ticket near INR 220.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 76
+      },
+      {
+        "subject": "Network",
+        "score": 69
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 82
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 87
+      },
+      {
+        "label": "Device Match",
+        "score": 90
+      },
+      {
+        "label": "Current",
+        "score": 90
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-9-POS",
+        "name": "Merchant Tablet",
+        "type": "Tablet",
+        "os": "Android 14",
+        "trust": 90,
+        "status": "Trusted",
+        "lastSeen": "1m ago"
+      },
+      {
+        "id": "DEV-9-DESK",
+        "name": "Office Desktop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 82,
+        "status": "Trusted",
+        "lastSeen": "30m ago"
+      },
+      {
+        "id": "DEV-9-ALT",
+        "name": "Travel Browser",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 49,
+        "status": "Monitored",
+        "lastSeen": "9h ago"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-011",
+    "customerId": "CUST_106390",
+    "accountId": "ACCT_106706",
+    "displayName": "Manoj Gupta",
+    "personaId": "small-business-owner",
+    "personaLabel": "Small Business Owner",
+    "zone": "Surat merchant route",
+    "trustScore": 77,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 29.69,
+        "salaried-professional": 27.86,
+        "pensioner-senior": 37.05,
+        "small-business-owner": 39.24
+      },
+      "evidence": [
+        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
+        "UPI channel dominates the account's day-to-day behavior.",
+        "Transfer usage is materially above the retail baseline, pointing to business-style movement."
+      ]
+    },
+    "staticProfile": {
+      "age": 40,
+      "relationshipYears": 10.0,
+      "kycCompliant": "Y",
+      "mobileBanking": "Y",
+      "internetBanking": "N",
+      "creditCardCount": 0,
+      "loanCount": 1,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 21,
+      "preferredChannel": "upi",
+      "medianTxnHour": 13.0,
+      "typicalAmountBand": {
+        "p50": 42792.52,
+        "p75": 160346.26,
+        "p90": 230878.5
+      },
+      "counterpartyDiversity": 0.52,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 1,
+      "pensionLikeMonths": 2,
+      "emiMonths": 1,
+      "recurringObligations": [
+        {
+          "type": "pension",
+          "confidence": 0.78,
+          "window": "days 1-7",
+          "avgAmount": 2253.63
+        },
+        {
+          "type": "emi",
+          "confidence": 0.72,
+          "window": "days 3-12",
+          "avgAmount": 1164.33
+        },
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 776.22
+        },
+        {
+          "type": "subscription",
+          "confidence": 0.56,
+          "window": "days 10-25",
+          "avgAmount": 226.4
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 36058.08,
+        "debitVolume": 862584.82,
+        "transferRatio": 0.29,
+        "upiRatio": 0.62
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Merchant Tablet",
+        "Office Desktop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 62,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Manoj Gupta usually uses UPI with median ticket near INR 400.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 71
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 69
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 74
+      },
+      {
+        "label": "Device Match",
+        "score": 77
+      },
+      {
+        "label": "Current",
+        "score": 77
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-10-POS",
+        "name": "Merchant Tablet",
+        "type": "Tablet",
+        "os": "Android 14",
+        "trust": 90,
+        "status": "Trusted",
+        "lastSeen": "1m ago"
+      },
+      {
+        "id": "DEV-10-DESK",
+        "name": "Office Desktop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 82,
+        "status": "Trusted",
+        "lastSeen": "30m ago"
+      },
+      {
+        "id": "DEV-10-ALT",
+        "name": "Travel Browser",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 49,
+        "status": "Monitored",
+        "lastSeen": "9h ago"
+      }
+    ]
+  },
+  {
+    "id": "CUST-TWIN-012",
+    "customerId": "CUST_125192",
+    "accountId": "ACCT_125563",
+    "displayName": "Farhan Ali",
+    "personaId": "small-business-owner",
+    "personaLabel": "Small Business Owner",
+    "zone": "Lucknow enterprise block",
+    "trustScore": 79,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "college-student": 27.16,
+        "salaried-professional": 14.4,
+        "pensioner-senior": 23.89,
+        "small-business-owner": 39.72
+      },
+      "evidence": [
+        "UPI channel dominates the account's day-to-day behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 49,
+      "relationshipYears": 12.9,
+      "kycCompliant": "Y",
+      "mobileBanking": "N",
+      "internetBanking": "N",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 19,
+      "preferredChannel": "upi",
+      "medianTxnHour": 14.0,
+      "typicalAmountBand": {
+        "p50": 38929.48,
+        "p75": 80692.55,
+        "p90": 105750.39
+      },
+      "counterpartyDiversity": 0.84,
+      "burstRatio": 1.0,
+      "baselineConfidence": 0.97
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 1,
+      "pensionLikeMonths": 1,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "bill-pay",
+          "confidence": 0.69,
+          "window": "days 8-18",
+          "avgAmount": 24000.0
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 29260.16,
+        "debitVolume": 710400.04,
+        "transferRatio": 0.11,
+        "upiRatio": 0.68
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Merchant Tablet",
+        "Office Desktop"
+      ],
+      "newDeviceTolerance": "guarded"
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 62,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-first"
+    },
+    "explanations": {
+      "normal": "Farhan Ali usually uses UPI with median ticket near INR 5,000.",
+      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+    },
+    "dimensions": [
+      {
+        "subject": "Behavioral",
+        "score": 96
+      },
+      {
+        "subject": "Device",
+        "score": 84
+      },
+      {
+        "subject": "Location",
+        "score": 82
+      },
+      {
+        "subject": "Network",
+        "score": 61
+      },
+      {
+        "subject": "Transaction",
+        "score": 82
+      },
+      {
+        "subject": "Recovery",
+        "score": 79
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Baseline",
+        "score": 71
+      },
+      {
+        "label": "Monthly Rhythm",
+        "score": 76
+      },
+      {
+        "label": "Device Match",
+        "score": 79
+      },
+      {
+        "label": "Current",
+        "score": 79
+      }
+    ],
+    "devices": [
+      {
+        "id": "DEV-11-POS",
+        "name": "Merchant Tablet",
+        "type": "Tablet",
+        "os": "Android 14",
+        "trust": 90,
+        "status": "Trusted",
+        "lastSeen": "1m ago"
+      },
+      {
+        "id": "DEV-11-DESK",
+        "name": "Office Desktop",
+        "type": "Desktop",
+        "os": "Windows 11",
+        "trust": 82,
+        "status": "Trusted",
+        "lastSeen": "30m ago"
+      },
+      {
+        "id": "DEV-11-ALT",
+        "name": "Travel Browser",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 49,
+        "status": "Monitored",
+        "lastSeen": "9h ago"
+      }
+    ]
+  }
+]
