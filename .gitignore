@@ -1,0 +1,5 @@
+@"
+node_modules
+dist
+.vercel
+"@ | Set-Content .gitignore
