@@ -8,22 +8,18 @@ import { ArchitecturePage } from "./components/ArchitecturePage";
 import { UseCasesPage } from "./components/UseCasesPage";
 import { DashboardPage } from "./components/DashboardPage";
 import { TechnologyPage } from "./components/TechnologyPage";
-
-const pages: Record<string, React.ComponentType<{ onNavigate?: (id: string) => void }>> = {
-  home: HomePage,
-  solution: SolutionPage,
-  features: FeaturesPage,
-  architecture: ArchitecturePage,
-  usecases: UseCasesPage,
-  dashboard: DashboardPage,
-  technology: TechnologyPage,
-};
+import { TransactionSimulatorPage } from "./components/TransactionSimulatorPage";
+import { buildSeedAlerts } from "./lib/detectionRuntime";
+import type { DetectionAlert } from "./types/identity";
 
 export default function App() {
   {/* MARKER-MAKE-KIT-INVOKED */}
   const [activePage, setActivePage] = useState("home");
+  const [liveAlerts, setLiveAlerts] = useState<DetectionAlert[]>(() => buildSeedAlerts());
 
-  const ActiveComponent = pages[activePage] || HomePage;
+  function handleAlertCreated(alert: DetectionAlert) {
+    setLiveAlerts((current) => [alert, ...current.filter((item) => item.id !== alert.id)].slice(0, 12));
+  }
 
   return (
     <div
@@ -33,7 +29,14 @@ export default function App() {
       <Navigation activePage={activePage} onNavigate={setActivePage} />
 
       <main>
-        <ActiveComponent onNavigate={setActivePage} />
+        {activePage === "home" && <HomePage onNavigate={setActivePage} />}
+        {activePage === "simulator" && <TransactionSimulatorPage onNavigate={setActivePage} onAlertCreated={handleAlertCreated} />}
+        {activePage === "solution" && <SolutionPage onNavigate={setActivePage} />}
+        {activePage === "features" && <FeaturesPage onNavigate={setActivePage} />}
+        {activePage === "architecture" && <ArchitecturePage onNavigate={setActivePage} />}
+        {activePage === "usecases" && <UseCasesPage onNavigate={setActivePage} />}
+        {activePage === "dashboard" && <DashboardPage onNavigate={setActivePage} liveAlerts={liveAlerts} />}
+        {activePage === "technology" && <TechnologyPage onNavigate={setActivePage} />}
       </main>
 
       {/* Footer */}

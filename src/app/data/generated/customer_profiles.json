@@ -1,2062 +1,4674 @@
 [
   {
-    "id": "CUST-TWIN-001",
-    "customerId": "CUST_042948",
-    "accountId": "ACCT_043069",
-    "displayName": "Aarav Mehta",
-    "personaId": "college-student",
-    "personaLabel": "College Student",
-    "zone": "Pune campus zone",
-    "trustScore": 71,
-    "riskLevel": "medium",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 66.58,
-        "salaried-professional": 15.33,
-        "pensioner-senior": 30.32,
-        "small-business-owner": 18.34
-      },
-      "evidence": [
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 22,
-      "relationshipYears": 21.4,
-      "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "Y",
-      "creditCardCount": 0,
-      "loanCount": 0,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 68,
-      "preferredChannel": "upi",
-      "medianTxnHour": 14.5,
-      "typicalAmountBand": {
-        "p50": 10251.18,
-        "p75": 31509.71,
-        "p90": 44264.83
-      },
-      "counterpartyDiversity": 0.04,
-      "burstRatio": 2.03,
-      "baselineConfidence": 0.85
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 1,
-      "pensionLikeMonths": 1,
-      "emiMonths": 1,
-      "recurringObligations": [
-        {
-          "type": "emi",
-          "confidence": 0.72,
-          "window": "days 3-12",
-          "avgAmount": 1503.94
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 1002.62
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 292.43
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 381692.11,
-        "debitVolume": 315387.83,
-        "transferRatio": 0.16,
-        "upiRatio": 0.76
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "medium",
-      "preferredDevices": [
-        "Primary Android",
-        "Campus Laptop"
-      ],
-      "newDeviceTolerance": "adaptive"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 52,
-      "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Aarav Mehta usually uses UPI with median ticket near INR 1,000.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 91
-      },
-      {
-        "subject": "Device",
-        "score": 84
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 86
-      },
-      {
-        "subject": "Transaction",
-        "score": 73
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 63
-      },
-      {
-        "label": "Monthly Rhythm",
-        "score": 68
-      },
-      {
-        "label": "Device Match",
-        "score": 71
-      },
-      {
-        "label": "Current",
-        "score": 71
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-0-MOB",
-        "name": "Primary Android",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 91,
-        "status": "Trusted",
-        "lastSeen": "2m ago"
-      },
-      {
-        "id": "DEV-0-LAP",
-        "name": "Campus Laptop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 74,
-        "status": "Known",
-        "lastSeen": "6h ago"
-      },
-      {
-        "id": "DEV-0-NEW",
-        "name": "Fresh Browser Fingerprint",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 32,
-        "status": "New",
-        "lastSeen": "Pending"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-002",
-    "customerId": "CUST_073696",
-    "accountId": "ACCT_073913",
-    "displayName": "Ananya Rao",
-    "personaId": "college-student",
-    "personaLabel": "College Student",
-    "zone": "Bengaluru university belt",
-    "trustScore": 76,
-    "riskLevel": "medium",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 61.68,
-        "salaried-professional": 16.24,
-        "pensioner-senior": 28.64,
-        "small-business-owner": 26.56
-      },
-      "evidence": [
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 24,
-      "relationshipYears": 27.5,
-      "kycCompliant": "Y",
-      "mobileBanking": "Y",
-      "internetBanking": "Y",
-      "creditCardCount": 0,
-      "loanCount": 0,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 56,
-      "preferredChannel": "upi",
-      "medianTxnHour": 14.0,
-      "typicalAmountBand": {
-        "p50": 4164.33,
-        "p75": 11082.17,
-        "p90": 15232.87
-      },
-      "counterpartyDiversity": 0.36,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 1,
-      "pensionLikeMonths": 1,
-      "emiMonths": 2,
-      "recurringObligations": [
-        {
-          "type": "emi",
-          "confidence": 0.76,
-          "window": "days 3-12",
-          "avgAmount": 583.14
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 388.76
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 113.39
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 90500.93,
-        "debitVolume": 142701.7,
-        "transferRatio": 0.09,
-        "upiRatio": 0.75
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "medium",
-      "preferredDevices": [
-        "Primary Android",
-        "Campus Laptop"
-      ],
-      "newDeviceTolerance": "adaptive"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 52,
-      "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Ananya Rao usually uses UPI with median ticket near INR 468.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
-        "subject": "Device",
-        "score": 84
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 76
-      },
-      {
-        "subject": "Transaction",
-        "score": 82
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 68
-      },
-      {
-        "label": "Monthly Rhythm",
-        "score": 73
-      },
-      {
-        "label": "Device Match",
-        "score": 76
-      },
-      {
-        "label": "Current",
-        "score": 76
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-1-MOB",
-        "name": "Primary Android",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 91,
-        "status": "Trusted",
-        "lastSeen": "2m ago"
-      },
-      {
-        "id": "DEV-1-LAP",
-        "name": "Campus Laptop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 74,
-        "status": "Known",
-        "lastSeen": "6h ago"
-      },
-      {
-        "id": "DEV-1-NEW",
-        "name": "Fresh Browser Fingerprint",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 32,
-        "status": "New",
-        "lastSeen": "Pending"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-003",
-    "customerId": "CUST_180244",
-    "accountId": "ACCT_180783",
-    "displayName": "Ishaan Kapoor",
-    "personaId": "college-student",
-    "personaLabel": "College Student",
-    "zone": "Delhi student corridor",
-    "trustScore": 81,
+    "id": "TWIN-CUST_004156",
+    "customerId": "CUST_004156",
+    "accountId": "C729186631",
+    "displayName": "Lekha Roy",
+    "personaId": "business-operator",
+    "personaLabel": "Business Operator",
+    "zone": "Lucknow, Gujarat",
+    "trustScore": 93,
     "riskLevel": "low",
     "personaReasoning": {
       "scores": {
-        "college-student": 64.9,
-        "salaried-professional": 30.0,
-        "pensioner-senior": 57.38,
-        "small-business-owner": 16.64
+        "mobile-native-explorer": 34.43,
+        "structured-professional": 43.53,
+        "senior-steady-state": 16.0,
+        "business-operator": 52.6
       },
       "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Account segment and value movement suggest operator-style financial behavior."
       ]
     },
     "staticProfile": {
-      "age": 20,
-      "relationshipYears": 30.3,
+      "age": 35,
+      "gender": "Female",
+      "occupation": "Theatre stage manager",
+      "incomeBand": "Low (<5L)",
+      "segment": "SME",
+      "riskTier": "Medium",
+      "relationshipYears": 9,
+      "customerSince": "2016-12-07",
       "kycCompliant": "Y",
-      "mobileBanking": "N",
+      "kycLevel": "Level 3",
+      "accountType": "Savings",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
       "internetBanking": "Y",
-      "creditCardCount": 0,
+      "creditCardCount": 2,
       "loanCount": 0,
-      "ruralBranch": "N"
+      "ruralBranch": "Y"
     },
     "behavioralBaseline": {
-      "txnsObserved": 52,
-      "preferredChannel": "upi",
-      "medianTxnHour": 12.0,
+      "txnsObserved": 18,
+      "preferredChannel": "login",
+      "medianTxnHour": 11.0,
       "typicalAmountBand": {
-        "p50": 7070.89,
-        "p75": 25229.05,
-        "p90": 36123.96
+        "p50": 534432.37,
+        "p75": 685169.7,
+        "p90": 1066808.41
       },
-      "counterpartyDiversity": 0.42,
-      "burstRatio": 1.92,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0055,
+      "baselineConfidence": 0.74,
+      "highRiskEventRate": 0.2222,
+      "nightEventRatio": 0.3333,
+      "eventWindowDays": 3256
     },
     "financialRhythm": {
-      "salaryLikeMonths": 3,
-      "pensionLikeMonths": 3,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
       "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "salary",
-          "confidence": 0.81,
-          "window": "days 1-5",
-          "avgAmount": 4365.5
+          "type": "login_rhythm",
+          "confidence": 0.92,
+          "window": "11:00 anchor",
+          "avgAmount": 685169.7,
+          "detail": "Observed from repeated identity events across the normal activity window."
         },
         {
-          "type": "pension",
-          "confidence": 0.8,
-          "window": "days 1-7",
-          "avgAmount": 4365.5
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 753686.67,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         },
         {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 1693.63
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 493.98
+          "type": "recovery_guardrail",
+          "confidence": 0.88,
+          "window": "high-friction",
+          "avgAmount": 1066808.41,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 170254.41,
-        "debitVolume": 197431.66,
-        "transferRatio": 0.02,
-        "upiRatio": 0.9
+        "creditVolume": 822203.64,
+        "debitVolume": 685169.7,
+        "transferRatio": 0.1111,
+        "upiRatio": 0.1667
       }
     },
     "deviceBaseline": {
-      "familiarity": "medium",
+      "familiarity": "high",
       "preferredDevices": [
-        "Primary Android",
-        "Campus Laptop"
+        "Tablet",
+        "iPhone"
       ],
-      "newDeviceTolerance": "adaptive"
+      "newDeviceTolerance": "medium",
+      "deviceCount": 3,
+      "primaryDeviceId": "dd3e42b7-bbe7-4148-8596-9557617c6a4c",
+      "avgTrustScore": 70.67,
+      "trustedDeviceRatio": 0.3333,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Lucknow",
+      "homeState": "Gujarat",
+      "avgTrustScore": 70.0,
+      "trustedLocations": [
+        {
+          "id": "386ebfea-918d-4dee-aed6-eee8b388b46b",
+          "name": "Lucknow, Gujarat",
+          "trust": 86,
+          "isHome": 1,
+          "lastSeen": "15 Aug 2025"
+        },
+        {
+          "id": "32c72507-2278-4fe9-8e4a-52043ab0882e",
+          "name": "Karimnagar, West Bengal",
+          "trust": 54,
+          "isHome": 0,
+          "lastSeen": "14 Jun 2025"
+        }
+      ],
+      "travelTolerance": "medium"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_004156-1",
+          "name": "C1352700528",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_004156-2",
+          "name": "C54810784",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 96.6,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 96.6,
+          "events": 18,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.64
     },
     "riskToleranceProfile": {
-      "stepUpThreshold": 52,
+      "stepUpThreshold": 62,
       "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Ishaan Kapoor usually uses UPI with median ticket near INR 500.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for college student should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 84
+        "score": 70.7
       },
       {
         "subject": "Location",
-        "score": 82
+        "score": 70.0
+      },
+      {
+        "subject": "Journey",
+        "score": 3.4
       },
       {
         "subject": "Network",
+        "score": 67.1
+      },
+      {
+        "subject": "Behavior",
         "score": 74
       },
       {
-        "subject": "Transaction",
-        "score": 74
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 93.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
-        "score": 73
+        "label": "Jan 2023",
+        "score": 89
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 78
-      },
-      {
-        "label": "Device Match",
-        "score": 81
-      },
-      {
-        "label": "Current",
-        "score": 81
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-2-MOB",
-        "name": "Primary Android",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 91,
-        "status": "Trusted",
-        "lastSeen": "2m ago"
-      },
-      {
-        "id": "DEV-2-LAP",
-        "name": "Campus Laptop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 74,
-        "status": "Known",
-        "lastSeen": "6h ago"
-      },
-      {
-        "id": "DEV-2-NEW",
-        "name": "Fresh Browser Fingerprint",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 32,
-        "status": "New",
-        "lastSeen": "Pending"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-004",
-    "customerId": "CUST_123385",
-    "accountId": "ACCT_123753",
-    "displayName": "Riya Sharma",
-    "personaId": "salaried-professional",
-    "personaLabel": "Salaried Professional",
-    "zone": "Gurugram salary corridor",
-    "trustScore": 90,
-    "riskLevel": "low",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 48.2,
-        "salaried-professional": 54.02,
-        "pensioner-senior": 38.93,
-        "small-business-owner": 25.31
-      },
-      "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 24,
-      "relationshipYears": 15.5,
-      "kycCompliant": "Y",
-      "mobileBanking": "Y",
-      "internetBanking": "Y",
-      "creditCardCount": 1,
-      "loanCount": 3,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 43,
-      "preferredChannel": "upi",
-      "medianTxnHour": 15.0,
-      "typicalAmountBand": {
-        "p50": 7296.88,
-        "p75": 11065.11,
-        "p90": 13326.04
-      },
-      "counterpartyDiversity": 0.49,
-      "burstRatio": 1.86,
-      "baselineConfidence": 0.97
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 2,
-      "pensionLikeMonths": 2,
-      "emiMonths": 1,
-      "recurringObligations": [
-        {
-          "type": "salary",
-          "confidence": 0.78,
-          "window": "days 1-5",
-          "avgAmount": 5292.68
-        },
-        {
-          "type": "pension",
-          "confidence": 0.78,
-          "window": "days 1-7",
-          "avgAmount": 5292.68
-        },
-        {
-          "type": "emi",
-          "confidence": 0.72,
-          "window": "days 3-12",
-          "avgAmount": 4287.04
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 2858.03
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 833.59
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 105853.62,
-        "debitVolume": 207912.27,
-        "transferRatio": 0.21,
-        "upiRatio": 0.63
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "medium",
-      "preferredDevices": [
-        "Primary iPhone",
-        "Work Laptop"
-      ],
-      "newDeviceTolerance": "guarded"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 58,
-      "recoverySensitivity": "medium",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Riya Sharma usually uses UPI with median ticket near INR 2,382.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
-        "subject": "Device",
-        "score": 84
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 72
-      },
-      {
-        "subject": "Transaction",
-        "score": 75
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 82
-      },
-      {
-        "label": "Monthly Rhythm",
-        "score": 87
-      },
-      {
-        "label": "Device Match",
-        "score": 90
-      },
-      {
-        "label": "Current",
-        "score": 90
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-3-IPH",
-        "name": "Primary iPhone",
-        "type": "Mobile",
-        "os": "iOS 17",
-        "trust": 93,
-        "status": "Trusted",
-        "lastSeen": "Now"
-      },
-      {
-        "id": "DEV-3-MAC",
-        "name": "Work Laptop",
-        "type": "Desktop",
-        "os": "macOS 14",
-        "trust": 87,
-        "status": "Trusted",
-        "lastSeen": "2h ago"
-      },
-      {
-        "id": "DEV-3-NEW",
-        "name": "Unseen Device",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 35,
-        "status": "New",
-        "lastSeen": "Pending"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-005",
-    "customerId": "CUST_045155",
-    "accountId": "ACCT_045284",
-    "displayName": "Karan Bhatia",
-    "personaId": "salaried-professional",
-    "personaLabel": "Salaried Professional",
-    "zone": "Mumbai commuter cluster",
-    "trustScore": 96,
-    "riskLevel": "low",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 43.91,
-        "salaried-professional": 61.06,
-        "pensioner-senior": 57.38,
-        "small-business-owner": 15.93
-      },
-      "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 29,
-      "relationshipYears": 1.8,
-      "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "Y",
-      "creditCardCount": 0,
-      "loanCount": 3,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 39,
-      "preferredChannel": "upi",
-      "medianTxnHour": 15.0,
-      "typicalAmountBand": {
-        "p50": 3688.53,
-        "p75": 10947.62,
-        "p90": 15303.07
-      },
-      "counterpartyDiversity": 0.26,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 3,
-      "pensionLikeMonths": 3,
-      "emiMonths": 1,
-      "recurringObligations": [
-        {
-          "type": "salary",
-          "confidence": 0.81,
-          "window": "days 1-5",
-          "avgAmount": 2116.35
-        },
-        {
-          "type": "pension",
-          "confidence": 0.8,
-          "window": "days 1-7",
-          "avgAmount": 2116.35
-        },
-        {
-          "type": "emi",
-          "confidence": 0.72,
-          "window": "days 3-12",
-          "avgAmount": 517.74
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 345.16
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 100.67
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 88886.63,
-        "debitVolume": 54966.15,
-        "transferRatio": 0.1,
-        "upiRatio": 0.85
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "medium",
-      "preferredDevices": [
-        "Primary iPhone",
-        "Work Laptop"
-      ],
-      "newDeviceTolerance": "guarded"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 58,
-      "recoverySensitivity": "medium",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Karan Bhatia usually uses UPI with median ticket near INR 301.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
-        "subject": "Device",
-        "score": 84
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 79
-      },
-      {
-        "subject": "Transaction",
-        "score": 82
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 88
-      },
-      {
-        "label": "Monthly Rhythm",
+        "label": "Feb 2023",
         "score": 93
       },
       {
-        "label": "Device Match",
-        "score": 96
+        "label": "Mar 2023",
+        "score": 93
       },
       {
-        "label": "Current",
-        "score": 96
+        "label": "Apr 2023",
+        "score": 91
+      },
+      {
+        "label": "May 2023",
+        "score": 93
+      },
+      {
+        "label": "Jun 2023",
+        "score": 93
       }
     ],
     "devices": [
       {
-        "id": "DEV-4-IPH",
-        "name": "Primary iPhone",
-        "type": "Mobile",
-        "os": "iOS 17",
-        "trust": 93,
-        "status": "Trusted",
-        "lastSeen": "Now"
+        "id": "f6e84ae8-3160-419f-b53b-bcaf25b3ac62",
+        "name": "Tablet",
+        "type": "Tablet",
+        "os": "iOS",
+        "trust": 84,
+        "status": "Active",
+        "lastSeen": "26 Apr 2024",
+        "isPrimary": 0,
+        "rooted": 0
       },
       {
-        "id": "DEV-4-MAC",
-        "name": "Work Laptop",
-        "type": "Desktop",
-        "os": "macOS 14",
-        "trust": 87,
-        "status": "Trusted",
-        "lastSeen": "2h ago"
+        "id": "fdf25608-6066-4477-83ff-5bd3dbb45628",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 75,
+        "status": "Active",
+        "lastSeen": "21 Jan 2026",
+        "isPrimary": 0,
+        "rooted": 0
       },
       {
-        "id": "DEV-4-NEW",
-        "name": "Unseen Device",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 35,
-        "status": "New",
-        "lastSeen": "Pending"
+        "id": "dd3e42b7-bbe7-4148-8596-9557617c6a4c",
+        "name": "Tablet",
+        "type": "Tablet",
+        "os": "Windows",
+        "trust": 53,
+        "status": "Active",
+        "lastSeen": "16 May 2026",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "386ebfea-918d-4dee-aed6-eee8b388b46b",
+        "name": "Lucknow, Gujarat",
+        "trust": 86,
+        "isHome": 1,
+        "lastSeen": "15 Aug 2025"
+      },
+      {
+        "id": "32c72507-2278-4fe9-8e4a-52043ab0882e",
+        "name": "Karimnagar, West Bengal",
+        "trust": 54,
+        "isHome": 0,
+        "lastSeen": "14 Jun 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_004156-bene-1",
+        "name": "C1352700528",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_004156-bene-2",
+        "name": "C54810784",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 96.6,
+        "events": 18,
+        "label": "Device Change"
       }
     ]
   },
   {
-    "id": "CUST-TWIN-006",
-    "customerId": "CUST_196682",
-    "accountId": "ACCT_197274",
-    "displayName": "Neha Iyer",
-    "personaId": "salaried-professional",
-    "personaLabel": "Salaried Professional",
-    "zone": "Hyderabad tech district",
-    "trustScore": 84,
+    "id": "TWIN-CUST_004549",
+    "customerId": "CUST_004549",
+    "accountId": "C1330735404",
+    "displayName": "Vyanjana Devan",
+    "personaId": "business-operator",
+    "personaLabel": "Business Operator",
+    "zone": "Jaipur, Kerala",
+    "trustScore": 79,
     "riskLevel": "low",
     "personaReasoning": {
       "scores": {
-        "college-student": 35.68,
-        "salaried-professional": 54.49,
-        "pensioner-senior": 53.82,
-        "small-business-owner": 21.4
+        "mobile-native-explorer": 31.68,
+        "structured-professional": 31.08,
+        "senior-steady-state": 18.0,
+        "business-operator": 44.69
       },
       "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
+        "Account segment and value movement suggest operator-style financial behavior."
       ]
     },
     "staticProfile": {
-      "age": 31,
-      "relationshipYears": 28.0,
+      "age": 34,
+      "gender": "Male",
+      "occupation": "Optometrist",
+      "incomeBand": "Medium (5L-15L)",
+      "segment": "SME",
+      "riskTier": "Medium",
+      "relationshipYears": 3,
+      "customerSince": "2023-03-28",
       "kycCompliant": "Y",
-      "mobileBanking": "N",
+      "kycLevel": "Level 2",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
       "internetBanking": "Y",
       "creditCardCount": 0,
-      "loanCount": 3,
-      "ruralBranch": "N"
+      "loanCount": 2,
+      "ruralBranch": "Y"
     },
     "behavioralBaseline": {
-      "txnsObserved": 33,
-      "preferredChannel": "upi",
-      "medianTxnHour": 13.0,
+      "txnsObserved": 14,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.0,
       "typicalAmountBand": {
-        "p50": 4878.92,
-        "p75": 11272.79,
-        "p90": 15109.12
+        "p50": 83181.03,
+        "p75": 106642.34,
+        "p90": 143967.16
       },
-      "counterpartyDiversity": 0.7,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0131,
+      "baselineConfidence": 0.77,
+      "highRiskEventRate": 0.1429,
+      "nightEventRatio": 0.3571,
+      "eventWindowDays": 1066
     },
     "financialRhythm": {
-      "salaryLikeMonths": 2,
-      "pensionLikeMonths": 3,
-      "emiMonths": 2,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "salary",
-          "confidence": 0.78,
-          "window": "days 1-5",
-          "avgAmount": 1475.52
+          "type": "login_rhythm",
+          "confidence": 0.94,
+          "window": "10:00 anchor",
+          "avgAmount": 106642.34,
+          "detail": "Observed from repeated identity events across the normal activity window."
         },
         {
-          "type": "pension",
-          "confidence": 0.8,
-          "window": "days 1-7",
-          "avgAmount": 983.68
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 117306.57,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         },
         {
-          "type": "emi",
-          "confidence": 0.76,
-          "window": "days 3-12",
-          "avgAmount": 1860.23
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 1240.15
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 361.71
+          "type": "recovery_guardrail",
+          "confidence": 0.9,
+          "window": "high-friction",
+          "avgAmount": 130669.58,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 32461.47,
-        "debitVolume": 128542.83,
-        "transferRatio": 0.06,
-        "upiRatio": 0.76
+        "creditVolume": 127970.81,
+        "debitVolume": 106642.34,
+        "transferRatio": 0.1429,
+        "upiRatio": 0.1429
       }
     },
     "deviceBaseline": {
       "familiarity": "medium",
       "preferredDevices": [
-        "Primary iPhone",
-        "Work Laptop"
+        "iPhone",
+        "Android"
       ],
-      "newDeviceTolerance": "guarded"
+      "newDeviceTolerance": "medium",
+      "deviceCount": 2,
+      "primaryDeviceId": "2288c204-9188-4b39-9c21-296b12ff264f",
+      "avgTrustScore": 54.0,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Jaipur",
+      "homeState": "Kerala",
+      "avgTrustScore": 94.0,
+      "trustedLocations": [
+        {
+          "id": "9ce1fd0f-f75a-4ca8-a301-adba0aae35a8",
+          "name": "Jaipur, Kerala",
+          "trust": 94,
+          "isHome": 1,
+          "lastSeen": "02 Oct 2025"
+        }
+      ],
+      "travelTolerance": "low"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_004549-1",
+          "name": "C487049140",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_004549-2",
+          "name": "C818785864",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 99.64,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 99.64,
+          "events": 14,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.73
     },
     "riskToleranceProfile": {
-      "stepUpThreshold": 58,
-      "recoverySensitivity": "medium",
-      "privacyMode": "consent-first"
+      "stepUpThreshold": 62,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Neha Iyer usually uses UPI with median ticket near INR 1,000.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for salaried professional should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 84
+        "score": 54.0
       },
       {
         "subject": "Location",
-        "score": 82
+        "score": 94.0
+      },
+      {
+        "subject": "Journey",
+        "score": 0.4
       },
       {
         "subject": "Network",
-        "score": 65
+        "score": 65.4
       },
       {
-        "subject": "Transaction",
-        "score": 82
+        "subject": "Behavior",
+        "score": 77
       },
       {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 79.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
+        "label": "Jan 2023",
+        "score": 77
+      },
+      {
+        "label": "Feb 2023",
+        "score": 78
+      },
+      {
+        "label": "Mar 2023",
         "score": 76
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 81
+        "label": "Apr 2023",
+        "score": 75
       },
       {
-        "label": "Device Match",
-        "score": 84
+        "label": "May 2023",
+        "score": 79
       },
       {
-        "label": "Current",
-        "score": 84
+        "label": "Jun 2023",
+        "score": 79
       }
     ],
     "devices": [
       {
-        "id": "DEV-5-IPH",
-        "name": "Primary iPhone",
-        "type": "Mobile",
-        "os": "iOS 17",
-        "trust": 93,
-        "status": "Trusted",
-        "lastSeen": "Now"
+        "id": "99528df4-f80a-4f59-8f25-751e0b1bf94d",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 66,
+        "status": "Active",
+        "lastSeen": "05 Jun 2024",
+        "isPrimary": 0,
+        "rooted": 0
       },
       {
-        "id": "DEV-5-MAC",
-        "name": "Work Laptop",
-        "type": "Desktop",
-        "os": "macOS 14",
-        "trust": 87,
-        "status": "Trusted",
-        "lastSeen": "2h ago"
+        "id": "2288c204-9188-4b39-9c21-296b12ff264f",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 42,
+        "status": "Active",
+        "lastSeen": "27 Apr 2022",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "9ce1fd0f-f75a-4ca8-a301-adba0aae35a8",
+        "name": "Jaipur, Kerala",
+        "trust": 94,
+        "isHome": 1,
+        "lastSeen": "02 Oct 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_004549-bene-1",
+        "name": "C487049140",
+        "txnCount": 1,
+        "relationship": "new"
       },
       {
-        "id": "DEV-5-NEW",
-        "name": "Unseen Device",
-        "type": "Mobile",
-        "os": "Android 14",
-        "trust": 35,
-        "status": "New",
-        "lastSeen": "Pending"
+        "id": "CUST_004549-bene-2",
+        "name": "C818785864",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 99.64,
+        "events": 14,
+        "label": "Device Change"
       }
     ]
   },
   {
-    "id": "CUST-TWIN-007",
-    "customerId": "CUST_007074",
-    "accountId": "ACCT_007095",
-    "displayName": "Suresh Menon",
-    "personaId": "pensioner-senior",
-    "personaLabel": "Pensioner / Senior Citizen",
-    "zone": "Kochi pension cluster",
-    "trustScore": 91,
-    "riskLevel": "low",
+    "id": "TWIN-CUST_002014",
+    "customerId": "CUST_002014",
+    "accountId": "C1411389339",
+    "displayName": "Chatresh Mahajan",
+    "personaId": "business-operator",
+    "personaLabel": "Business Operator",
+    "zone": "Pune, Gujarat",
+    "trustScore": 69,
+    "riskLevel": "medium",
     "personaReasoning": {
       "scores": {
-        "college-student": 34.2,
-        "salaried-professional": 69.0,
-        "pensioner-senior": 141.56,
-        "small-business-owner": 19.23
+        "mobile-native-explorer": 25.78,
+        "structured-professional": 42.81,
+        "senior-steady-state": 22.8,
+        "business-operator": 47.49
       },
       "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
+        "Account segment and value movement suggest operator-style financial behavior."
       ]
     },
     "staticProfile": {
       "age": 36,
-      "relationshipYears": 6.3,
-      "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "Y",
-      "creditCardCount": 0,
-      "loanCount": 1,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 90,
-      "preferredChannel": "upi",
-      "medianTxnHour": 14.0,
-      "typicalAmountBand": {
-        "p50": 10163.57,
-        "p75": 37331.78,
-        "p90": 53632.71
-      },
-      "counterpartyDiversity": 0.27,
-      "burstRatio": 2.8,
-      "baselineConfidence": 0.97
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 6,
-      "pensionLikeMonths": 9,
-      "emiMonths": 2,
-      "recurringObligations": [
-        {
-          "type": "salary",
-          "confidence": 0.9,
-          "window": "days 1-5",
-          "avgAmount": 2872.83
-        },
-        {
-          "type": "pension",
-          "confidence": 0.92,
-          "window": "days 1-7",
-          "avgAmount": 1915.22
-        },
-        {
-          "type": "emi",
-          "confidence": 0.76,
-          "window": "days 3-12",
-          "avgAmount": 1041.54
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 694.36
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 202.52
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 361977.15,
-        "debitVolume": 552743.95,
-        "transferRatio": 0.09,
-        "upiRatio": 0.78
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "low",
-      "preferredDevices": [
-        "Trusted Smartphone",
-        "Family Tablet"
-      ],
-      "newDeviceTolerance": "strict"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 46,
-      "recoverySensitivity": "very-high",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Suresh Menon usually uses UPI with median ticket near INR 902.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
-        "subject": "Device",
-        "score": 92
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 79
-      },
-      {
-        "subject": "Transaction",
-        "score": 67
-      },
-      {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 83
-      },
-      {
-        "label": "Monthly Rhythm",
-        "score": 88
-      },
-      {
-        "label": "Device Match",
-        "score": 91
-      },
-      {
-        "label": "Current",
-        "score": 91
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-6-MOB",
-        "name": "Trusted Smartphone",
-        "type": "Mobile",
-        "os": "Android 13",
-        "trust": 95,
-        "status": "Trusted",
-        "lastSeen": "5m ago"
-      },
-      {
-        "id": "DEV-6-TAB",
-        "name": "Family Tablet",
-        "type": "Tablet",
-        "os": "iPadOS",
-        "trust": 61,
-        "status": "Known",
-        "lastSeen": "3d ago"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-008",
-    "customerId": "CUST_084722",
-    "accountId": "ACCT_084980",
-    "displayName": "Madhavi Rao",
-    "personaId": "pensioner-senior",
-    "personaLabel": "Pensioner / Senior Citizen",
-    "zone": "Mysuru senior community",
-    "trustScore": 95,
-    "riskLevel": "low",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 57.41,
-        "salaried-professional": 72.42,
-        "pensioner-senior": 183.0,
-        "small-business-owner": 17.98
-      },
-      "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 25,
-      "relationshipYears": 15.0,
-      "kycCompliant": "Y",
+      "gender": "Female",
+      "occupation": "Local government officer",
+      "incomeBand": "High (>15L)",
+      "segment": "SME",
+      "riskTier": "High",
+      "relationshipYears": 12,
+      "customerSince": "2014-05-27",
+      "kycCompliant": "N",
+      "kycLevel": "Level 1",
+      "accountType": "Current",
+      "accountStatus": "Active",
       "mobileBanking": "Y",
       "internetBanking": "Y",
       "creditCardCount": 0,
-      "loanCount": 0,
+      "loanCount": 3,
       "ruralBranch": "N"
     },
     "behavioralBaseline": {
-      "txnsObserved": 86,
-      "preferredChannel": "upi",
-      "medianTxnHour": 14.0,
+      "txnsObserved": 15,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.0,
       "typicalAmountBand": {
-        "p50": 6492.0,
-        "p75": 19566.32,
-        "p90": 27410.92
+        "p50": 56345.37,
+        "p75": 72237.65,
+        "p90": 136562.12
       },
-      "counterpartyDiversity": 0.27,
-      "burstRatio": 2.69,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0044,
+      "baselineConfidence": 0.63,
+      "highRiskEventRate": 0.0667,
+      "nightEventRatio": 0.1333,
+      "eventWindowDays": 3442
     },
     "financialRhythm": {
-      "salaryLikeMonths": 8,
-      "pensionLikeMonths": 12,
-      "emiMonths": 2,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "salary",
-          "confidence": 0.95,
-          "window": "days 1-5",
-          "avgAmount": 3359.7
+          "type": "login_rhythm",
+          "confidence": 0.86,
+          "window": "10:00 anchor",
+          "avgAmount": 72237.65,
+          "detail": "Observed from repeated identity events across the normal activity window."
         },
         {
-          "type": "pension",
-          "confidence": 0.96,
-          "window": "days 1-7",
-          "avgAmount": 2239.8
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 79461.42,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         },
         {
-          "type": "emi",
-          "confidence": 0.76,
-          "window": "days 3-12",
-          "avgAmount": 2288.16
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 1525.44
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 444.92
+          "type": "recovery_guardrail",
+          "confidence": 0.89,
+          "window": "high-friction",
+          "avgAmount": 136562.12,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 349409.08,
-        "debitVolume": 208902.77,
-        "transferRatio": 0.12,
-        "upiRatio": 0.72
+        "creditVolume": 86685.19,
+        "debitVolume": 72237.65,
+        "transferRatio": 0.1333,
+        "upiRatio": 0.1333
       }
     },
     "deviceBaseline": {
-      "familiarity": "low",
+      "familiarity": "medium",
       "preferredDevices": [
-        "Trusted Smartphone",
-        "Family Tablet"
+        "Browser",
+        "Android"
       ],
-      "newDeviceTolerance": "strict"
+      "newDeviceTolerance": "medium",
+      "deviceCount": 2,
+      "primaryDeviceId": "80e4ba5d-0b83-4b9c-95a3-6e6211367d45",
+      "avgTrustScore": 78.5,
+      "trustedDeviceRatio": 0.5,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Pune",
+      "homeState": "Gujarat",
+      "avgTrustScore": 86.0,
+      "trustedLocations": [
+        {
+          "id": "4318c9d8-d8a4-4ac6-a416-9b15d461592a",
+          "name": "Pune, Gujarat",
+          "trust": 91,
+          "isHome": 1,
+          "lastSeen": "25 Oct 2024"
+        },
+        {
+          "id": "1b3edb5b-8617-40fe-87ee-c0cdfe5469f0",
+          "name": "Anantapuram, Telangana",
+          "trust": 81,
+          "isHome": 0,
+          "lastSeen": "26 Feb 2023"
+        }
+      ],
+      "travelTolerance": "medium"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002014-1",
+          "name": "C175027754",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002014-2",
+          "name": "M240735168",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 97.42,
+      "topJourneyType": "ACCOUNT_RECOVERY",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "ACCOUNT_RECOVERY",
+          "score": 97.42,
+          "events": 15,
+          "label": "Account Recovery"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.81
     },
     "riskToleranceProfile": {
-      "stepUpThreshold": 46,
-      "recoverySensitivity": "very-high",
-      "privacyMode": "consent-first"
+      "stepUpThreshold": 62,
+      "recoverySensitivity": "high",
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Madhavi Rao usually uses UPI with median ticket near INR 1,050.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 92
+        "score": 78.5
       },
       {
         "subject": "Location",
-        "score": 82
+        "score": 86.0
+      },
+      {
+        "subject": "Journey",
+        "score": 2.6
       },
       {
         "subject": "Network",
-        "score": 79
+        "score": 63.9
       },
       {
-        "subject": "Transaction",
-        "score": 68
+        "subject": "Behavior",
+        "score": 63
       },
       {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 69.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
-        "score": 87
+        "label": "Jan 2023",
+        "score": 72
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 92
+        "label": "Feb 2023",
+        "score": 71
       },
       {
-        "label": "Device Match",
-        "score": 95
+        "label": "Mar 2023",
+        "score": 75
       },
       {
-        "label": "Current",
-        "score": 95
-      }
-    ],
-    "devices": [
-      {
-        "id": "DEV-7-MOB",
-        "name": "Trusted Smartphone",
-        "type": "Mobile",
-        "os": "Android 13",
-        "trust": 95,
-        "status": "Trusted",
-        "lastSeen": "5m ago"
-      },
-      {
-        "id": "DEV-7-TAB",
-        "name": "Family Tablet",
-        "type": "Tablet",
-        "os": "iPadOS",
-        "trust": 61,
-        "status": "Known",
-        "lastSeen": "3d ago"
-      }
-    ]
-  },
-  {
-    "id": "CUST-TWIN-009",
-    "customerId": "CUST_065872",
-    "accountId": "ACCT_066065",
-    "displayName": "Harish Vora",
-    "personaId": "pensioner-senior",
-    "personaLabel": "Pensioner / Senior Citizen",
-    "zone": "Ahmedabad residential belt",
-    "trustScore": 96,
-    "riskLevel": "low",
-    "personaReasoning": {
-      "scores": {
-        "college-student": 35.73,
-        "salaried-professional": 58.82,
-        "pensioner-senior": 178.92,
-        "small-business-owner": 5.44
-      },
-      "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
-      ]
-    },
-    "staticProfile": {
-      "age": 59,
-      "relationshipYears": 8.9,
-      "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "N",
-      "creditCardCount": 0,
-      "loanCount": 0,
-      "ruralBranch": "N"
-    },
-    "behavioralBaseline": {
-      "txnsObserved": 86,
-      "preferredChannel": "upi",
-      "medianTxnHour": 16.0,
-      "typicalAmountBand": {
-        "p50": 4325.21,
-        "p75": 14590.83,
-        "p90": 20750.21
-      },
-      "counterpartyDiversity": 0.26,
-      "burstRatio": 1.91,
-      "baselineConfidence": 0.97
-    },
-    "financialRhythm": {
-      "salaryLikeMonths": 7,
-      "pensionLikeMonths": 11,
-      "emiMonths": 2,
-      "recurringObligations": [
-        {
-          "type": "salary",
-          "confidence": 0.93,
-          "window": "days 1-5",
-          "avgAmount": 1175.98
-        },
-        {
-          "type": "pension",
-          "confidence": 0.96,
-          "window": "days 1-7",
-          "avgAmount": 748.35
-        },
-        {
-          "type": "emi",
-          "confidence": 0.76,
-          "window": "days 3-12",
-          "avgAmount": 900.0
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 600.0
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 175.0
-        }
-      ],
-      "creditDebitShape": {
-        "creditVolume": 246954.98,
-        "debitVolume": 125012.73,
-        "transferRatio": 0.19,
-        "upiRatio": 0.65
-      }
-    },
-    "deviceBaseline": {
-      "familiarity": "low",
-      "preferredDevices": [
-        "Trusted Smartphone",
-        "Family Tablet"
-      ],
-      "newDeviceTolerance": "strict"
-    },
-    "riskToleranceProfile": {
-      "stepUpThreshold": 46,
-      "recoverySensitivity": "very-high",
-      "privacyMode": "consent-first"
-    },
-    "explanations": {
-      "normal": "Harish Vora usually uses UPI with median ticket near INR 570.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for pensioner / senior citizen should elevate risk."
-    },
-    "dimensions": [
-      {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
-        "subject": "Device",
-        "score": 92
-      },
-      {
-        "subject": "Location",
-        "score": 82
-      },
-      {
-        "subject": "Network",
-        "score": 79
-      },
-      {
-        "subject": "Transaction",
+        "label": "Apr 2023",
         "score": 74
       },
       {
-        "subject": "Recovery",
-        "score": 79
-      }
-    ],
-    "trustHistory": [
-      {
-        "label": "Baseline",
-        "score": 88
+        "label": "May 2023",
+        "score": 69
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 93
-      },
-      {
-        "label": "Device Match",
-        "score": 96
-      },
-      {
-        "label": "Current",
-        "score": 96
+        "label": "Jun 2023",
+        "score": 69
       }
     ],
     "devices": [
       {
-        "id": "DEV-8-MOB",
-        "name": "Trusted Smartphone",
-        "type": "Mobile",
-        "os": "Android 13",
+        "id": "294aaa5c-d045-4170-96b1-0cdfd6806d18",
+        "name": "Browser",
+        "type": "Browser",
+        "os": "Chrome",
         "trust": 95,
-        "status": "Trusted",
-        "lastSeen": "5m ago"
+        "status": "Active",
+        "lastSeen": "26 Apr 2026",
+        "isPrimary": 0,
+        "rooted": 0
       },
       {
-        "id": "DEV-8-TAB",
-        "name": "Family Tablet",
-        "type": "Tablet",
-        "os": "iPadOS",
-        "trust": 61,
-        "status": "Known",
-        "lastSeen": "3d ago"
+        "id": "80e4ba5d-0b83-4b9c-95a3-6e6211367d45",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 62,
+        "status": "Active",
+        "lastSeen": "11 Dec 2024",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "4318c9d8-d8a4-4ac6-a416-9b15d461592a",
+        "name": "Pune, Gujarat",
+        "trust": 91,
+        "isHome": 1,
+        "lastSeen": "25 Oct 2024"
+      },
+      {
+        "id": "1b3edb5b-8617-40fe-87ee-c0cdfe5469f0",
+        "name": "Anantapuram, Telangana",
+        "trust": 81,
+        "isHome": 0,
+        "lastSeen": "26 Feb 2023"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002014-bene-1",
+        "name": "C175027754",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_002014-bene-2",
+        "name": "M240735168",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "ACCOUNT_RECOVERY",
+        "score": 97.42,
+        "events": 15,
+        "label": "Account Recovery"
       }
     ]
   },
   {
-    "id": "CUST-TWIN-010",
-    "customerId": "CUST_119423",
-    "accountId": "ACCT_119780",
-    "displayName": "Pooja Jain",
-    "personaId": "small-business-owner",
-    "personaLabel": "Small Business Owner",
-    "zone": "Jaipur trader network",
-    "trustScore": 90,
+    "id": "TWIN-CUST_002255",
+    "customerId": "CUST_002255",
+    "accountId": "C451754258",
+    "displayName": "Vincent Rajagopal",
+    "personaId": "business-operator",
+    "personaLabel": "Business Operator",
+    "zone": "Bangalore, Kerala",
+    "trustScore": 91,
     "riskLevel": "low",
     "personaReasoning": {
       "scores": {
-        "college-student": 40.6,
-        "salaried-professional": 26.8,
-        "pensioner-senior": 41.18,
-        "small-business-owner": 44.55
+        "mobile-native-explorer": 12.78,
+        "structured-professional": 37.1,
+        "senior-steady-state": 24.06,
+        "business-operator": 37.55
       },
       "evidence": [
-        "Observed month-start recurring credits suggest structured salary rhythm.",
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior."
+        "Account segment and value movement suggest operator-style financial behavior."
       ]
     },
     "staticProfile": {
-      "age": 38,
-      "relationshipYears": 15.8,
+      "age": 57,
+      "gender": "Female",
+      "occupation": "Proofreader",
+      "incomeBand": "Low (<5L)",
+      "segment": "SME",
+      "riskTier": "Medium",
+      "relationshipYears": 3,
+      "customerSince": "2023-01-30",
       "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "N",
+      "kycLevel": "Level 3",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
       "creditCardCount": 0,
       "loanCount": 0,
       "ruralBranch": "Y"
     },
     "behavioralBaseline": {
-      "txnsObserved": 22,
-      "preferredChannel": "upi",
-      "medianTxnHour": 11.0,
+      "txnsObserved": 13,
+      "preferredChannel": "login",
+      "medianTxnHour": 9.0,
       "typicalAmountBand": {
-        "p50": 99775.9,
-        "p75": 404205.34,
-        "p90": 586863.0
+        "p50": 57523.93,
+        "p75": 73748.63,
+        "p90": 142946.27
       },
-      "counterpartyDiversity": 0.59,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0114,
+      "baselineConfidence": 0.99,
+      "highRiskEventRate": 0.0769,
+      "nightEventRatio": 0.2308,
+      "eventWindowDays": 1138
     },
     "financialRhythm": {
-      "salaryLikeMonths": 2,
-      "pensionLikeMonths": 2,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
       "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "salary",
-          "confidence": 0.78,
-          "window": "days 1-5",
-          "avgAmount": 4077.45
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "9:00 anchor",
+          "avgAmount": 73748.63,
+          "detail": "Observed from repeated identity events across the normal activity window."
         },
         {
-          "type": "pension",
-          "confidence": 0.78,
-          "window": "days 1-7",
-          "avgAmount": 4077.45
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 81123.49,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         },
         {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 372.51
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 108.65
+          "type": "recovery_guardrail",
+          "confidence": 0.89,
+          "window": "high-friction",
+          "avgAmount": 142946.27,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 48929.37,
-        "debitVolume": 2146140.36,
-        "transferRatio": 0.05,
-        "upiRatio": 0.82
+        "creditVolume": 88498.36,
+        "debitVolume": 73748.63,
+        "transferRatio": 0.1538,
+        "upiRatio": 0.1538
       }
     },
     "deviceBaseline": {
       "familiarity": "medium",
       "preferredDevices": [
-        "Merchant Tablet",
-        "Office Desktop"
+        "iPhone",
+        "Tablet"
       ],
-      "newDeviceTolerance": "guarded"
+      "newDeviceTolerance": "medium",
+      "deviceCount": 2,
+      "primaryDeviceId": "e1c4c7fe-43f9-40b6-8682-b8c6e8ce9dcc",
+      "avgTrustScore": 70.5,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Bangalore",
+      "homeState": "Kerala",
+      "avgTrustScore": 82.0,
+      "trustedLocations": [
+        {
+          "id": "4292cfd2-64f0-4252-ad0d-d541a3e466dd",
+          "name": "Bangalore, Kerala",
+          "trust": 97,
+          "isHome": 1,
+          "lastSeen": "31 Dec 2025"
+        },
+        {
+          "id": "7bb5e8ee-7322-4e68-be59-6e3a7738b16f",
+          "name": "Ballia, Telangana",
+          "trust": 67,
+          "isHome": 0,
+          "lastSeen": "28 Jul 2025"
+        }
+      ],
+      "travelTolerance": "medium"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002255-1",
+          "name": "C623494491",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002255-2",
+          "name": "M540878088",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 98.17,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 98.17,
+          "events": 13,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.81
     },
     "riskToleranceProfile": {
       "stepUpThreshold": 62,
       "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Pooja Jain usually uses UPI with median ticket near INR 220.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 84
+        "score": 70.5
       },
       {
         "subject": "Location",
-        "score": 76
+        "score": 82.0
+      },
+      {
+        "subject": "Journey",
+        "score": 1.8
       },
       {
         "subject": "Network",
-        "score": 69
+        "score": 63.8
       },
       {
-        "subject": "Transaction",
-        "score": 82
+        "subject": "Behavior",
+        "score": 99
       },
       {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 91.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
-        "score": 82
+        "label": "Jan 2023",
+        "score": 91
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 87
+        "label": "Feb 2023",
+        "score": 95
       },
       {
-        "label": "Device Match",
-        "score": 90
+        "label": "Mar 2023",
+        "score": 99
       },
       {
-        "label": "Current",
-        "score": 90
+        "label": "Apr 2023",
+        "score": 95
+      },
+      {
+        "label": "May 2023",
+        "score": 91
+      },
+      {
+        "label": "Jun 2023",
+        "score": 91
       }
     ],
     "devices": [
       {
-        "id": "DEV-9-POS",
-        "name": "Merchant Tablet",
+        "id": "136a4f21-0818-429e-99e2-d20c17e11f86",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 74,
+        "status": "Active",
+        "lastSeen": "29 Mar 2021",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "e1c4c7fe-43f9-40b6-8682-b8c6e8ce9dcc",
+        "name": "Tablet",
         "type": "Tablet",
-        "os": "Android 14",
-        "trust": 90,
-        "status": "Trusted",
-        "lastSeen": "1m ago"
+        "os": "Windows",
+        "trust": 67,
+        "status": "Active",
+        "lastSeen": "08 Aug 2021",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "4292cfd2-64f0-4252-ad0d-d541a3e466dd",
+        "name": "Bangalore, Kerala",
+        "trust": 97,
+        "isHome": 1,
+        "lastSeen": "31 Dec 2025"
       },
       {
-        "id": "DEV-9-DESK",
-        "name": "Office Desktop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 82,
-        "status": "Trusted",
-        "lastSeen": "30m ago"
+        "id": "7bb5e8ee-7322-4e68-be59-6e3a7738b16f",
+        "name": "Ballia, Telangana",
+        "trust": 67,
+        "isHome": 0,
+        "lastSeen": "28 Jul 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002255-bene-1",
+        "name": "C623494491",
+        "txnCount": 1,
+        "relationship": "new"
       },
       {
-        "id": "DEV-9-ALT",
-        "name": "Travel Browser",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 49,
-        "status": "Monitored",
-        "lastSeen": "9h ago"
+        "id": "CUST_002255-bene-2",
+        "name": "M540878088",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 98.17,
+        "events": 13,
+        "label": "Device Change"
       }
     ]
   },
   {
-    "id": "CUST-TWIN-011",
-    "customerId": "CUST_106390",
-    "accountId": "ACCT_106706",
-    "displayName": "Manoj Gupta",
-    "personaId": "small-business-owner",
-    "personaLabel": "Small Business Owner",
-    "zone": "Surat merchant route",
-    "trustScore": 77,
-    "riskLevel": "medium",
+    "id": "TWIN-CUST_002083",
+    "customerId": "CUST_002083",
+    "accountId": "C241438360",
+    "displayName": "Jagdish Dubey",
+    "personaId": "mobile-native-explorer",
+    "personaLabel": "Mobile Native Explorer",
+    "zone": "Mumbai, Gujarat",
+    "trustScore": 92,
+    "riskLevel": "low",
     "personaReasoning": {
       "scores": {
-        "college-student": 29.69,
-        "salaried-professional": 27.86,
-        "pensioner-senior": 37.05,
-        "small-business-owner": 39.24
+        "mobile-native-explorer": 42.18,
+        "structured-professional": 36.17,
+        "senior-steady-state": 16.0,
+        "business-operator": 16.71
       },
       "evidence": [
-        "Observed early-month recurring credits suggest pension-style inflow rhythm.",
-        "UPI channel dominates the account's day-to-day behavior.",
-        "Transfer usage is materially above the retail baseline, pointing to business-style movement."
+        "Multiple registered devices indicate a digitally active identity surface."
       ]
     },
     "staticProfile": {
-      "age": 40,
-      "relationshipYears": 10.0,
+      "age": 21,
+      "gender": "Female",
+      "occupation": "Solicitor, Scotland",
+      "incomeBand": "Low (<5L)",
+      "segment": "Retail",
+      "riskTier": "Medium",
+      "relationshipYears": 10,
+      "customerSince": "2015-10-05",
       "kycCompliant": "Y",
+      "kycLevel": "Level 2",
+      "accountType": "Current",
+      "accountStatus": "Active",
       "mobileBanking": "Y",
-      "internetBanking": "N",
+      "internetBanking": "Y",
       "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 15,
+      "preferredChannel": "login",
+      "medianTxnHour": 11.0,
+      "typicalAmountBand": {
+        "p50": 32005.86,
+        "p75": 41033.16,
+        "p90": 57085.4
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0042,
+      "baselineConfidence": 0.78,
+      "highRiskEventRate": 0.1333,
+      "nightEventRatio": 0.3333,
+      "eventWindowDays": 3579
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.94,
+          "window": "11:00 anchor",
+          "avgAmount": 41033.16,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 45136.48,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 49239.79,
+        "debitVolume": 41033.16,
+        "transferRatio": 0.1333,
+        "upiRatio": 0.2
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Laptop",
+        "iPhone"
+      ],
+      "newDeviceTolerance": "high",
+      "deviceCount": 3,
+      "primaryDeviceId": "e4c04058-6344-41ab-bcae-dc95b3d657fb",
+      "avgTrustScore": 57.33,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Mumbai",
+      "homeState": "Gujarat",
+      "avgTrustScore": 74.67,
+      "trustedLocations": [
+        {
+          "id": "e97bb8c5-ebb5-41d3-8728-be02ff671a05",
+          "name": "Mumbai, Gujarat",
+          "trust": 89,
+          "isHome": 1,
+          "lastSeen": "21 Feb 2019"
+        },
+        {
+          "id": "49b6a990-7911-47d4-8ca4-9f584ac512ac",
+          "name": "Medininagar, Maharashtra",
+          "trust": 75,
+          "isHome": 0,
+          "lastSeen": "02 Nov 2022"
+        },
+        {
+          "id": "aa484720-b249-44c5-982c-0032cda04ba0",
+          "name": "Ghaziabad, Kerala",
+          "trust": 60,
+          "isHome": 0,
+          "lastSeen": "24 Jan 2023"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002083-1",
+          "name": "C1423756812",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002083-2",
+          "name": "C266616250",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 99.34,
+      "topJourneyType": "NORMAL_LOGIN",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "NORMAL_LOGIN",
+          "score": 99.34,
+          "events": 15,
+          "label": "Normal Login"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.69
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 57.3
+      },
+      {
+        "subject": "Location",
+        "score": 74.7
+      },
+      {
+        "subject": "Journey",
+        "score": 0.7
+      },
+      {
+        "subject": "Network",
+        "score": 66.3
+      },
+      {
+        "subject": "Behavior",
+        "score": 78
+      },
+      {
+        "subject": "History",
+        "score": 92.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 94
+      },
+      {
+        "label": "Feb 2023",
+        "score": 95
+      },
+      {
+        "label": "Mar 2023",
+        "score": 91
+      },
+      {
+        "label": "Apr 2023",
+        "score": 95
+      },
+      {
+        "label": "May 2023",
+        "score": 92
+      },
+      {
+        "label": "Jun 2023",
+        "score": 92
+      }
+    ],
+    "devices": [
+      {
+        "id": "e3557275-8aaf-4a69-98ac-2e55d1d49322",
+        "name": "Laptop",
+        "type": "Laptop",
+        "os": "macOS",
+        "trust": 67,
+        "status": "Active",
+        "lastSeen": "02 May 2024",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "dd27a47b-103a-4b28-b657-72eacf8634b7",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 65,
+        "status": "Decommissioned",
+        "lastSeen": "28 Nov 2025",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "e4c04058-6344-41ab-bcae-dc95b3d657fb",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 40,
+        "status": "Active",
+        "lastSeen": "30 Nov 2021",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "e97bb8c5-ebb5-41d3-8728-be02ff671a05",
+        "name": "Mumbai, Gujarat",
+        "trust": 89,
+        "isHome": 1,
+        "lastSeen": "21 Feb 2019"
+      },
+      {
+        "id": "49b6a990-7911-47d4-8ca4-9f584ac512ac",
+        "name": "Medininagar, Maharashtra",
+        "trust": 75,
+        "isHome": 0,
+        "lastSeen": "02 Nov 2022"
+      },
+      {
+        "id": "aa484720-b249-44c5-982c-0032cda04ba0",
+        "name": "Ghaziabad, Kerala",
+        "trust": 60,
+        "isHome": 0,
+        "lastSeen": "24 Jan 2023"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002083-bene-1",
+        "name": "C1423756812",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_002083-bene-2",
+        "name": "C266616250",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "NORMAL_LOGIN",
+        "score": 99.34,
+        "events": 15,
+        "label": "Normal Login"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_004612",
+    "customerId": "CUST_004612",
+    "accountId": "C1692027033",
+    "displayName": "Pavani Rama",
+    "personaId": "mobile-native-explorer",
+    "personaLabel": "Mobile Native Explorer",
+    "zone": "Kolkata, Maharashtra",
+    "trustScore": 83,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 35.38,
+        "structured-professional": 35.02,
+        "senior-steady-state": 22.0,
+        "business-operator": 30.02
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Account segment and value movement suggest operator-style financial behavior."
+      ]
+    },
+    "staticProfile": {
+      "age": 34,
+      "gender": "Female",
+      "occupation": "Engineer, production",
+      "incomeBand": "Medium (5L-15L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 3,
+      "customerSince": "2023-02-07",
+      "kycCompliant": "N",
+      "kycLevel": "Level 1",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 1,
+      "loanCount": 2,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 15,
+      "preferredChannel": "login",
+      "medianTxnHour": 15.0,
+      "typicalAmountBand": {
+        "p50": 175496.76,
+        "p75": 224995.84,
+        "p90": 352188.13
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0143,
+      "baselineConfidence": 0.77,
+      "highRiskEventRate": 0.0667,
+      "nightEventRatio": 0.3333,
+      "eventWindowDays": 1046
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.94,
+          "window": "15:00 anchor",
+          "avgAmount": 224995.84,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 247495.42,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.89,
+          "window": "high-friction",
+          "avgAmount": 352188.13,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 269995.01,
+        "debitVolume": 224995.84,
+        "transferRatio": 0.1333,
+        "upiRatio": 0.2
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Browser",
+        "Laptop"
+      ],
+      "newDeviceTolerance": "high",
+      "deviceCount": 3,
+      "primaryDeviceId": "77b72fad-57ec-4731-af65-c44ecf14662f",
+      "avgTrustScore": 49.0,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Kolkata",
+      "homeState": "Maharashtra",
+      "avgTrustScore": 69.33,
+      "trustedLocations": [
+        {
+          "id": "2c4d6c1c-d286-486d-b5da-88ef4b54e81a",
+          "name": "Kolkata, Maharashtra",
+          "trust": 98,
+          "isHome": 1,
+          "lastSeen": "21 Mar 2026"
+        },
+        {
+          "id": "a8227457-7e53-43ae-950b-7fb29c619414",
+          "name": "Jhansi, Maharashtra",
+          "trust": 59,
+          "isHome": 0,
+          "lastSeen": "06 Mar 2026"
+        },
+        {
+          "id": "5cb685a7-af3c-42c5-9b5e-6036c1a52750",
+          "name": "Mau, Uttar Pradesh",
+          "trust": 51,
+          "isHome": 0,
+          "lastSeen": "01 Apr 2026"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_004612-1",
+          "name": "C520443798",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_004612-2",
+          "name": "C953025241",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 98.34,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 98.34,
+          "events": 15,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.74
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 49.0
+      },
+      {
+        "subject": "Location",
+        "score": 69.3
+      },
+      {
+        "subject": "Journey",
+        "score": 1.7
+      },
+      {
+        "subject": "Network",
+        "score": 65.2
+      },
+      {
+        "subject": "Behavior",
+        "score": 77
+      },
+      {
+        "subject": "History",
+        "score": 83.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 94
+      },
+      {
+        "label": "Feb 2023",
+        "score": 90
+      },
+      {
+        "label": "Mar 2023",
+        "score": 86
+      },
+      {
+        "label": "Apr 2023",
+        "score": 83
+      },
+      {
+        "label": "May 2023",
+        "score": 79
+      },
+      {
+        "label": "Jun 2023",
+        "score": 83
+      }
+    ],
+    "devices": [
+      {
+        "id": "77b72fad-57ec-4731-af65-c44ecf14662f",
+        "name": "Browser",
+        "type": "Browser",
+        "os": "Chrome",
+        "trust": 57,
+        "status": "Active",
+        "lastSeen": "28 Mar 2026",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "73f6a204-edf5-4db9-a2f8-2c4efb74102e",
+        "name": "Laptop",
+        "type": "Laptop",
+        "os": "Windows",
+        "trust": 47,
+        "status": "Active",
+        "lastSeen": "13 May 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "1ebdeade-4207-4d3c-b246-db228966dec2",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 43,
+        "status": "Active",
+        "lastSeen": "06 Dec 2025",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "2c4d6c1c-d286-486d-b5da-88ef4b54e81a",
+        "name": "Kolkata, Maharashtra",
+        "trust": 98,
+        "isHome": 1,
+        "lastSeen": "21 Mar 2026"
+      },
+      {
+        "id": "a8227457-7e53-43ae-950b-7fb29c619414",
+        "name": "Jhansi, Maharashtra",
+        "trust": 59,
+        "isHome": 0,
+        "lastSeen": "06 Mar 2026"
+      },
+      {
+        "id": "5cb685a7-af3c-42c5-9b5e-6036c1a52750",
+        "name": "Mau, Uttar Pradesh",
+        "trust": 51,
+        "isHome": 0,
+        "lastSeen": "01 Apr 2026"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_004612-bene-1",
+        "name": "C520443798",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_004612-bene-2",
+        "name": "C953025241",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 98.34,
+        "events": 15,
+        "label": "Device Change"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_000008",
+    "customerId": "CUST_000008",
+    "accountId": "C1832548028",
+    "displayName": "Aradhana Samra",
+    "personaId": "mobile-native-explorer",
+    "personaLabel": "Mobile Native Explorer",
+    "zone": "Chennai, Kerala",
+    "trustScore": 88,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 32.73,
+        "structured-professional": 32.42,
+        "senior-steady-state": 21.0,
+        "business-operator": 20.2
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Beneficiary graph breadth materially changes what normal network behavior looks like."
+      ]
+    },
+    "staticProfile": {
+      "age": 36,
+      "gender": "Male",
+      "occupation": "Solicitor, Scotland",
+      "incomeBand": "Low (<5L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 5,
+      "customerSince": "2020-06-21",
+      "kycCompliant": "N",
+      "kycLevel": "Level 1",
+      "accountType": "Salary",
+      "accountStatus": "Dormant",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 12,
+      "preferredChannel": "login",
+      "medianTxnHour": 15.5,
+      "typicalAmountBand": {
+        "p50": 81553.12,
+        "p75": 104555.28,
+        "p90": 169825.0
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.007,
+      "baselineConfidence": 0.68,
+      "highRiskEventRate": 0.0833,
+      "nightEventRatio": 0.3333,
+      "eventWindowDays": 1720
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.89,
+          "window": "15:00 anchor",
+          "avgAmount": 104555.28,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 115010.8,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.88,
+          "window": "high-friction",
+          "avgAmount": 169825.0,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 125466.33,
+        "debitVolume": 104555.28,
+        "transferRatio": 0.25,
+        "upiRatio": 0.25
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Android",
+        "iPhone"
+      ],
+      "newDeviceTolerance": "high",
+      "deviceCount": 3,
+      "primaryDeviceId": "e479ed51-88f9-40ac-9b1b-6951a49df1f9",
+      "avgTrustScore": 55.33,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Chennai",
+      "homeState": "Kerala",
+      "avgTrustScore": 91.0,
+      "trustedLocations": [
+        {
+          "id": "7364d9f3-13c5-4162-a328-1fcccdde8aa3",
+          "name": "Chennai, Kerala",
+          "trust": 91,
+          "isHome": 1,
+          "lastSeen": "15 Mar 2026"
+        }
+      ],
+      "travelTolerance": "low"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 3,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_000008-1",
+          "name": "C1546261236",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_000008-2",
+          "name": "C611051119",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_000008-3",
+          "name": "M977326580",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 96.72,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 96.72,
+          "events": 12,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 3,
+      "txnCount": 3,
+      "networkRiskScore": 1.37
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 55.3
+      },
+      {
+        "subject": "Location",
+        "score": 91.0
+      },
+      {
+        "subject": "Journey",
+        "score": 3.3
+      },
+      {
+        "subject": "Network",
+        "score": 72.5
+      },
+      {
+        "subject": "Behavior",
+        "score": 68
+      },
+      {
+        "subject": "History",
+        "score": 88.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 92
+      },
+      {
+        "label": "Feb 2023",
+        "score": 96
+      },
+      {
+        "label": "Mar 2023",
+        "score": 99
+      },
+      {
+        "label": "Apr 2023",
+        "score": 95
+      },
+      {
+        "label": "May 2023",
+        "score": 90
+      },
+      {
+        "label": "Jun 2023",
+        "score": 88
+      }
+    ],
+    "devices": [
+      {
+        "id": "e479ed51-88f9-40ac-9b1b-6951a49df1f9",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 60,
+        "status": "Active",
+        "lastSeen": "25 Dec 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "0c7ee7ba-5ae8-4581-b356-b5383c5b0edd",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 56,
+        "status": "Active",
+        "lastSeen": "07 Jun 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "e08d79ab-1c46-41be-8eb3-0360f9a5d381",
+        "name": "Laptop",
+        "type": "Laptop",
+        "os": "Linux",
+        "trust": 50,
+        "status": "Active",
+        "lastSeen": "28 Apr 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "7364d9f3-13c5-4162-a328-1fcccdde8aa3",
+        "name": "Chennai, Kerala",
+        "trust": 91,
+        "isHome": 1,
+        "lastSeen": "15 Mar 2026"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_000008-bene-1",
+        "name": "C1546261236",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_000008-bene-2",
+        "name": "C611051119",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_000008-bene-3",
+        "name": "M977326580",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 96.72,
+        "events": 12,
+        "label": "Device Change"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_009132",
+    "customerId": "CUST_009132",
+    "accountId": "C893296136",
+    "displayName": "Ryan Mitra",
+    "personaId": "mobile-native-explorer",
+    "personaLabel": "Mobile Native Explorer",
+    "zone": "Kolkata, Tamil Nadu",
+    "trustScore": 81,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 32.94,
+        "structured-professional": 31.02,
+        "senior-steady-state": 25.14,
+        "business-operator": 25.75
+      },
+      "evidence": [
+        "Persona selected from the strongest fit across identity context, journey posture, and network breadth."
+      ]
+    },
+    "staticProfile": {
+      "age": 32,
+      "gender": "Male",
+      "occupation": "Statistician",
+      "incomeBand": "Low (<5L)",
+      "segment": "Corporate",
+      "riskTier": "Low",
+      "relationshipYears": 3,
+      "customerSince": "2022-08-16",
+      "kycCompliant": "N",
+      "kycLevel": "Level 1",
+      "accountType": "Salary",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 2,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 14,
+      "preferredChannel": "login",
+      "medianTxnHour": 9.5,
+      "typicalAmountBand": {
+        "p50": 52676.2,
+        "p75": 67533.6,
+        "p90": 91170.35
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0103,
+      "baselineConfidence": 0.91,
+      "highRiskEventRate": 0.1429,
+      "nightEventRatio": 0.2857,
+      "eventWindowDays": 1356
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "9:00 anchor",
+          "avgAmount": 67533.6,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 74286.95,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 81040.31,
+        "debitVolume": 67533.6,
+        "transferRatio": 0.1429,
+        "upiRatio": 0.1429
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "medium",
+      "preferredDevices": [
+        "Android",
+        "iPhone"
+      ],
+      "newDeviceTolerance": "high",
+      "deviceCount": 2,
+      "primaryDeviceId": "fed022c1-e128-4f85-b9af-4571e39d1b5e",
+      "avgTrustScore": 93.5,
+      "trustedDeviceRatio": 1.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Kolkata",
+      "homeState": "Tamil Nadu",
+      "avgTrustScore": 99.0,
+      "trustedLocations": [
+        {
+          "id": "301b9367-e606-4958-9dd0-dce0a9f50ab1",
+          "name": "Kolkata, Tamil Nadu",
+          "trust": 99,
+          "isHome": 1,
+          "lastSeen": "07 Dec 2025"
+        }
+      ],
+      "travelTolerance": "low"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_009132-1",
+          "name": "C2016641206",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_009132-2",
+          "name": "C303498424",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 99.72,
+      "topJourneyType": "PAYMENT",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "PAYMENT",
+          "score": 99.72,
+          "events": 14,
+          "label": "Payment"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.75
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 58,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 93.5
+      },
+      {
+        "subject": "Location",
+        "score": 99.0
+      },
+      {
+        "subject": "Journey",
+        "score": 0.3
+      },
+      {
+        "subject": "Network",
+        "score": 65.0
+      },
+      {
+        "subject": "Behavior",
+        "score": 91
+      },
+      {
+        "subject": "History",
+        "score": 81.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 87
+      },
+      {
+        "label": "Feb 2023",
+        "score": 82
+      },
+      {
+        "label": "Mar 2023",
+        "score": 78
+      },
+      {
+        "label": "Apr 2023",
+        "score": 80
+      },
+      {
+        "label": "May 2023",
+        "score": 84
+      },
+      {
+        "label": "Jun 2023",
+        "score": 81
+      }
+    ],
+    "devices": [
+      {
+        "id": "a987adac-4a03-4480-b961-6d839d344ea7",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 96,
+        "status": "Active",
+        "lastSeen": "03 Apr 2023",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "fed022c1-e128-4f85-b9af-4571e39d1b5e",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 91,
+        "status": "Active",
+        "lastSeen": "25 Jan 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "301b9367-e606-4958-9dd0-dce0a9f50ab1",
+        "name": "Kolkata, Tamil Nadu",
+        "trust": 99,
+        "isHome": 1,
+        "lastSeen": "07 Dec 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_009132-bene-1",
+        "name": "C2016641206",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_009132-bene-2",
+        "name": "C303498424",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "PAYMENT",
+        "score": 99.72,
+        "events": 14,
+        "label": "Payment"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_006993",
+    "customerId": "CUST_006993",
+    "accountId": "C1767126031",
+    "displayName": "Chaitaly Solanki",
+    "personaId": "senior-steady-state",
+    "personaLabel": "Senior Steady-State",
+    "zone": "Lucknow, Kerala",
+    "trustScore": 81,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 17.28,
+        "structured-professional": 38.37,
+        "senior-steady-state": 52.25,
+        "business-operator": 19.18
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Age and lower context variance point to a steadier, lower-tolerance trust baseline."
+      ]
+    },
+    "staticProfile": {
+      "age": 71,
+      "gender": "Male",
+      "occupation": "Call centre manager",
+      "incomeBand": "Medium (5L-15L)",
+      "segment": "Corporate",
+      "riskTier": "Low",
+      "relationshipYears": 4,
+      "customerSince": "2021-06-06",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 2",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "Y"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 11,
+      "preferredChannel": "login",
+      "medianTxnHour": 8.0,
+      "typicalAmountBand": {
+        "p50": 89318.99,
+        "p75": 114511.52,
+        "p90": 198913.16
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0069,
+      "baselineConfidence": 0.72,
+      "highRiskEventRate": 0.0909,
+      "nightEventRatio": 0.2727,
+      "eventWindowDays": 1594
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.91,
+          "window": "8:00 anchor",
+          "avgAmount": 114511.52,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 125962.68,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 137413.83,
+        "debitVolume": 114511.52,
+        "transferRatio": 0.1818,
+        "upiRatio": 0.2727
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Browser",
+        "Android"
+      ],
+      "newDeviceTolerance": "low",
+      "deviceCount": 3,
+      "primaryDeviceId": "8e20bac3-40b9-4d3f-a796-f3d7f711664a",
+      "avgTrustScore": 77.0,
+      "trustedDeviceRatio": 0.6667,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Lucknow",
+      "homeState": "Kerala",
+      "avgTrustScore": 69.33,
+      "trustedLocations": [
+        {
+          "id": "feb00d3f-90e0-40cc-87dc-5391465bd447",
+          "name": "Lucknow, Kerala",
+          "trust": 87,
+          "isHome": 1,
+          "lastSeen": "17 Dec 2025"
+        },
+        {
+          "id": "b1176001-7466-439b-b286-2e2bc8ef43bf",
+          "name": "Udaipur, Uttar Pradesh",
+          "trust": 62,
+          "isHome": 0,
+          "lastSeen": "09 Oct 2023"
+        },
+        {
+          "id": "768b06d8-6352-48f7-ae0e-129960d410fe",
+          "name": "Bettiah, Kerala",
+          "trust": 59,
+          "isHome": 0,
+          "lastSeen": "23 Jun 2025"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_006993-1",
+          "name": "C1176447033",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_006993-2",
+          "name": "C876883658",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 96.57,
+      "topJourneyType": "BENEFICIARY_ADD",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "BENEFICIARY_ADD",
+          "score": 96.57,
+          "events": 11,
+          "label": "Beneficiary Add"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.92
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 77.0
+      },
+      {
+        "subject": "Location",
+        "score": 69.3
+      },
+      {
+        "subject": "Journey",
+        "score": 3.4
+      },
+      {
+        "subject": "Network",
+        "score": 61.6
+      },
+      {
+        "subject": "Behavior",
+        "score": 72
+      },
+      {
+        "subject": "History",
+        "score": 81.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 80
+      },
+      {
+        "label": "Feb 2023",
+        "score": 84
+      },
+      {
+        "label": "Mar 2023",
+        "score": 80
+      },
+      {
+        "label": "Apr 2023",
+        "score": 78
+      },
+      {
+        "label": "May 2023",
+        "score": 82
+      },
+      {
+        "label": "Jun 2023",
+        "score": 81
+      }
+    ],
+    "devices": [
+      {
+        "id": "8e20bac3-40b9-4d3f-a796-f3d7f711664a",
+        "name": "Browser",
+        "type": "Browser",
+        "os": "Safari",
+        "trust": 91,
+        "status": "Active",
+        "lastSeen": "16 Jan 2026",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "b2f0767d-6b2d-41fe-9838-4d4aad26a3a7",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 91,
+        "status": "Active",
+        "lastSeen": "08 Apr 2025",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "108fbc06-1c1b-40fc-a8a2-55d1bca05d49",
+        "name": "Browser",
+        "type": "Browser",
+        "os": "Edge",
+        "trust": 49,
+        "status": "Active",
+        "lastSeen": "15 Feb 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "feb00d3f-90e0-40cc-87dc-5391465bd447",
+        "name": "Lucknow, Kerala",
+        "trust": 87,
+        "isHome": 1,
+        "lastSeen": "17 Dec 2025"
+      },
+      {
+        "id": "b1176001-7466-439b-b286-2e2bc8ef43bf",
+        "name": "Udaipur, Uttar Pradesh",
+        "trust": 62,
+        "isHome": 0,
+        "lastSeen": "09 Oct 2023"
+      },
+      {
+        "id": "768b06d8-6352-48f7-ae0e-129960d410fe",
+        "name": "Bettiah, Kerala",
+        "trust": 59,
+        "isHome": 0,
+        "lastSeen": "23 Jun 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_006993-bene-1",
+        "name": "C1176447033",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_006993-bene-2",
+        "name": "C876883658",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "BENEFICIARY_ADD",
+        "score": 96.57,
+        "events": 11,
+        "label": "Beneficiary Add"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_002186",
+    "customerId": "CUST_002186",
+    "accountId": "C2053049853",
+    "displayName": "Advika Kannan",
+    "personaId": "senior-steady-state",
+    "personaLabel": "Senior Steady-State",
+    "zone": "Mumbai, Rajasthan",
+    "trustScore": 72,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 18.67,
+        "structured-professional": 43.41,
+        "senior-steady-state": 43.6,
+        "business-operator": 15.34
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Age and lower context variance point to a steadier, lower-tolerance trust baseline."
+      ]
+    },
+    "staticProfile": {
+      "age": 67,
+      "gender": "Female",
+      "occupation": "Primary school teacher",
+      "incomeBand": "Low (<5L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 4,
+      "customerSince": "2021-07-06",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 2",
+      "accountType": "Savings",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 8,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.5,
+      "typicalAmountBand": {
+        "p50": 7765.0,
+        "p75": 9955.13,
+        "p90": 18477.38
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0048,
+      "baselineConfidence": 0.82,
+      "highRiskEventRate": 0.0,
+      "nightEventRatio": 0.375,
+      "eventWindowDays": 1674
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.96,
+          "window": "10:00 anchor",
+          "avgAmount": 9955.13,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 10950.64,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.89,
+          "window": "high-friction",
+          "avgAmount": 18477.38,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 11946.16,
+        "debitVolume": 9955.13,
+        "transferRatio": 0.25,
+        "upiRatio": 0.375
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Android",
+        "Laptop"
+      ],
+      "newDeviceTolerance": "low",
+      "deviceCount": 3,
+      "primaryDeviceId": "54b26fe4-fdee-4cd5-b639-cbc9bc256f4b",
+      "avgTrustScore": 65.67,
+      "trustedDeviceRatio": 0.3333,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Mumbai",
+      "homeState": "Rajasthan",
+      "avgTrustScore": 83.0,
+      "trustedLocations": [
+        {
+          "id": "68b1bd4b-b68e-4e7c-9105-e73b5565bc97",
+          "name": "Mumbai, Rajasthan",
+          "trust": 92,
+          "isHome": 1,
+          "lastSeen": "10 Aug 2025"
+        },
+        {
+          "id": "8b59945b-9539-4d58-9b23-dc382f87784e",
+          "name": "Davanagere, Telangana",
+          "trust": 74,
+          "isHome": 0,
+          "lastSeen": "02 Jul 2025"
+        }
+      ],
+      "travelTolerance": "medium"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002186-1",
+          "name": "M196117853",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002186-2",
+          "name": "M949690564",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 97.61,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 97.61,
+          "events": 8,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.84
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 65.7
+      },
+      {
+        "subject": "Location",
+        "score": 83.0
+      },
+      {
+        "subject": "Journey",
+        "score": 2.4
+      },
+      {
+        "subject": "Network",
+        "score": 63.2
+      },
+      {
+        "subject": "Behavior",
+        "score": 82
+      },
+      {
+        "subject": "History",
+        "score": 72.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 78
+      },
+      {
+        "label": "Feb 2023",
+        "score": 76
+      },
+      {
+        "label": "Mar 2023",
+        "score": 71
+      },
+      {
+        "label": "Apr 2023",
+        "score": 75
+      },
+      {
+        "label": "May 2023",
+        "score": 70
+      },
+      {
+        "label": "Jun 2023",
+        "score": 72
+      }
+    ],
+    "devices": [
+      {
+        "id": "0035b2ef-a8fc-4f2d-8985-8f3acad61203",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 89,
+        "status": "Active",
+        "lastSeen": "23 Apr 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "5484648f-fe29-41da-b3ef-8864637f196a",
+        "name": "Laptop",
+        "type": "Laptop",
+        "os": "Windows",
+        "trust": 63,
+        "status": "Active",
+        "lastSeen": "12 Sep 2024",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "54b26fe4-fdee-4cd5-b639-cbc9bc256f4b",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 45,
+        "status": "Active",
+        "lastSeen": "01 Mar 2023",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "68b1bd4b-b68e-4e7c-9105-e73b5565bc97",
+        "name": "Mumbai, Rajasthan",
+        "trust": 92,
+        "isHome": 1,
+        "lastSeen": "10 Aug 2025"
+      },
+      {
+        "id": "8b59945b-9539-4d58-9b23-dc382f87784e",
+        "name": "Davanagere, Telangana",
+        "trust": 74,
+        "isHome": 0,
+        "lastSeen": "02 Jul 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002186-bene-1",
+        "name": "M196117853",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_002186-bene-2",
+        "name": "M949690564",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 97.61,
+        "events": 8,
+        "label": "Device Change"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_006007",
+    "customerId": "CUST_006007",
+    "accountId": "C212009087",
+    "displayName": "Niharika Raj",
+    "personaId": "senior-steady-state",
+    "personaLabel": "Senior Steady-State",
+    "zone": "Mumbai, Uttar Pradesh",
+    "trustScore": 80,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 22.58,
+        "structured-professional": 33.81,
+        "senior-steady-state": 38.4,
+        "business-operator": 22.92
+      },
+      "evidence": [
+        "Age and lower context variance point to a steadier, lower-tolerance trust baseline."
+      ]
+    },
+    "staticProfile": {
+      "age": 63,
+      "gender": "Male",
+      "occupation": "Advertising account executive",
+      "incomeBand": "High (>15L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 4,
+      "customerSince": "2021-10-29",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 2",
+      "accountType": "Business",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 1,
       "loanCount": 1,
       "ruralBranch": "N"
     },
     "behavioralBaseline": {
-      "txnsObserved": 21,
-      "preferredChannel": "upi",
-      "medianTxnHour": 13.0,
+      "txnsObserved": 15,
+      "preferredChannel": "login",
+      "medianTxnHour": 14.0,
       "typicalAmountBand": {
-        "p50": 42792.52,
-        "p75": 160346.26,
-        "p90": 230878.5
+        "p50": 106117.81,
+        "p75": 136048.48,
+        "p90": 224389.38
       },
-      "counterpartyDiversity": 0.52,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0093,
+      "baselineConfidence": 0.87,
+      "highRiskEventRate": 0.2,
+      "nightEventRatio": 0.3333,
+      "eventWindowDays": 1616
     },
     "financialRhythm": {
-      "salaryLikeMonths": 1,
-      "pensionLikeMonths": 2,
-      "emiMonths": 1,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "pension",
-          "confidence": 0.78,
-          "window": "days 1-7",
-          "avgAmount": 2253.63
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "14:00 anchor",
+          "avgAmount": 136048.48,
+          "detail": "Observed from repeated identity events across the normal activity window."
         },
         {
-          "type": "emi",
-          "confidence": 0.72,
-          "window": "days 3-12",
-          "avgAmount": 1164.33
-        },
-        {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 776.22
-        },
-        {
-          "type": "subscription",
-          "confidence": 0.56,
-          "window": "days 10-25",
-          "avgAmount": 226.4
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 149653.32,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 36058.08,
-        "debitVolume": 862584.82,
-        "transferRatio": 0.29,
-        "upiRatio": 0.62
+        "creditVolume": 163258.17,
+        "debitVolume": 136048.48,
+        "transferRatio": 0.1333,
+        "upiRatio": 0.1333
       }
     },
     "deviceBaseline": {
       "familiarity": "medium",
       "preferredDevices": [
-        "Merchant Tablet",
-        "Office Desktop"
+        "Android",
+        "Android"
       ],
-      "newDeviceTolerance": "guarded"
+      "newDeviceTolerance": "low",
+      "deviceCount": 2,
+      "primaryDeviceId": "ee4f787b-bceb-4c20-ae21-c67de66ad1e5",
+      "avgTrustScore": 70.5,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Mumbai",
+      "homeState": "Uttar Pradesh",
+      "avgTrustScore": 76.67,
+      "trustedLocations": [
+        {
+          "id": "c7e86700-f8f1-4252-8410-aba1ad9824bc",
+          "name": "Mumbai, Uttar Pradesh",
+          "trust": 92,
+          "isHome": 1,
+          "lastSeen": "08 Oct 2025"
+        },
+        {
+          "id": "80654bc5-9020-42e1-8abd-010167d25259",
+          "name": "Vasai-Virar, Kerala",
+          "trust": 83,
+          "isHome": 0,
+          "lastSeen": "06 Apr 2025"
+        },
+        {
+          "id": "87d2db6e-c7ae-41b0-9c02-47dc2d2b07e1",
+          "name": "Kulti, Tamil Nadu",
+          "trust": 55,
+          "isHome": 0,
+          "lastSeen": "05 Aug 2023"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_006007-1",
+          "name": "C1593640844",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_006007-2",
+          "name": "C939001366",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 98.38,
+      "topJourneyType": "NORMAL_LOGIN",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "NORMAL_LOGIN",
+          "score": 98.38,
+          "events": 15,
+          "label": "Normal Login"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.73
     },
     "riskToleranceProfile": {
-      "stepUpThreshold": 62,
-      "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Manoj Gupta usually uses UPI with median ticket near INR 400.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 84
+        "score": 70.5
       },
       {
         "subject": "Location",
-        "score": 82
+        "score": 76.7
+      },
+      {
+        "subject": "Journey",
+        "score": 1.6
       },
       {
         "subject": "Network",
-        "score": 71
+        "score": 65.3
       },
       {
-        "subject": "Transaction",
-        "score": 82
+        "subject": "Behavior",
+        "score": 87
       },
       {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 80.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
-        "score": 69
+        "label": "Jan 2023",
+        "score": 75
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 74
+        "label": "Feb 2023",
+        "score": 76
       },
       {
-        "label": "Device Match",
+        "label": "Mar 2023",
+        "score": 80
+      },
+      {
+        "label": "Apr 2023",
+        "score": 78
+      },
+      {
+        "label": "May 2023",
         "score": 77
       },
       {
-        "label": "Current",
-        "score": 77
+        "label": "Jun 2023",
+        "score": 80
       }
     ],
     "devices": [
       {
-        "id": "DEV-10-POS",
-        "name": "Merchant Tablet",
-        "type": "Tablet",
-        "os": "Android 14",
-        "trust": 90,
-        "status": "Trusted",
-        "lastSeen": "1m ago"
+        "id": "ee4f787b-bceb-4c20-ae21-c67de66ad1e5",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 78,
+        "status": "Active",
+        "lastSeen": "24 Mar 2024",
+        "isPrimary": 1,
+        "rooted": 0
       },
       {
-        "id": "DEV-10-DESK",
-        "name": "Office Desktop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 82,
-        "status": "Trusted",
-        "lastSeen": "30m ago"
+        "id": "735e715b-78cc-4498-8c84-87c3a3222421",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 63,
+        "status": "Active",
+        "lastSeen": "12 Jun 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "c7e86700-f8f1-4252-8410-aba1ad9824bc",
+        "name": "Mumbai, Uttar Pradesh",
+        "trust": 92,
+        "isHome": 1,
+        "lastSeen": "08 Oct 2025"
       },
       {
-        "id": "DEV-10-ALT",
-        "name": "Travel Browser",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 49,
-        "status": "Monitored",
-        "lastSeen": "9h ago"
+        "id": "80654bc5-9020-42e1-8abd-010167d25259",
+        "name": "Vasai-Virar, Kerala",
+        "trust": 83,
+        "isHome": 0,
+        "lastSeen": "06 Apr 2025"
+      },
+      {
+        "id": "87d2db6e-c7ae-41b0-9c02-47dc2d2b07e1",
+        "name": "Kulti, Tamil Nadu",
+        "trust": 55,
+        "isHome": 0,
+        "lastSeen": "05 Aug 2023"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_006007-bene-1",
+        "name": "C1593640844",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_006007-bene-2",
+        "name": "C939001366",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "NORMAL_LOGIN",
+        "score": 98.38,
+        "events": 15,
+        "label": "Normal Login"
       }
     ]
   },
   {
-    "id": "CUST-TWIN-012",
-    "customerId": "CUST_125192",
-    "accountId": "ACCT_125563",
-    "displayName": "Farhan Ali",
-    "personaId": "small-business-owner",
-    "personaLabel": "Small Business Owner",
-    "zone": "Lucknow enterprise block",
-    "trustScore": 79,
+    "id": "TWIN-CUST_002722",
+    "customerId": "CUST_002722",
+    "accountId": "C914597152",
+    "displayName": "Shivansh Boase",
+    "personaId": "senior-steady-state",
+    "personaLabel": "Senior Steady-State",
+    "zone": "Jaipur, West Bengal",
+    "trustScore": 64,
     "riskLevel": "medium",
     "personaReasoning": {
       "scores": {
-        "college-student": 27.16,
-        "salaried-professional": 14.4,
-        "pensioner-senior": 23.89,
-        "small-business-owner": 39.72
+        "mobile-native-explorer": 14.87,
+        "structured-professional": 50.12,
+        "senior-steady-state": 58.97,
+        "business-operator": 38.35
       },
       "evidence": [
-        "UPI channel dominates the account's day-to-day behavior."
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Age and lower context variance point to a steadier, lower-tolerance trust baseline.",
+        "Account segment and value movement suggest operator-style financial behavior."
       ]
     },
     "staticProfile": {
-      "age": 49,
-      "relationshipYears": 12.9,
+      "age": 73,
+      "gender": "Female",
+      "occupation": "Phytotherapist",
+      "incomeBand": "Medium (5L-15L)",
+      "segment": "SME",
+      "riskTier": "Low",
+      "relationshipYears": 7,
+      "customerSince": "2019-04-25",
       "kycCompliant": "Y",
-      "mobileBanking": "N",
-      "internetBanking": "N",
+      "kycLevel": "Level 3",
+      "accountType": "Salary",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "Y"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 7,
+      "preferredChannel": "login",
+      "medianTxnHour": 18.0,
+      "typicalAmountBand": {
+        "p50": 70418.67,
+        "p75": 90280.35,
+        "p90": 180365.68
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0042,
+      "baselineConfidence": 0.93,
+      "highRiskEventRate": 0.0,
+      "nightEventRatio": 0.1429,
+      "eventWindowDays": 1675
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "18:00 anchor",
+          "avgAmount": 90280.35,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 99308.38,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 108336.41,
+        "debitVolume": 90280.35,
+        "transferRatio": 0.2857,
+        "upiRatio": 0.4286
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Android",
+        "iPhone"
+      ],
+      "newDeviceTolerance": "low",
+      "deviceCount": 3,
+      "primaryDeviceId": "c2d41809-9c96-4a4a-a4ad-7c9e590f7e71",
+      "avgTrustScore": 65.0,
+      "trustedDeviceRatio": 0.3333,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Jaipur",
+      "homeState": "West Bengal",
+      "avgTrustScore": 85.0,
+      "trustedLocations": [
+        {
+          "id": "09c2a8c6-2e8c-482b-a5d7-c0de8045d514",
+          "name": "Jaipur, West Bengal",
+          "trust": 85,
+          "isHome": 1,
+          "lastSeen": "02 Nov 2025"
+        }
+      ],
+      "travelTolerance": "low"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002722-1",
+          "name": "C805169808",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002722-2",
+          "name": "M256912081",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 98.89,
+      "topJourneyType": "PAYMENT",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "PAYMENT",
+          "score": 98.89,
+          "events": 7,
+          "label": "Payment"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.63
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 46,
+      "recoverySensitivity": "very-high",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 65.0
+      },
+      {
+        "subject": "Location",
+        "score": 85.0
+      },
+      {
+        "subject": "Journey",
+        "score": 1.1
+      },
+      {
+        "subject": "Network",
+        "score": 67.5
+      },
+      {
+        "subject": "Behavior",
+        "score": 93
+      },
+      {
+        "subject": "History",
+        "score": 64.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 75
+      },
+      {
+        "label": "Feb 2023",
+        "score": 72
+      },
+      {
+        "label": "Mar 2023",
+        "score": 69
+      },
+      {
+        "label": "Apr 2023",
+        "score": 65
+      },
+      {
+        "label": "May 2023",
+        "score": 60
+      },
+      {
+        "label": "Jun 2023",
+        "score": 64
+      }
+    ],
+    "devices": [
+      {
+        "id": "07f97f5f-828d-4ca6-a684-5d7b82d2bb42",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 93,
+        "status": "Active",
+        "lastSeen": "03 Aug 2023",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "c2d41809-9c96-4a4a-a4ad-7c9e590f7e71",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 60,
+        "status": "Active",
+        "lastSeen": "21 May 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "e5278980-bcae-4bde-a9f5-a8cce66cb8f6",
+        "name": "Laptop",
+        "type": "Laptop",
+        "os": "macOS",
+        "trust": 42,
+        "status": "Active",
+        "lastSeen": "22 Sep 2022",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "09c2a8c6-2e8c-482b-a5d7-c0de8045d514",
+        "name": "Jaipur, West Bengal",
+        "trust": 85,
+        "isHome": 1,
+        "lastSeen": "02 Nov 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002722-bene-1",
+        "name": "C805169808",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_002722-bene-2",
+        "name": "M256912081",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "PAYMENT",
+        "score": 98.89,
+        "events": 7,
+        "label": "Payment"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_000222",
+    "customerId": "CUST_000222",
+    "accountId": "C458005983",
+    "displayName": "Yashawini Sani",
+    "personaId": "structured-professional",
+    "personaLabel": "Structured Professional",
+    "zone": "Hyderabad, West Bengal",
+    "trustScore": 70,
+    "riskLevel": "medium",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 20.95,
+        "structured-professional": 47.57,
+        "senior-steady-state": 45.4,
+        "business-operator": 17.28
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface.",
+        "Age and lower context variance point to a steadier, lower-tolerance trust baseline."
+      ]
+    },
+    "staticProfile": {
+      "age": 68,
+      "gender": "Female",
+      "occupation": "Surveyor, building",
+      "incomeBand": "Low (<5L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 3,
+      "customerSince": "2023-02-22",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 3",
+      "accountType": "Savings",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 0,
+      "ruralBranch": "N"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 17,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.0,
+      "typicalAmountBand": {
+        "p50": 52164.41,
+        "p75": 66877.44,
+        "p90": 118096.95
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0163,
+      "baselineConfidence": 0.8,
+      "highRiskEventRate": 0.0,
+      "nightEventRatio": 0.4706,
+      "eventWindowDays": 1044
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.95,
+          "window": "10:00 anchor",
+          "avgAmount": 66877.44,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 73565.19,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.9,
+          "window": "high-friction",
+          "avgAmount": 118096.95,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 80252.93,
+        "debitVolume": 66877.44,
+        "transferRatio": 0.1176,
+        "upiRatio": 0.1765
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "iPhone",
+        "Tablet"
+      ],
+      "newDeviceTolerance": "medium",
+      "deviceCount": 3,
+      "primaryDeviceId": "79f8f835-9ec4-4045-ba74-dcc75470370d",
+      "avgTrustScore": 69.33,
+      "trustedDeviceRatio": 0.3333,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Hyderabad",
+      "homeState": "West Bengal",
+      "avgTrustScore": 100.0,
+      "trustedLocations": [
+        {
+          "id": "292570d1-5a39-4c03-9674-71a3a1854642",
+          "name": "Hyderabad, West Bengal",
+          "trust": 100,
+          "isHome": 1,
+          "lastSeen": "21 Apr 2025"
+        }
+      ],
+      "travelTolerance": "low"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_000222-1",
+          "name": "C620016486",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_000222-2",
+          "name": "M1631245292",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 99.42,
+      "topJourneyType": "DEVICE_CHANGE",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "DEVICE_CHANGE",
+          "score": 99.42,
+          "events": 17,
+          "label": "Device Change"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.86
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 54,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 69.3
+      },
+      {
+        "subject": "Location",
+        "score": 100.0
+      },
+      {
+        "subject": "Journey",
+        "score": 0.6
+      },
+      {
+        "subject": "Network",
+        "score": 62.7
+      },
+      {
+        "subject": "Behavior",
+        "score": 80
+      },
+      {
+        "subject": "History",
+        "score": 70.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 72
+      },
+      {
+        "label": "Feb 2023",
+        "score": 67
+      },
+      {
+        "label": "Mar 2023",
+        "score": 68
+      },
+      {
+        "label": "Apr 2023",
+        "score": 68
+      },
+      {
+        "label": "May 2023",
+        "score": 70
+      },
+      {
+        "label": "Jun 2023",
+        "score": 70
+      }
+    ],
+    "devices": [
+      {
+        "id": "63df1bce-ae08-4080-88e5-f8182a2cb84d",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 87,
+        "status": "Active",
+        "lastSeen": "23 Dec 2024",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "1a327b17-c9a8-4417-849b-219d36976998",
+        "name": "Tablet",
+        "type": "Tablet",
+        "os": "Android OS",
+        "trust": 70,
+        "status": "Active",
+        "lastSeen": "07 Oct 2024",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "79f8f835-9ec4-4045-ba74-dcc75470370d",
+        "name": "Tablet",
+        "type": "Tablet",
+        "os": "Windows",
+        "trust": 51,
+        "status": "Active",
+        "lastSeen": "15 Jun 2017",
+        "isPrimary": 1,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "292570d1-5a39-4c03-9674-71a3a1854642",
+        "name": "Hyderabad, West Bengal",
+        "trust": 100,
+        "isHome": 1,
+        "lastSeen": "21 Apr 2025"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_000222-bene-1",
+        "name": "C620016486",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_000222-bene-2",
+        "name": "M1631245292",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "DEVICE_CHANGE",
+        "score": 99.42,
+        "events": 17,
+        "label": "Device Change"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_002134",
+    "customerId": "CUST_002134",
+    "accountId": "C1290260886",
+    "displayName": "Rehaan Das",
+    "personaId": "structured-professional",
+    "personaLabel": "Structured Professional",
+    "zone": "Mumbai, Telangana",
+    "trustScore": 81,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 20.19,
+        "structured-professional": 50.04,
+        "senior-steady-state": 23.68,
+        "business-operator": 16.99
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface."
+      ]
+    },
+    "staticProfile": {
+      "age": 46,
+      "gender": "Female",
+      "occupation": "Designer, furniture",
+      "incomeBand": "Low (<5L)",
+      "segment": "Premium",
+      "riskTier": "Low",
+      "relationshipYears": 11,
+      "customerSince": "2014-08-01",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 3",
+      "accountType": "Salary",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
       "creditCardCount": 0,
       "loanCount": 0,
       "ruralBranch": "N"
     },
     "behavioralBaseline": {
       "txnsObserved": 19,
-      "preferredChannel": "upi",
-      "medianTxnHour": 14.0,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.0,
       "typicalAmountBand": {
-        "p50": 38929.48,
-        "p75": 80692.55,
-        "p90": 105750.39
+        "p50": 27759.21,
+        "p75": 35588.72,
+        "p90": 61742.77
       },
-      "counterpartyDiversity": 0.84,
-      "burstRatio": 1.0,
-      "baselineConfidence": 0.97
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.006,
+      "baselineConfidence": 0.86,
+      "highRiskEventRate": 0.0,
+      "nightEventRatio": 0.2632,
+      "eventWindowDays": 3182
     },
     "financialRhythm": {
-      "salaryLikeMonths": 1,
-      "pensionLikeMonths": 1,
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
       "emiMonths": 0,
       "recurringObligations": [
         {
-          "type": "bill-pay",
-          "confidence": 0.69,
-          "window": "days 8-18",
-          "avgAmount": 24000.0
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "10:00 anchor",
+          "avgAmount": 35588.72,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 39147.6,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
         }
       ],
       "creditDebitShape": {
-        "creditVolume": 29260.16,
-        "debitVolume": 710400.04,
-        "transferRatio": 0.11,
-        "upiRatio": 0.68
+        "creditVolume": 42706.47,
+        "debitVolume": 35588.72,
+        "transferRatio": 0.1053,
+        "upiRatio": 0.1579
       }
     },
     "deviceBaseline": {
-      "familiarity": "medium",
+      "familiarity": "high",
       "preferredDevices": [
-        "Merchant Tablet",
-        "Office Desktop"
+        "iPhone",
+        "iPhone"
       ],
-      "newDeviceTolerance": "guarded"
+      "newDeviceTolerance": "medium",
+      "deviceCount": 3,
+      "primaryDeviceId": "7a51908b-b427-4fcf-9a3e-16276a0e475d",
+      "avgTrustScore": 64.33,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Mumbai",
+      "homeState": "Telangana",
+      "avgTrustScore": 69.5,
+      "trustedLocations": [
+        {
+          "id": "626b2cc5-d671-4ce9-9100-82de6f926201",
+          "name": "Mumbai, Telangana",
+          "trust": 87,
+          "isHome": 1,
+          "lastSeen": "04 Mar 2022"
+        },
+        {
+          "id": "10c201f7-592a-4cff-af84-2382e5527416",
+          "name": "Hindupur, Delhi",
+          "trust": 52,
+          "isHome": 0,
+          "lastSeen": "07 Dec 2018"
+        }
+      ],
+      "travelTolerance": "medium"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_002134-1",
+          "name": "C679868315",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_002134-2",
+          "name": "M737146547",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 97.9,
+      "topJourneyType": "BENEFICIARY_ADD",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "BENEFICIARY_ADD",
+          "score": 97.9,
+          "events": 19,
+          "label": "Beneficiary Add"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.8
     },
     "riskToleranceProfile": {
-      "stepUpThreshold": 62,
-      "recoverySensitivity": "high",
-      "privacyMode": "consent-first"
+      "stepUpThreshold": 54,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
     },
     "explanations": {
-      "normal": "Farhan Ali usually uses UPI with median ticket near INR 5,000.",
-      "abnormal": "Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for small business owner should elevate risk."
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
     },
     "dimensions": [
       {
-        "subject": "Behavioral",
-        "score": 96
-      },
-      {
         "subject": "Device",
-        "score": 84
+        "score": 64.3
       },
       {
         "subject": "Location",
-        "score": 82
+        "score": 69.5
+      },
+      {
+        "subject": "Journey",
+        "score": 2.1
       },
       {
         "subject": "Network",
-        "score": 61
+        "score": 64.0
       },
       {
-        "subject": "Transaction",
-        "score": 82
+        "subject": "Behavior",
+        "score": 86
       },
       {
-        "subject": "Recovery",
-        "score": 79
+        "subject": "History",
+        "score": 81.0
       }
     ],
     "trustHistory": [
       {
-        "label": "Baseline",
-        "score": 71
+        "label": "Jan 2023",
+        "score": 87
       },
       {
-        "label": "Monthly Rhythm",
-        "score": 76
+        "label": "Feb 2023",
+        "score": 84
       },
       {
-        "label": "Device Match",
-        "score": 79
+        "label": "Mar 2023",
+        "score": 85
       },
       {
-        "label": "Current",
-        "score": 79
+        "label": "Apr 2023",
+        "score": 88
+      },
+      {
+        "label": "May 2023",
+        "score": 86
+      },
+      {
+        "label": "Jun 2023",
+        "score": 81
       }
     ],
     "devices": [
       {
-        "id": "DEV-11-POS",
-        "name": "Merchant Tablet",
+        "id": "26bd63c8-0f45-42b5-9b46-621da9398658",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 76,
+        "status": "Active",
+        "lastSeen": "02 Dec 2018",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "7a51908b-b427-4fcf-9a3e-16276a0e475d",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 63,
+        "status": "Active",
+        "lastSeen": "10 Aug 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "124a9da2-6172-4ac2-8b54-a29256df50b6",
+        "name": "Tablet",
         "type": "Tablet",
-        "os": "Android 14",
-        "trust": 90,
-        "status": "Trusted",
-        "lastSeen": "1m ago"
+        "os": "Android OS",
+        "trust": 54,
+        "status": "Active",
+        "lastSeen": "25 Feb 2023",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "626b2cc5-d671-4ce9-9100-82de6f926201",
+        "name": "Mumbai, Telangana",
+        "trust": 87,
+        "isHome": 1,
+        "lastSeen": "04 Mar 2022"
       },
       {
-        "id": "DEV-11-DESK",
-        "name": "Office Desktop",
-        "type": "Desktop",
-        "os": "Windows 11",
-        "trust": 82,
-        "status": "Trusted",
-        "lastSeen": "30m ago"
+        "id": "10c201f7-592a-4cff-af84-2382e5527416",
+        "name": "Hindupur, Delhi",
+        "trust": 52,
+        "isHome": 0,
+        "lastSeen": "07 Dec 2018"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_002134-bene-1",
+        "name": "C679868315",
+        "txnCount": 1,
+        "relationship": "new"
       },
       {
-        "id": "DEV-11-ALT",
-        "name": "Travel Browser",
-        "type": "Browser",
-        "os": "Chrome",
-        "trust": 49,
-        "status": "Monitored",
-        "lastSeen": "9h ago"
+        "id": "CUST_002134-bene-2",
+        "name": "M737146547",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "BENEFICIARY_ADD",
+        "score": 97.9,
+        "events": 19,
+        "label": "Beneficiary Add"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_005452",
+    "customerId": "CUST_005452",
+    "accountId": "C960925956",
+    "displayName": "Radha Suri",
+    "personaId": "structured-professional",
+    "personaLabel": "Structured Professional",
+    "zone": "Lucknow, Gujarat",
+    "trustScore": 75,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 17.33,
+        "structured-professional": 38.36,
+        "senior-steady-state": 18.0,
+        "business-operator": 29.79
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface."
+      ]
+    },
+    "staticProfile": {
+      "age": 49,
+      "gender": "Male",
+      "occupation": "Accountant, chartered",
+      "incomeBand": "Medium (5L-15L)",
+      "segment": "Premium",
+      "riskTier": "Medium",
+      "relationshipYears": 3,
+      "customerSince": "2023-03-21",
+      "kycCompliant": "N",
+      "kycLevel": "Level 1",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 1,
+      "loanCount": 3,
+      "ruralBranch": "Y"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 16,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.5,
+      "typicalAmountBand": {
+        "p50": 101176.1,
+        "p75": 129712.95,
+        "p90": 190096.2
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0154,
+      "baselineConfidence": 0.78,
+      "highRiskEventRate": 0.0625,
+      "nightEventRatio": 0.25,
+      "eventWindowDays": 1039
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.94,
+          "window": "10:00 anchor",
+          "avgAmount": 129712.95,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 142684.24,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.89,
+          "window": "high-friction",
+          "avgAmount": 190096.2,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 155655.54,
+        "debitVolume": 129712.95,
+        "transferRatio": 0.125,
+        "upiRatio": 0.1875
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "Android",
+        "Android"
+      ],
+      "newDeviceTolerance": "medium",
+      "deviceCount": 3,
+      "primaryDeviceId": "07b0fbe2-0fe5-4184-9ff6-a5cb944a1545",
+      "avgTrustScore": 73.67,
+      "trustedDeviceRatio": 0.3333,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Lucknow",
+      "homeState": "Gujarat",
+      "avgTrustScore": 73.0,
+      "trustedLocations": [
+        {
+          "id": "326eb6db-c020-4f70-b1af-a5c7c9f001ff",
+          "name": "Lucknow, Gujarat",
+          "trust": 92,
+          "isHome": 1,
+          "lastSeen": "07 Jan 2025"
+        },
+        {
+          "id": "e1a9d420-fabb-4fd1-8a48-b1b127e86ae3",
+          "name": "Firozabad, Delhi",
+          "trust": 69,
+          "isHome": 0,
+          "lastSeen": "17 Sep 2025"
+        },
+        {
+          "id": "1ce10e39-92ed-483b-b8db-d14e02d93bb5",
+          "name": "Tirunelveli, Uttar Pradesh",
+          "trust": 58,
+          "isHome": 0,
+          "lastSeen": "03 Jun 2026"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_005452-1",
+          "name": "C1669259232",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_005452-2",
+          "name": "C442990916",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 98.79,
+      "topJourneyType": "ACCOUNT_RECOVERY",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "ACCOUNT_RECOVERY",
+          "score": 98.79,
+          "events": 16,
+          "label": "Account Recovery"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.81
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 54,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 73.7
+      },
+      {
+        "subject": "Location",
+        "score": 73.0
+      },
+      {
+        "subject": "Journey",
+        "score": 1.2
+      },
+      {
+        "subject": "Network",
+        "score": 63.7
+      },
+      {
+        "subject": "Behavior",
+        "score": 78
+      },
+      {
+        "subject": "History",
+        "score": 75.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 69
+      },
+      {
+        "label": "Feb 2023",
+        "score": 72
+      },
+      {
+        "label": "Mar 2023",
+        "score": 76
+      },
+      {
+        "label": "Apr 2023",
+        "score": 75
+      },
+      {
+        "label": "May 2023",
+        "score": 79
+      },
+      {
+        "label": "Jun 2023",
+        "score": 75
+      }
+    ],
+    "devices": [
+      {
+        "id": "07b0fbe2-0fe5-4184-9ff6-a5cb944a1545",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 100,
+        "status": "Active",
+        "lastSeen": "29 Oct 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "f7ca627b-5e77-41d9-86b3-8e17774798a6",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 63,
+        "status": "Active",
+        "lastSeen": "02 Jul 2023",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "0c93e0df-9207-4838-b886-f0fd352c3b6c",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 58,
+        "status": "Active",
+        "lastSeen": "14 Dec 2025",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "326eb6db-c020-4f70-b1af-a5c7c9f001ff",
+        "name": "Lucknow, Gujarat",
+        "trust": 92,
+        "isHome": 1,
+        "lastSeen": "07 Jan 2025"
+      },
+      {
+        "id": "e1a9d420-fabb-4fd1-8a48-b1b127e86ae3",
+        "name": "Firozabad, Delhi",
+        "trust": 69,
+        "isHome": 0,
+        "lastSeen": "17 Sep 2025"
+      },
+      {
+        "id": "1ce10e39-92ed-483b-b8db-d14e02d93bb5",
+        "name": "Tirunelveli, Uttar Pradesh",
+        "trust": 58,
+        "isHome": 0,
+        "lastSeen": "03 Jun 2026"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_005452-bene-1",
+        "name": "C1669259232",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_005452-bene-2",
+        "name": "C442990916",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "ACCOUNT_RECOVERY",
+        "score": 98.79,
+        "events": 16,
+        "label": "Account Recovery"
+      }
+    ]
+  },
+  {
+    "id": "TWIN-CUST_007022",
+    "customerId": "CUST_007022",
+    "accountId": "C1656837908",
+    "displayName": "Oeshi Trivedi",
+    "personaId": "structured-professional",
+    "personaLabel": "Structured Professional",
+    "zone": "Lucknow, Uttar Pradesh",
+    "trustScore": 97,
+    "riskLevel": "low",
+    "personaReasoning": {
+      "scores": {
+        "mobile-native-explorer": 38.53,
+        "structured-professional": 46.08,
+        "senior-steady-state": 22.0,
+        "business-operator": 28.42
+      },
+      "evidence": [
+        "Multiple registered devices indicate a digitally active identity surface."
+      ]
+    },
+    "staticProfile": {
+      "age": 24,
+      "gender": "Male",
+      "occupation": "Arts administrator",
+      "incomeBand": "Low (<5L)",
+      "segment": "Retail",
+      "riskTier": "Low",
+      "relationshipYears": 10,
+      "customerSince": "2015-09-25",
+      "kycCompliant": "Y",
+      "kycLevel": "Level 3",
+      "accountType": "Current",
+      "accountStatus": "Active",
+      "mobileBanking": "Y",
+      "internetBanking": "Y",
+      "creditCardCount": 0,
+      "loanCount": 2,
+      "ruralBranch": "Y"
+    },
+    "behavioralBaseline": {
+      "txnsObserved": 16,
+      "preferredChannel": "login",
+      "medianTxnHour": 10.0,
+      "typicalAmountBand": {
+        "p50": 93328.59,
+        "p75": 119652.04,
+        "p90": 237117.95
+      },
+      "counterpartyDiversity": 1.0,
+      "burstRatio": 0.0042,
+      "baselineConfidence": 0.94,
+      "highRiskEventRate": 0.0625,
+      "nightEventRatio": 0.375,
+      "eventWindowDays": 3774
+    },
+    "financialRhythm": {
+      "salaryLikeMonths": 0,
+      "pensionLikeMonths": 0,
+      "emiMonths": 0,
+      "recurringObligations": [
+        {
+          "type": "login_rhythm",
+          "confidence": 0.98,
+          "window": "10:00 anchor",
+          "avgAmount": 119652.04,
+          "detail": "Observed from repeated identity events across the normal activity window."
+        },
+        {
+          "type": "beneficiary_maintenance",
+          "confidence": 0.45,
+          "window": "journey-led",
+          "avgAmount": 131617.24,
+          "detail": "Known beneficiary behavior creates a stable trust expectation before value movement."
+        },
+        {
+          "type": "recovery_guardrail",
+          "confidence": 0.88,
+          "window": "high-friction",
+          "avgAmount": 237117.95,
+          "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture."
+        }
+      ],
+      "creditDebitShape": {
+        "creditVolume": 143582.45,
+        "debitVolume": 119652.04,
+        "transferRatio": 0.125,
+        "upiRatio": 0.1875
+      }
+    },
+    "deviceBaseline": {
+      "familiarity": "high",
+      "preferredDevices": [
+        "iPhone",
+        "iPhone"
+      ],
+      "newDeviceTolerance": "medium",
+      "deviceCount": 3,
+      "primaryDeviceId": "d67d7d53-c72f-474e-a6d8-afcd872b95cd",
+      "avgTrustScore": 62.67,
+      "trustedDeviceRatio": 0.0,
+      "rootedDevices": 0
+    },
+    "locationBaseline": {
+      "homeCity": "Lucknow",
+      "homeState": "Uttar Pradesh",
+      "avgTrustScore": 78.33,
+      "trustedLocations": [
+        {
+          "id": "e030cf4f-d6b8-4fe2-b310-f0718196c239",
+          "name": "Lucknow, Uttar Pradesh",
+          "trust": 98,
+          "isHome": 1,
+          "lastSeen": "23 Aug 2018"
+        },
+        {
+          "id": "48065348-8b0d-4b43-8b00-6529407e8ad3",
+          "name": "Mirzapur, Rajasthan",
+          "trust": 69,
+          "isHome": 0,
+          "lastSeen": "08 Nov 2020"
+        },
+        {
+          "id": "d5b8a78c-2a96-46ec-88a8-b504a9ec5db2",
+          "name": "Coimbatore, Rajasthan",
+          "trust": 68,
+          "isHome": 0,
+          "lastSeen": "06 Apr 2023"
+        }
+      ],
+      "travelTolerance": "high"
+    },
+    "beneficiaryBaseline": {
+      "uniqueBeneficiaries": 2,
+      "repeatBeneficiaryRatio": 0.0,
+      "topBeneficiaries": [
+        {
+          "id": "CUST_007022-1",
+          "name": "C2023146573",
+          "txnCount": 1,
+          "relationship": "new"
+        },
+        {
+          "id": "CUST_007022-2",
+          "name": "M1697569234",
+          "txnCount": 1,
+          "relationship": "new"
+        }
+      ]
+    },
+    "journeyBaseline": {
+      "avgJourneyRisk": 96.26,
+      "topJourneyType": "ACCOUNT_RECOVERY",
+      "riskyJourneyCount": 1,
+      "journeyPatterns": [
+        {
+          "type": "ACCOUNT_RECOVERY",
+          "score": 96.26,
+          "events": 16,
+          "label": "Account Recovery"
+        }
+      ]
+    },
+    "networkBaseline": {
+      "uniqueBeneficiaries": 2,
+      "txnCount": 2,
+      "networkRiskScore": 1.98
+    },
+    "riskToleranceProfile": {
+      "stepUpThreshold": 54,
+      "recoverySensitivity": "medium",
+      "privacyMode": "consent-aware"
+    },
+    "explanations": {
+      "normal": "This twin is stable when identity events stay close to login, trusted devices, and familiar geography.",
+      "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline."
+    },
+    "dimensions": [
+      {
+        "subject": "Device",
+        "score": 62.7
+      },
+      {
+        "subject": "Location",
+        "score": 78.3
+      },
+      {
+        "subject": "Journey",
+        "score": 3.7
+      },
+      {
+        "subject": "Network",
+        "score": 60.5
+      },
+      {
+        "subject": "Behavior",
+        "score": 94
+      },
+      {
+        "subject": "History",
+        "score": 97.0
+      }
+    ],
+    "trustHistory": [
+      {
+        "label": "Jan 2023",
+        "score": 92
+      },
+      {
+        "label": "Feb 2023",
+        "score": 90
+      },
+      {
+        "label": "Mar 2023",
+        "score": 94
+      },
+      {
+        "label": "Apr 2023",
+        "score": 93
+      },
+      {
+        "label": "May 2023",
+        "score": 96
+      },
+      {
+        "label": "Jun 2023",
+        "score": 97
+      }
+    ],
+    "devices": [
+      {
+        "id": "ba0931ca-36c0-41f8-a4d3-1edef17eb742",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 64,
+        "status": "Active",
+        "lastSeen": "12 Jan 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      },
+      {
+        "id": "d67d7d53-c72f-474e-a6d8-afcd872b95cd",
+        "name": "iPhone",
+        "type": "iPhone",
+        "os": "iOS",
+        "trust": 64,
+        "status": "Active",
+        "lastSeen": "23 Nov 2025",
+        "isPrimary": 1,
+        "rooted": 0
+      },
+      {
+        "id": "d12abc44-da8d-4f6d-8e3d-e6c518096d1d",
+        "name": "Android",
+        "type": "Android",
+        "os": "Android OS",
+        "trust": 60,
+        "status": "Active",
+        "lastSeen": "25 Apr 2026",
+        "isPrimary": 0,
+        "rooted": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "e030cf4f-d6b8-4fe2-b310-f0718196c239",
+        "name": "Lucknow, Uttar Pradesh",
+        "trust": 98,
+        "isHome": 1,
+        "lastSeen": "23 Aug 2018"
+      },
+      {
+        "id": "48065348-8b0d-4b43-8b00-6529407e8ad3",
+        "name": "Mirzapur, Rajasthan",
+        "trust": 69,
+        "isHome": 0,
+        "lastSeen": "08 Nov 2020"
+      },
+      {
+        "id": "d5b8a78c-2a96-46ec-88a8-b504a9ec5db2",
+        "name": "Coimbatore, Rajasthan",
+        "trust": 68,
+        "isHome": 0,
+        "lastSeen": "06 Apr 2023"
+      }
+    ],
+    "beneficiaries": [
+      {
+        "id": "CUST_007022-bene-1",
+        "name": "C2023146573",
+        "txnCount": 1,
+        "relationship": "new"
+      },
+      {
+        "id": "CUST_007022-bene-2",
+        "name": "M1697569234",
+        "txnCount": 1,
+        "relationship": "new"
+      }
+    ],
+    "journeys": [
+      {
+        "type": "ACCOUNT_RECOVERY",
+        "score": 96.26,
+        "events": 16,
+        "label": "Account Recovery"
       }
     ]
   }

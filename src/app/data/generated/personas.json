@@ -1,103 +1,107 @@
 [
   {
-    "id": "college-student",
-    "label": "College Student",
-    "story": "High-frequency, low-ticket UPI behavior with flexible timing and light obligations.",
+    "id": "mobile-native-explorer",
+    "label": "Mobile Native Explorer",
+    "story": "High device familiarity, dense digital activity, and flexible trust posture across everyday identity journeys.",
     "palette": "#00d4ff",
-    "sampleSize": 3,
-    "avgAge": 22.0,
+    "sampleSize": 4,
+    "avgAge": 28,
     "typicalAmountBand": {
-      "p50": 500.0,
-      "p75": 750.0,
-      "p90": 900.0
+      "p50": 75586.88,
+      "p75": 196714.69,
+      "p90": 362672.43
     },
     "preferredChannels": {
-      "upi": 0.81,
-      "transfer": 0.09,
-      "recurring": 0.02
+      "LOGIN": 0.961,
+      "LOGOUT": 0.018,
+      "DEVICE_REGISTRATION": 0.013,
+      "BIOMETRIC_UPDATE": 0.007
     },
     "expectedPatterns": {
-      "salaryMonths": 1.7,
-      "emiMonths": 1.0,
-      "pensionMonths": 1.7
+      "recoveryShare": 0.0502,
+      "deviceShiftShare": 0.0994,
+      "beneficiaryShare": 0.11
     },
-    "deviceTolerance": "medium",
-    "recoverySensitivity": "high",
-    "stepUpThreshold": 52
-  },
-  {
-    "id": "salaried-professional",
-    "label": "Salaried Professional",
-    "story": "Salary-driven monthly rhythm with EMI, bill-pay, and stable device habits.",
-    "palette": "#00ff88",
-    "sampleSize": 3,
-    "avgAge": 28.0,
-    "typicalAmountBand": {
-      "p50": 1000.0,
-      "p75": 1690.85,
-      "p90": 2105.35
-    },
-    "preferredChannels": {
-      "upi": 0.74,
-      "transfer": 0.12,
-      "recurring": 0.04
-    },
-    "expectedPatterns": {
-      "salaryMonths": 2.3,
-      "emiMonths": 1.3,
-      "pensionMonths": 2.7
-    },
-    "deviceTolerance": "medium",
+    "deviceTolerance": "high",
     "recoverySensitivity": "medium",
     "stepUpThreshold": 58
   },
   {
-    "id": "pensioner-senior",
-    "label": "Pensioner / Senior Citizen",
-    "story": "Predictable monthly inflows, conservative transaction amounts, and low channel diversity.",
-    "palette": "#ffb020",
-    "sampleSize": 3,
-    "avgAge": 40.0,
+    "id": "structured-professional",
+    "label": "Structured Professional",
+    "story": "Stable identity context with consistent devices, predictable account posture, and low appetite for abrupt recovery drift.",
+    "palette": "#00ff88",
+    "sampleSize": 4,
+    "avgAge": 43,
     "typicalAmountBand": {
-      "p50": 902.32,
-      "p75": 976.16,
-      "p90": 1020.46
+      "p50": 77564.46,
+      "p75": 202759.54,
+      "p90": 369595.37
     },
     "preferredChannels": {
-      "upi": 0.72,
-      "transfer": 0.13,
-      "recurring": 0.02
+      "LOGIN": 0.961,
+      "LOGOUT": 0.019,
+      "DEVICE_REGISTRATION": 0.012,
+      "BIOMETRIC_UPDATE": 0.005
     },
     "expectedPatterns": {
-      "salaryMonths": 7.0,
-      "emiMonths": 2.0,
-      "pensionMonths": 10.7
+      "recoveryShare": 0.0503,
+      "deviceShiftShare": 0.0999,
+      "beneficiaryShare": 0.2072
+    },
+    "deviceTolerance": "medium",
+    "recoverySensitivity": "medium",
+    "stepUpThreshold": 54
+  },
+  {
+    "id": "senior-steady-state",
+    "label": "Senior Steady-State",
+    "story": "Low-variance behavior with trusted locations, narrow device spread, and stronger friction when recovery context shifts.",
+    "palette": "#ffb020",
+    "sampleSize": 4,
+    "avgAge": 69,
+    "typicalAmountBand": {
+      "p50": 79727.85,
+      "p75": 205585.82,
+      "p90": 376381.64
+    },
+    "preferredChannels": {
+      "LOGIN": 0.96,
+      "LOGOUT": 0.02,
+      "DEVICE_REGISTRATION": 0.013,
+      "BIOMETRIC_UPDATE": 0.005
+    },
+    "expectedPatterns": {
+      "recoveryShare": 0.05,
+      "deviceShiftShare": 0.1,
+      "beneficiaryShare": 0.1949
     },
     "deviceTolerance": "low",
     "recoverySensitivity": "very-high",
     "stepUpThreshold": 46
   },
   {
-    "id": "small-business-owner",
-    "label": "Small Business Owner",
-    "story": "Higher transfer usage, broad counterparty network, and working-capital movement patterns.",
-    "palette": "#7c3aed",
-    "sampleSize": 3,
-    "avgAge": 42.3,
+    "id": "business-operator",
+    "label": "Business Operator",
+    "story": "Higher-value movement, broader beneficiary graph, and elevated sensitivity to network and beneficiary anomalies.",
+    "palette": "#ff6b35",
+    "sampleSize": 4,
+    "avgAge": 42,
     "typicalAmountBand": {
-      "p50": 400.0,
-      "p75": 2700.0,
-      "p90": 4080.0
+      "p50": 317453.53,
+      "p75": 480001.92,
+      "p90": 922779.68
     },
     "preferredChannels": {
-      "upi": 0.71,
-      "transfer": 0.15,
-      "recurring": 0.02
+      "LOGIN": 0.964,
+      "LOGOUT": 0.016,
+      "DEVICE_REGISTRATION": 0.012,
+      "BIOMETRIC_UPDATE": 0.008
     },
     "expectedPatterns": {
-      "salaryMonths": 1.3,
-      "emiMonths": 0.3,
-      "pensionMonths": 1.7
+      "recoveryShare": 0.0525,
+      "deviceShiftShare": 0.1004,
+      "beneficiaryShare": 0.1891
     },
     "deviceTolerance": "medium",
     "recoverySensitivity": "high",

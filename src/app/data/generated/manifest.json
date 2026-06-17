@@ -1,7 +1,19 @@
 {
-  "datasetRoot": "D:\\hackathon-BOB-Prototype-main\\IIT-D-Hackathon-Phase-1\\data",
-  "sampleSize": 100000,
-  "customersSelected": 12,
-  "accountsSelected": 12,
-  "eventsGenerated": 48
+  "generatedAt": "2026-06-17T10:19:51.505288+00:00",
+  "source": "full identity trust corpus",
+  "filesUsed": [
+    "customer_master.csv",
+    "account_master.csv",
+    "device_registry.csv",
+    "location_registry.csv",
+    "beneficiary_registry.csv",
+    "identity_events.csv",
+    "customer_journeys.csv",
+    "digital_twin_features.csv",
+    "network_features.csv",
+    "trust_history.csv"
+  ],
+  "customersAvailable": 100000,
+  "demoCustomers": 16,
+  "riskEventsGenerated": 75
 }

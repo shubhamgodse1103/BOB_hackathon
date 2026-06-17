@@ -1,142 +1,143 @@
 import { useState } from "react";
-import { Brain, Fingerprint, Monitor, AlertTriangle, Eye, Shield, Zap, Lock, Network } from "lucide-react";
+import { Activity, BarChart3, Database, Fingerprint, GitBranch, Network, Shield, Waypoints } from "lucide-react";
+import { dashboardSummary } from "../data/demoData";
 
 const features = [
   {
-    id: "ai-risk",
-    icon: Brain,
-    title: "AI Risk Scoring Engine",
-    subtitle: "Real-time ML risk assessment",
+    id: "data-foundation",
+    icon: Database,
+    title: "Linked Twin Data Foundation",
+    subtitle: "Ten connected datasets, one customer context",
     description:
-      "Our proprietary ensemble model combines gradient boosting, neural networks, and rule engines to produce a sub-2ms trust score for every identity event. Trained on 340M+ banking identities with continuous online learning.",
+      "The product is grounded in a generated banking ecosystem that connects customer, account, device, location, beneficiary, identity event, journey, trust, network, and twin feature data.",
     capabilities: [
-      "Ensemble ML: XGBoost + Neural Network + Rules",
-      "Sub-2ms scoring latency at 1M+ TPS",
-      "Online learning with drift detection",
-      "Explainable AI with SHAP-based attribution",
-      "Federated learning across bank nodes",
+      "10 source files stitched into one demo corpus",
+      "100,000 customers and accounts represented",
+      "1.2M+ linked events available for derivation",
+      "Raw CSVs converted into compact app-ready JSON outputs",
+      "No frontend dependence on huge raw files during runtime",
     ],
-    metric: { val: "99.7%", label: "Detection Accuracy" },
+    metric: { val: `${dashboardSummary.sample.filesUsed}`, label: "Linked source files" },
     color: "#00d4ff",
   },
   {
-    id: "biometrics",
-    icon: Fingerprint,
-    title: "Behavioral Biometrics",
-    subtitle: "Invisible continuous authentication",
+    id: "context-builder",
+    icon: GitBranch,
+    title: "Context Builder",
+    subtitle: "Score after enrichment, not before",
     description:
-      "Capture keystroke dynamics, mouse movement entropy, touch pressure, typing cadence, and navigation patterns to build an invisible biometric profile that continuously validates identity without user disruption.",
+      "Before any rule fires, the event is enriched with customer profile, account posture, known devices, trusted locations, beneficiary relationships, trust history, journey context, network posture, and flow state.",
     capabilities: [
-      "Keystroke dynamics & typing rhythm",
-      "Mouse movement & scroll behavior",
-      "Mobile touch pressure & swipe patterns",
-      "Navigation graph analysis",
-      "Session anomaly deviation scoring",
+      "Customer + account + twin baseline merge",
+      "Known device and location lookup",
+      "Beneficiary and journey context stitching",
+      "Trust trend and network posture enrichment",
+      "Single risk context object passed into scoring",
     ],
-    metric: { val: "< 0.01%", label: "False Accept Rate" },
-    color: "#7c3aed",
-  },
-  {
-    id: "device",
-    icon: Monitor,
-    title: "Device Trust Intelligence",
-    subtitle: "Multi-signal device fingerprinting",
-    description:
-      "200+ device signals collected and fused to build a Device Trust Profile. New device risk scoring, jailbreak detection, emulator identification, and enterprise device posture assessment.",
-    capabilities: [
-      "200+ browser/OS/hardware signals",
-      "Canvas & WebGL fingerprinting",
-      "Jailbreak & root detection",
-      "VPN/proxy/Tor detection",
-      "Emulator & bot identification",
-    ],
-    metric: { val: "200+", label: "Device Signals" },
-    color: "#0088ff",
-  },
-  {
-    id: "fraud",
-    icon: AlertTriangle,
-    title: "Fraud Detection Engine",
-    subtitle: "Multi-vector fraud prevention",
-    description:
-      "Detect account takeover, synthetic identity fraud, authorized push payment scams, and money mule networks using graph analytics and real-time consortium intelligence from our banking network.",
-    capabilities: [
-      "Account takeover detection (ATO)",
-      "Synthetic identity fraud",
-      "APP scam detection",
-      "Money mule network graph",
-      "First-party fraud scoring",
-    ],
-    metric: { val: "78ms", label: "Avg. Response Time" },
-    color: "#ff6b35",
-  },
-  {
-    id: "insider",
-    icon: Eye,
-    title: "Insider Threat Monitoring",
-    subtitle: "Employee behavior analytics",
-    description:
-      "Protect against both malicious insiders and compromised employee accounts. UEBA-powered analysis tracks data exfiltration patterns, privilege abuse, and off-hours access anomalies.",
-    capabilities: [
-      "UEBA: User & Entity Behavior Analytics",
-      "Privilege escalation detection",
-      "Data exfiltration monitoring",
-      "Peer-group deviation scoring",
-      "Off-hours & after-hours alerting",
-    ],
-    metric: { val: "94%", label: "Insider Detection Rate" },
-    color: "#ff4757",
-  },
-  {
-    id: "privacy",
-    icon: Shield,
-    title: "Privacy-by-Design Framework",
-    subtitle: "Compliant data minimization",
-    description:
-      "Differential privacy, data minimization, and on-device processing ensure behavioral signals never expose PII. Full GDPR Article 25 compliance with automated data subject rights management.",
-    capabilities: [
-      "Differential privacy noise injection",
-      "On-device feature extraction",
-      "Data minimization pipelines",
-      "GDPR Art. 25 compliance automation",
-      "Right to erasure with model purging",
-    ],
-    metric: { val: "0 PII", label: "Stored Behavioral Data" },
+    metric: { val: "1 object", label: "Unified risk context" },
     color: "#00ff88",
   },
   {
-    id: "realtime",
-    icon: Zap,
-    title: "Real-Time Verification",
-    subtitle: "Event-driven identity validation",
+    id: "signals",
+    icon: Activity,
+    title: "Signal Extraction Layer",
+    subtitle: "Reusable facts for multiple rules",
     description:
-      "Kafka-powered event streaming processes every identity signal within milliseconds. Our CEP engine detects complex fraud patterns across multi-step transaction flows in real time.",
+      "Instead of hardcoding every condition inside scoring logic, the engine extracts reusable signals such as new device, amount spike, trust decline, route reuse, pass-through risk, and weak KYC.",
     capabilities: [
-      "Kafka-based event streaming",
-      "Complex Event Processing (CEP)",
-      "Sub-50ms end-to-end latency",
-      "Multi-step transaction correlation",
-      "Real-time consortium signal sharing",
+      "Device, location, behavior, trust, flow, and network signal groups",
+      "Signals can be reused by multiple rules and multiple layers",
+      "Cleaner auditing than giant nested if-else trees",
+      "Easy to add new rules without rewriting scoring logic",
+      "Built for explainability on the dashboard",
     ],
-    metric: { val: "50ms", label: "End-to-End Latency" },
+    metric: { val: "40+", label: "Signals modeled" },
     color: "#ffb020",
   },
   {
-    id: "adaptive",
-    icon: Lock,
-    title: "Adaptive Authentication",
-    subtitle: "Frictionless step-up orchestration",
+    id: "flow",
+    icon: Waypoints,
+    title: "Transit & Flow Intelligence",
+    subtitle: "Follow the account trail",
     description:
-      "Orchestrate MFA, biometric challenges, and knowledge-based authentication only when risk thresholds demand it. 87% of sessions pass through with zero friction under our model.",
+      "The current build adds flow entities and transit metrics so suspicious money movement can be evaluated beyond pure identity anomalies. This is how Digital Twin begins to detect mule-like behavior.",
     capabilities: [
-      "Risk-based MFA orchestration",
-      "FIDO2 & WebAuthn integration",
-      "Passwordless authentication",
-      "Silent re-authentication",
-      "Challenge API for third-party MFA",
+      "Pass-through ratio and retention ratio",
+      "Holding-duration and transit-cycle pressure",
+      "Source and destination diversity indicators",
+      "Route reuse and hop count proxies",
+      "Investigation-ready money trail summaries on the dashboard",
     ],
-    metric: { val: "87%", label: "Zero-Friction Sessions" },
+    metric: { val: "6 layers", label: "Investigation flow" },
+    color: "#ff6b6b",
+  },
+  {
+    id: "identity",
+    icon: Fingerprint,
+    title: "Digital Twin Identity Trust",
+    subtitle: "Persona-aware baseline comparison",
+    description:
+      "Each twin carries a persona, trust posture, behavior band, recurring rhythm, device familiarity, journey sensitivity, and verification threshold so the engine can compare current behavior to expected behavior.",
+    capabilities: [
+      "Persona-linked thresholds and risk tolerance",
+      "Behavior bands for amount, timing, and channel preference",
+      "Device familiarity and location trust posture",
+      "Journey sensitivity for recovery and onboarding",
+      "Trust history used to explain drift over time",
+    ],
+    metric: { val: "4 personas", label: "Twin archetypes" },
+    color: "#8f7cff",
+  },
+  {
+    id: "decisions",
+    icon: Shield,
+    title: "Explainable Decisions",
+    subtitle: "Operational output, not just a score",
+    description:
+      "The rule engine returns a final action and explains why it happened. Triggered signals, layer contributions, persona comparison, and verification guidance are all surfaced directly in the app.",
+    capabilities: [
+      "Allow, monitor, step up, restrict, and deny actions",
+      "Triggered rule and signal visibility",
+      "Persona-comparison explanation text",
+      "Recommended verification path for each decision",
+      "Readable output for judges, analysts, and developers",
+    ],
+    metric: { val: "5 actions", label: "Decision outcomes" },
+    color: "#4ecdc4",
+  },
+  {
+    id: "dashboard",
+    icon: BarChart3,
+    title: "Investigation Dashboard",
+    subtitle: "Live demo storytelling layer",
+    description:
+      "The dashboard is no longer a decorative mockup. It reads generated twin data, shows active alerts, visualizes money trails, displays layered risk outputs, and supports persona-driven walkthroughs.",
+    capabilities: [
+      "Persona selector and event scenario switching",
+      "Alert queue and investigation summary view",
+      "Source-sender-receiver flow visualization",
+      "Transit snapshot, trust posture, and journey sections",
+      "Why flagged and why allowed explainability panels",
+    ],
+    metric: { val: "Live", label: "UI investigation view" },
     color: "#00b8d9",
+  },
+  {
+    id: "simulator",
+    icon: Network,
+    title: "Simulator-to-Detection Loop",
+    subtitle: "Interactive transaction testing",
+    description:
+      "A dedicated simulator page lets the team inject a transaction or identity event, send it into the runtime, and instantly inspect the resulting detection output on the dashboard.",
+    capabilities: [
+      "Demo transaction creation from the UI",
+      "Immediate runtime scoring path",
+      "Alert generation without backend APIs",
+      "Good for hackathon storytelling and validation",
+      "Easy bridge to realtime APIs later",
+    ],
+    metric: { val: "Instant", label: "Scoring feedback" },
+    color: "#ff9f1c",
   },
 ];
 
@@ -146,18 +147,19 @@ export function FeaturesPage() {
   return (
     <div className="relative min-h-screen cyber-grid pt-24 pb-20 px-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-16">
-          <div className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "#00d4ff" }}>PLATFORM CAPABILITIES</div>
+          <div className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "#00d4ff" }}>
+            PLATFORM CAPABILITIES
+          </div>
           <h2 style={{ color: "#e8f4fd" }}>
-            Enterprise-Grade <span className="gradient-text">Security Features</span>
+            Features aligned to the <span className="gradient-text">current implementation</span>
           </h2>
-          <p className="mt-4 text-lg max-w-2xl mx-auto" style={{ color: "#8db0c8" }}>
-            Eight interconnected security layers work in concert to deliver comprehensive identity trust assessment.
+          <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#8db0c8" }}>
+            These are the capabilities the product actually demonstrates today: linked data ingestion, twin derivation,
+            signal-driven rules, layered investigation, simulator scoring, and explainable dashboard outputs.
           </p>
         </div>
 
-        {/* Feature selector grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
           {features.map((feat) => {
             const Icon = feat.icon;
@@ -169,7 +171,7 @@ export function FeaturesPage() {
                 className="p-4 rounded-xl text-left transition-all duration-200"
                 style={{
                   background: isActive ? `${feat.color}12` : "rgba(10, 22, 40, 0.5)",
-                  border: `1px solid ${isActive ? feat.color + "40" : "rgba(0,212,255,0.08)"}`,
+                  border: `1px solid ${isActive ? `${feat.color}40` : "rgba(0,212,255,0.08)"}`,
                   transform: isActive ? "translateY(-2px)" : "none",
                 }}
               >
@@ -182,7 +184,6 @@ export function FeaturesPage() {
           })}
         </div>
 
-        {/* Feature detail */}
         <div
           className="rounded-3xl p-8 lg:p-12 transition-all duration-300"
           style={{
@@ -205,7 +206,9 @@ export function FeaturesPage() {
                 </div>
                 <div>
                   <h3 style={{ color: "#e8f4fd" }}>{activeFeature.title}</h3>
-                  <div className="text-sm" style={{ color: activeFeature.color }}>{activeFeature.subtitle}</div>
+                  <div className="text-sm" style={{ color: activeFeature.color }}>
+                    {activeFeature.subtitle}
+                  </div>
                 </div>
               </div>
 
@@ -213,7 +216,6 @@ export function FeaturesPage() {
                 {activeFeature.description}
               </p>
 
-              {/* Key metric */}
               <div
                 className="inline-flex flex-col p-5 rounded-xl"
                 style={{ background: `${activeFeature.color}0d`, border: `1px solid ${activeFeature.color}25` }}
@@ -221,18 +223,20 @@ export function FeaturesPage() {
                 <div className="text-4xl font-bold font-mono" style={{ color: activeFeature.color }}>
                   {activeFeature.metric.val}
                 </div>
-                <div className="text-sm mt-1" style={{ color: "#8db0c8" }}>{activeFeature.metric.label}</div>
+                <div className="text-sm mt-1" style={{ color: "#8db0c8" }}>
+                  {activeFeature.metric.label}
+                </div>
               </div>
             </div>
 
             <div>
               <div className="text-xs font-mono uppercase tracking-widest mb-5" style={{ color: "#6b9ab8" }}>
-                KEY CAPABILITIES
+                WHAT THIS FEATURE CONTRIBUTES
               </div>
               <div className="space-y-3">
                 {activeFeature.capabilities.map((cap, i) => (
                   <div
-                    key={i}
+                    key={cap}
                     className="flex items-start gap-3 p-4 rounded-xl"
                     style={{ background: "rgba(0,212,255,0.04)", border: "1px solid rgba(0,212,255,0.08)" }}
                   >
@@ -242,7 +246,9 @@ export function FeaturesPage() {
                     >
                       {i + 1}
                     </div>
-                    <span className="text-sm" style={{ color: "#c8e6f0" }}>{cap}</span>
+                    <span className="text-sm leading-6" style={{ color: "#c8e6f0" }}>
+                      {cap}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -250,7 +256,6 @@ export function FeaturesPage() {
           </div>
         </div>
 
-        {/* All features mini-grid */}
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
           {features.map((feat) => (
             <div
@@ -258,9 +263,15 @@ export function FeaturesPage() {
               className="p-5 rounded-xl text-center"
               style={{ background: "rgba(10,22,40,0.5)", border: "1px solid rgba(0,212,255,0.08)" }}
             >
-              <div className="text-2xl font-bold mb-1" style={{ color: feat.color }}>{feat.metric.val}</div>
-              <div className="text-xs" style={{ color: "#6b9ab8" }}>{feat.metric.label}</div>
-              <div className="text-xs mt-1.5 font-semibold" style={{ color: "#8db0c8" }}>{feat.title}</div>
+              <div className="text-2xl font-bold mb-1" style={{ color: feat.color }}>
+                {feat.metric.val}
+              </div>
+              <div className="text-xs" style={{ color: "#6b9ab8" }}>
+                {feat.metric.label}
+              </div>
+              <div className="text-xs mt-1.5 font-semibold" style={{ color: "#8db0c8" }}>
+                {feat.title}
+              </div>
             </div>
           ))}
         </div>

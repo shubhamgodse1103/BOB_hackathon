@@ -3,6 +3,7 @@ import { Shield, Menu, X } from "lucide-react";
 
 const navItems = [
   { label: "Home", id: "home" },
+  { label: "Simulator", id: "simulator" },
   { label: "Solution", id: "solution" },
   { label: "Features", id: "features" },
   { label: "Architecture", id: "architecture" },
@@ -85,7 +86,7 @@ export function Navigation({ activePage, onNavigate }: { activePage: string; onN
         {/* CTA + Mobile */}
         <div className="flex items-center gap-3">
           <button
-            onClick={() => onNavigate("dashboard")}
+            onClick={() => onNavigate("simulator")}
             className="hidden sm:block px-5 py-2 rounded-lg text-sm font-semibold transition-all "
             style={{
               background: "rgba(0, 212, 255, 0.1)",
@@ -101,7 +102,7 @@ export function Navigation({ activePage, onNavigate }: { activePage: string; onN
               (e.currentTarget as HTMLButtonElement).style.transform = "translateY(0)";
             }}
           >
-            Open Twin Demo
+            Run Transaction Demo
           </button>
           <button
             onClick={() => setMobileOpen((open) => !open)}

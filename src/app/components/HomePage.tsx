@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Activity, ChevronRight, Eye, Fingerprint, Shield, Users, Wallet } from "lucide-react";
+import { Activity, ChevronRight, Eye, Fingerprint, GitBranch, Shield, Users, Wallet } from "lucide-react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { customerProfiles, dashboardSummary, getCustomerEvents, personas } from "../data/demoData";
 import { scoreEvent } from "../lib/riskEngine";
@@ -59,7 +59,7 @@ function TrustScoreRing({ score }: { score: number }) {
 }
 
 export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
-  const [activePersonaId, setActivePersonaId] = useState(personas[0]?.id ?? "college-student");
+  const [activePersonaId, setActivePersonaId] = useState(personas[0]?.id ?? "mobile-native-explorer");
 
   const spotlightProfile = useMemo(() => {
     return customerProfiles.find((profile) => profile.personaId === activePersonaId) ?? customerProfiles[0];
@@ -68,8 +68,35 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
   const persona = personas.find((item) => item.id === activePersonaId) ?? personas[0];
   const spotlightEvents = getCustomerEvents(spotlightProfile.customerId);
   const normalDecision = scoreEvent(spotlightProfile, spotlightEvents[0]);
-  const elevatedDecision = scoreEvent(spotlightProfile, spotlightEvents[1]);
+  const elevatedDecision = scoreEvent(spotlightProfile, spotlightEvents[1] ?? spotlightEvents[0]);
   const trustHistory = spotlightProfile.trustHistory.map((item) => ({ label: item.label, score: item.score }));
+
+  const valueCards = [
+    {
+      title: "Data-backed twin",
+      value: `${dashboardSummary.sample.filesUsed} linked files`,
+      desc: "Customer, account, device, location, beneficiary, journey, trust, network, and twin features are stitched into one profile context.",
+      icon: Users,
+    },
+    {
+      title: "Investigation model",
+      value: "6 layers",
+      desc: "Screening, transit, flow, identity, network, and aggregation combine into one explainable risk path.",
+      icon: GitBranch,
+    },
+    {
+      title: "Decision outcome",
+      value: "Allow to deny",
+      desc: "The engine only adds friction when the live journey drifts away from the customer twin baseline.",
+      icon: Shield,
+    },
+    {
+      title: "Live demo loop",
+      value: "Simulator + dashboard",
+      desc: "A transaction form pushes events into the scoring runtime and immediately updates the investigation view.",
+      icon: Activity,
+    },
+  ];
 
   return (
     <div className="relative min-h-screen cyber-grid overflow-hidden">
@@ -94,33 +121,34 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
               }}
             >
               <span className="w-2 h-2 rounded-full bg-green-400 pulse-cyan" />
-              Persona-driven identity trust on top of 100k sampled transactions
+              {dashboardSummary.sample.customers.toLocaleString()} customers · {dashboardSummary.sample.events.toLocaleString()} linked events ·{" "}
+              {dashboardSummary.sample.filesUsed} datasets
             </div>
 
             <h1 className="mb-6" style={{ color: "#e8f4fd" }}>
-              From static prototype to
+              Digital Twin turns banking history
               <br />
-              <span className="gradient-text glow-cyan-text">behavioral digital twin</span>
+              <span className="gradient-text glow-cyan-text">into live trust context</span>
             </h1>
 
-            <p className="text-lg leading-relaxed mb-8" style={{ color: "#8db0c8", maxWidth: "640px" }}>
-              This V1 models real banking behavior across UPI, transfer, EMI, salary, pension, and onboarding journeys.
-              Each persona carries its own rhythm, amount band, device tolerance, and recovery sensitivity so verification
-              only appears when the twin drifts from normal.
+            <p className="text-lg leading-relaxed mb-8" style={{ color: "#8db0c8", maxWidth: "680px" }}>
+              This build is no longer a dummy prototype. It derives digital twins from linked banking datasets, scores
+              events through a context-first rule engine, and combines money-flow pressure with identity-trust signals
+              before deciding whether to allow, monitor, step up, restrict, or deny.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-10">
               <button
-                onClick={() => onNavigate("dashboard")}
+                onClick={() => onNavigate("simulator")}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold transition-all duration-200 glow-cyan"
                 style={{ background: "linear-gradient(135deg, #00d4ff, #0088ff)", color: "#050d1a" }}
               >
                 <Activity className="w-4 h-4" />
-                Open Live Twin Dashboard
+                Run Live Investigation Demo
                 <ChevronRight className="w-4 h-4" />
               </button>
               <button
-                onClick={() => onNavigate("usecases")}
+                onClick={() => onNavigate("dashboard")}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold transition-all duration-200"
                 style={{
                   background: "rgba(0, 212, 255, 0.08)",
@@ -129,7 +157,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                 }}
               >
                 <Eye className="w-4 h-4" />
-                Explore Persona Scenarios
+                Open Investigation Dashboard
               </button>
             </div>
 
@@ -164,7 +192,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                 <div className="text-sm font-semibold" style={{ color: "#8db0c8" }}>
                   LIVE DIGITAL TWIN SPOTLIGHT
                 </div>
-                <div className="text-xs mt-1" style={{ color: "#6b9ab8", fontFamily: "'JetBrains Mono', monospace" }}>
+                <div className="text-xs mt-1 font-mono" style={{ color: "#6b9ab8" }}>
                   {spotlightProfile.displayName} · {spotlightProfile.zone}
                 </div>
               </div>
@@ -205,7 +233,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                     {persona.story}
                   </div>
                   <div className="text-xs mt-2" style={{ color: "#6b9ab8" }}>
-                    Typical amount band: INR {Math.round(persona.typicalAmountBand.p50).toLocaleString()} -{" "}
+                    Typical amount band: INR {Math.round(persona.typicalAmountBand.p50).toLocaleString()} to{" "}
                     {Math.round(persona.typicalAmountBand.p90).toLocaleString()}
                   </div>
                 </div>
@@ -217,7 +245,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                     { label: "Preferred channel", value: spotlightProfile.behavioralBaseline.preferredChannel.toUpperCase(), icon: Wallet },
                     { label: "Recurring rhythm", value: `${spotlightProfile.financialRhythm.recurringObligations.length} obligations`, icon: Activity },
                     { label: "Device posture", value: spotlightProfile.deviceBaseline.newDeviceTolerance, icon: Fingerprint },
-                    { label: "Recovery threshold", value: spotlightProfile.riskToleranceProfile.recoverySensitivity, icon: Shield },
+                    { label: "Step-up threshold", value: `${spotlightProfile.riskToleranceProfile.stepUpThreshold}+`, icon: Shield },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
@@ -230,7 +258,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                         <div className="text-xs" style={{ color: "#6b9ab8" }}>
                           {item.label}
                         </div>
-                        <div className="text-sm font-semibold mt-1" style={{ color: "#e8f4fd" }}>
+                        <div className="text-sm font-semibold mt-1 capitalize" style={{ color: "#e8f4fd" }}>
                           {item.value}
                         </div>
                       </div>
@@ -262,7 +290,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
                   </ResponsiveContainer>
                 </div>
                 <div className="text-xs mt-2" style={{ color: "#8db0c8" }}>
-                  Normal payment outcome: <span style={{ color: "#00ff88" }}>{normalDecision.action}</span> · anomaly outcome:{" "}
+                  Normal event outcome: <span style={{ color: "#00ff88" }}>{normalDecision.action}</span> · elevated event outcome:{" "}
                   <span style={{ color: "#ffb020" }}>{elevatedDecision.action}</span>
                 </div>
               </div>
@@ -271,42 +299,36 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
         </div>
       </section>
 
-      <section className="py-12 px-6" style={{ borderTop: "1px solid rgba(0,212,255,0.08)", borderBottom: "1px solid rgba(0,212,255,0.08)", background: "rgba(10,22,40,0.5)" }}>
+      <section
+        className="py-12 px-6"
+        style={{
+          borderTop: "1px solid rgba(0,212,255,0.08)",
+          borderBottom: "1px solid rgba(0,212,255,0.08)",
+          background: "rgba(10,22,40,0.5)",
+        }}
+      >
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              title: "Behavioral baseline",
-              value: `${Math.round(spotlightProfile.behavioralBaseline.counterpartyDiversity * 100)}%`,
-              desc: "Counterparty diversity captured from real sampled transaction history",
-            },
-            {
-              title: "Recurring obligations",
-              value: `${spotlightProfile.financialRhythm.recurringObligations.length}`,
-              desc: "Salary, pension, EMI and bill rhythms are tracked per persona",
-            },
-            {
-              title: "Transactions modeled",
-              value: dashboardSummary.headlineMetrics[0]?.value ?? "100,000",
-              desc: "Sampled rows power twin derivation instead of handcrafted dummy data",
-            },
-            {
-              title: "Personas active",
-              value: `${personas.length}`,
-              desc: "College, salaried, pensioner and small-business customer baselines",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-2xl p-5" style={{ background: "rgba(10,22,40,0.64)", border: "1px solid rgba(0,212,255,0.1)" }}>
-              <div className="text-2xl font-bold" style={{ color: "#00d4ff" }}>
-                {item.value}
+          {valueCards.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="rounded-2xl p-5"
+                style={{ background: "rgba(10,22,40,0.64)", border: "1px solid rgba(0,212,255,0.1)" }}
+              >
+                <Icon className="w-5 h-5 mb-3" style={{ color: "#00d4ff" }} />
+                <div className="text-xl font-bold" style={{ color: "#00d4ff" }}>
+                  {item.value}
+                </div>
+                <div className="text-sm font-semibold mt-2" style={{ color: "#e8f4fd" }}>
+                  {item.title}
+                </div>
+                <div className="text-xs mt-1 leading-5" style={{ color: "#6b9ab8" }}>
+                  {item.desc}
+                </div>
               </div>
-              <div className="text-sm font-semibold mt-2" style={{ color: "#e8f4fd" }}>
-                {item.title}
-              </div>
-              <div className="text-xs mt-1" style={{ color: "#6b9ab8" }}>
-                {item.desc}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -317,24 +339,24 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
             style={{ background: "rgba(10,22,40,0.72)", border: "1px solid rgba(0,212,255,0.14)" }}
           >
             <div className="text-xs font-mono uppercase tracking-widest mb-3" style={{ color: "#00d4ff" }}>
-              WHY THIS FEELS REAL
+              WHAT THE CURRENT BUILD DOES
             </div>
             <h3 style={{ color: "#e8f4fd" }}>
-              Every digital twin is tied to a <span className="gradient-text">behavioral expectation set</span>
+              The platform now behaves like an <span className="gradient-text">investigation product</span>, not a static mockup
             </h3>
             <div className="grid md:grid-cols-2 gap-4 mt-6">
               {[
-                "UPI usage and transaction timing differ for students, salaried users, and seniors.",
-                "Recurring rhythms infer salary, pension, EMI, and bill-pay expectations.",
-                "Device change tolerance is stricter for senior personas and guarded for salaried accounts.",
-                "Step-up verification only appears when the current event breaks the twin baseline.",
+                "Builds a customer context object before scoring any event, so device, location, trust, journey, and network signals are all relative to the same twin.",
+                "Extracts reusable signals instead of hardcoding giant if-else logic, which keeps rules auditable and expandable.",
+                "Uses transit and flow indicators to judge how money is moving through the account, not just whether the identity looks unusual.",
+                "Surfaces explainable actions with triggered signals, verification guidance, and dashboard-ready investigation summaries.",
               ].map((line) => (
                 <div
                   key={line}
                   className="rounded-2xl p-4"
                   style={{ background: "rgba(0,212,255,0.06)", border: "1px solid rgba(0,212,255,0.12)" }}
                 >
-                  <div className="text-sm" style={{ color: "#c8e6f0" }}>
+                  <div className="text-sm leading-6" style={{ color: "#c8e6f0" }}>
                     {line}
                   </div>
                 </div>
@@ -373,7 +395,7 @@ export function HomePage({ onNavigate }: { onNavigate: (id: string) => void }) {
             </div>
             <div className="mt-6 flex items-center gap-3" style={{ color: "#8db0c8" }}>
               <Users className="w-4 h-4" />
-              Twin set selected from 12 high-signal accounts derived from the 100k-transaction sample.
+              Demo twin set selected from the larger 100k-customer synthetic corpus for a focused investigation walkthrough.
             </div>
           </div>
         </div>

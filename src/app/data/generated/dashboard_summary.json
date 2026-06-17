@@ -1,40 +1,51 @@
 {
   "sample": {
-    "transactions": 100000,
-    "accountsRepresented": 18613,
-    "channelsObserved": 35,
+    "transactions": 1200904,
+    "accountsRepresented": 100000,
+    "channelsObserved": 8,
+    "customers": 100000,
+    "accounts": 100000,
+    "devices": 200214,
+    "locations": 200011,
+    "beneficiaries": 100712,
+    "events": 1200904,
+    "journeys": 100000,
+    "trustSeries": 60000,
+    "filesUsed": 10,
     "dateRange": {
-      "start": "2020-07-01T08:05:55",
-      "end": "2025-06-29T21:15:00"
+      "start": "2014-01-06",
+      "end": "2026-06-16"
     }
   },
   "personaCounts": {
-    "College Student": 3,
-    "Salaried Professional": 3,
-    "Pensioner / Senior Citizen": 3,
-    "Small Business Owner": 3
+    "Mobile Native Explorer": 4,
+    "Structured Professional": 4,
+    "Senior Steady-State": 4,
+    "Business Operator": 4
   },
   "journeys": {
-    "payment": 24,
-    "recovery": 12,
-    "onboarding": 12
+    "BENEFICIARY_ADD": 20171,
+    "ACCOUNT_RECOVERY": 20040,
+    "PAYMENT": 20035,
+    "DEVICE_CHANGE": 19948,
+    "NORMAL_LOGIN": 19806
   },
   "headlineMetrics": [
     {
-      "label": "Transactions modeled",
+      "label": "Identity events linked",
+      "value": "1,200,904"
+    },
+    {
+      "label": "Customers modeled",
       "value": "100,000"
     },
     {
-      "label": "Digital twins ready",
-      "value": "12"
+      "label": "Known devices stitched",
+      "value": "200,214"
     },
     {
-      "label": "Recurring obligations traced",
-      "value": "49"
-    },
-    {
-      "label": "Risk events staged",
-      "value": "48"
+      "label": "Trust records reused",
+      "value": "60,000"
     }
   ]
 }

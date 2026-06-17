@@ -10,131 +10,51 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_ROOT = ROOT.parent / "IIT-D-Hackathon-Phase-1" / "data"
+DATA_ROOT = ROOT.parent
 OUTPUT_ROOT = ROOT / "src" / "app" / "data" / "generated"
-SEED = 42
-TARGET_SAMPLE = 100_000
 
-TRANSACTION_COLS = [
-    "transaction_id",
-    "account_id",
-    "transaction_timestamp",
-    "channel",
-    "amount",
-    "txn_type",
-    "counterparty_id",
-]
+CUSTOMER_COUNT = 100_000
+DEMO_CUSTOMER_TARGET = 16
 
 PERSONA_CONFIG = {
-    "college-student": {
-        "label": "College Student",
-        "story": "High-frequency, low-ticket UPI behavior with flexible timing and light obligations.",
-        "deviceTolerance": "medium",
-        "recoverySensitivity": "high",
-        "stepUpThreshold": 52,
-        "palette": "#00d4ff",
-    },
-    "salaried-professional": {
-        "label": "Salaried Professional",
-        "story": "Salary-driven monthly rhythm with EMI, bill-pay, and stable device habits.",
-        "deviceTolerance": "medium",
+    "mobile-native-explorer": {
+        "label": "Mobile Native Explorer",
+        "story": "High device familiarity, dense digital activity, and flexible trust posture across everyday identity journeys.",
+        "deviceTolerance": "high",
         "recoverySensitivity": "medium",
         "stepUpThreshold": 58,
+        "palette": "#00d4ff",
+    },
+    "structured-professional": {
+        "label": "Structured Professional",
+        "story": "Stable identity context with consistent devices, predictable account posture, and low appetite for abrupt recovery drift.",
+        "deviceTolerance": "medium",
+        "recoverySensitivity": "medium",
+        "stepUpThreshold": 54,
         "palette": "#00ff88",
     },
-    "pensioner-senior": {
-        "label": "Pensioner / Senior Citizen",
-        "story": "Predictable monthly inflows, conservative transaction amounts, and low channel diversity.",
+    "senior-steady-state": {
+        "label": "Senior Steady-State",
+        "story": "Low-variance behavior with trusted locations, narrow device spread, and stronger friction when recovery context shifts.",
         "deviceTolerance": "low",
         "recoverySensitivity": "very-high",
         "stepUpThreshold": 46,
         "palette": "#ffb020",
     },
-    "small-business-owner": {
-        "label": "Small Business Owner",
-        "story": "Higher transfer usage, broad counterparty network, and working-capital movement patterns.",
+    "business-operator": {
+        "label": "Business Operator",
+        "story": "Higher-value movement, broader beneficiary graph, and elevated sensitivity to network and beneficiary anomalies.",
         "deviceTolerance": "medium",
         "recoverySensitivity": "high",
         "stepUpThreshold": 62,
-        "palette": "#7c3aed",
+        "palette": "#ff6b35",
     },
 }
 
-NAME_BANK = {
-    "college-student": [
-        ("Aarav Mehta", "Pune campus zone"),
-        ("Ananya Rao", "Bengaluru university belt"),
-        ("Ishaan Kapoor", "Delhi student corridor"),
-    ],
-    "salaried-professional": [
-        ("Riya Sharma", "Gurugram salary corridor"),
-        ("Karan Bhatia", "Mumbai commuter cluster"),
-        ("Neha Iyer", "Hyderabad tech district"),
-    ],
-    "pensioner-senior": [
-        ("Suresh Menon", "Kochi pension cluster"),
-        ("Madhavi Rao", "Mysuru senior community"),
-        ("Harish Vora", "Ahmedabad residential belt"),
-    ],
-    "small-business-owner": [
-        ("Pooja Jain", "Jaipur trader network"),
-        ("Manoj Gupta", "Surat merchant route"),
-        ("Farhan Ali", "Lucknow enterprise block"),
-    ],
-}
-
-TRANSFER_CHANNELS = {"IFC", "IFD", "IPM", "FTD", "NTD", "P2A", "TPC", "FTC", "ETD", "IAD", "TPD"}
-UPI_CHANNELS = {"UPC", "UPD", "OPI"}
-RECURRING_DEBIT_CHANNELS = {"STD", "APD", "MAD", "CHD", "SID", "ASD"}
-ATM_CHANNELS = {"ATW", "SCW"}
-CARD_CHANNELS = {"END", "PCA", "CCL"}
-
-
-def reservoir_sample_transactions(file_path: Path, sample_size: int, seed: int) -> pd.DataFrame:
-    rng = np.random.default_rng(seed)
-    reservoir: pd.DataFrame | None = None
-
-    for chunk in pd.read_csv(file_path, usecols=TRANSACTION_COLS, chunksize=50_000):
-        chunk = chunk.copy()
-        chunk["_priority"] = rng.random(len(chunk))
-        reservoir = chunk if reservoir is None else pd.concat([reservoir, chunk], ignore_index=True)
-        reservoir = reservoir.nsmallest(sample_size, "_priority")
-
-    if reservoir is None:
-        return pd.DataFrame(columns=TRANSACTION_COLS)
-
-    return reservoir.drop(columns="_priority").reset_index(drop=True)
-
-
-def create_transaction_sample() -> pd.DataFrame:
-    files = sorted(DATA_ROOT.glob("transactions_part_*.csv"))
-    base_sizes = [TARGET_SAMPLE // len(files)] * len(files)
-    for idx in range(TARGET_SAMPLE % len(files)):
-        base_sizes[idx] += 1
-
-    sampled_parts = [
-        reservoir_sample_transactions(file_path, sample_size=base_sizes[idx], seed=SEED + idx)
-        for idx, file_path in enumerate(files)
-    ]
-    sample = pd.concat(sampled_parts, ignore_index=True)
-    sample["transaction_timestamp"] = pd.to_datetime(sample["transaction_timestamp"], errors="coerce")
-    sample = sample.dropna(subset=["transaction_timestamp"]).sort_values("transaction_timestamp").reset_index(drop=True)
-    return sample
-
-
-def amount_percentiles(series: pd.Series) -> dict[str, float]:
-    clean = series.dropna()
-    if clean.empty:
-        return {"p50": 0.0, "p75": 0.0, "p90": 0.0}
-    return {
-        "p50": round(float(clean.quantile(0.50)), 2),
-        "p75": round(float(clean.quantile(0.75)), 2),
-        "p90": round(float(clean.quantile(0.90)), 2),
-    }
-
-
-def safe_ratio(a: float, b: float) -> float:
-    return round(float(a) / float(b), 4) if b else 0.0
+HIGH_RISK_EVENTS = {"PASSWORD_RESET", "PIN_RESET", "MOBILE_CHANGE", "EMAIL_CHANGE", "DEVICE_REGISTRATION"}
+RECOVERY_EVENTS = {"PASSWORD_RESET", "PIN_RESET"}
+CONTEXT_SHIFT_EVENTS = {"DEVICE_REGISTRATION", "MOBILE_CHANGE", "EMAIL_CHANGE", "BIOMETRIC_UPDATE"}
+LOW_RISK_LABELS = {"Low": 0.0, "Medium": 0.5, "High": 1.0}
 
 
 def safe_number(value: Any, digits: int = 2) -> float:
@@ -153,625 +73,959 @@ def sanitize_for_json(payload: Any) -> Any:
         return [sanitize_for_json(item) for item in payload]
     if isinstance(payload, tuple):
         return [sanitize_for_json(item) for item in payload]
+    if isinstance(payload, (np.integer, int)):
+        return int(payload)
     if isinstance(payload, (np.floating, float)):
         if not math.isfinite(float(payload)):
             return 0.0
         return float(payload)
-    if isinstance(payload, (np.integer, int)):
-        return int(payload)
     return payload
 
 
-def score_personas(row: pd.Series) -> tuple[str, dict[str, float], list[str]]:
+def clamp(value: float, min_value: float = 0.0, max_value: float = 100.0) -> float:
+    return max(min_value, min(max_value, value))
+
+
+def normalize_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    return text in {"true", "1", "y", "yes"}
+
+
+def income_rank(label: str) -> int:
+    text = str(label).lower()
+    if "high" in text:
+        return 3
+    if "medium" in text:
+        return 2
+    return 1
+
+
+def relationship_years(customer_since: str) -> int:
+    timestamp = pd.to_datetime(customer_since, errors="coerce")
+    if pd.isna(timestamp):
+        return 0
+    return int(((pd.Timestamp("2026-06-01") - timestamp).days) / 365.25)
+
+
+def build_device_agg(devices: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    devices = devices.copy()
+    devices["first_seen_date"] = pd.to_datetime(devices["first_seen_date"], errors="coerce")
+    devices["last_seen_date"] = pd.to_datetime(devices["last_seen_date"], errors="coerce")
+    devices["is_primary_device"] = devices["is_primary_device"].map(normalize_bool)
+    devices["is_rooted"] = devices["is_rooted"].map(normalize_bool)
+
+    ordered = devices.sort_values(["customer_id", "device_trust_score", "last_seen_date"], ascending=[True, False, False])
+    top_devices = (
+        ordered.groupby("customer_id")
+        .head(3)[["customer_id", "device_id", "device_type", "os_type", "device_trust_score", "device_status", "last_seen_date", "is_primary_device", "is_rooted"]]
+    )
+
+    primary = (
+        ordered.sort_values(["customer_id", "is_primary_device", "device_trust_score"], ascending=[True, False, False])
+        .drop_duplicates("customer_id")
+        .rename(
+            columns={
+                "device_id": "primary_device_id",
+                "device_type": "primary_device_type",
+                "os_type": "primary_os_type",
+            }
+        )
+    )
+
+    latest_seen = devices.groupby("customer_id")["last_seen_date"].max().rename("latest_device_seen")
+    recent_cutoff = latest_seen - pd.to_timedelta(120, unit="D")
+    devices = devices.join(recent_cutoff, on="customer_id")
+    devices["recent_device"] = devices["first_seen_date"] >= devices["latest_device_seen"]
+    devices["trusted_device"] = devices["device_trust_score"] >= 80
+
+    agg = devices.groupby("customer_id").agg(
+        device_count=("device_id", "count"),
+        avg_device_trust=("device_trust_score", "mean"),
+        rooted_devices=("is_rooted", "sum"),
+        active_devices=("device_status", lambda s: int((s == "Active").sum())),
+        trusted_devices=("trusted_device", "sum"),
+        recent_devices=("recent_device", "sum"),
+    )
+    agg["trusted_device_ratio"] = agg["trusted_devices"] / agg["device_count"].replace(0, np.nan)
+    agg = agg.fillna(0).reset_index()
+
+    primary_cols = primary[["customer_id", "primary_device_id", "primary_device_type", "primary_os_type"]]
+    return agg.merge(primary_cols, on="customer_id", how="left"), top_devices
+
+
+def build_location_agg(locations: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    locations = locations.copy()
+    locations["first_seen"] = pd.to_datetime(locations["first_seen"], errors="coerce")
+    locations["last_seen"] = pd.to_datetime(locations["last_seen"], errors="coerce")
+    locations["is_home_location"] = locations["is_home_location"].map(normalize_bool)
+    locations["trusted_location"] = locations["location_trust_score"] >= 80
+
+    agg = locations.groupby("customer_id").agg(
+        location_count=("location_id", "count"),
+        avg_location_trust=("location_trust_score", "mean"),
+        trusted_locations=("trusted_location", "sum"),
+        home_locations=("is_home_location", "sum"),
+    )
+    agg["trusted_location_ratio"] = agg["trusted_locations"] / agg["location_count"].replace(0, np.nan)
+    agg = agg.fillna(0).reset_index()
+
+    ordered = locations.sort_values(["customer_id", "is_home_location", "location_trust_score", "last_seen"], ascending=[True, False, False, False])
+    top_locations = ordered.groupby("customer_id").head(3)[["customer_id", "location_id", "city", "state", "location_trust_score", "is_home_location", "last_seen"]]
+    return agg, top_locations
+
+
+def build_beneficiary_agg(beneficiaries: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    beneficiaries = beneficiaries.copy()
+    repeat = beneficiaries.assign(is_repeat=beneficiaries["txn_count"] > 1)
+    agg = repeat.groupby(["customer_id", "account_id"]).agg(
+        beneficiary_rows=("nameDest", "count"),
+        unique_beneficiaries=("nameDest", "nunique"),
+        repeat_beneficiary_ratio=("is_repeat", "mean"),
+        beneficiary_txn_count=("txn_count", "sum"),
+    )
+    agg = agg.reset_index()
+
+    top_beneficiaries = (
+        beneficiaries.sort_values(["customer_id", "txn_count", "nameDest"], ascending=[True, False, True])
+        .groupby("customer_id")
+        .head(3)[["customer_id", "nameDest", "txn_count"]]
+    )
+    return agg, top_beneficiaries
+
+
+def build_event_agg(events: pd.DataFrame) -> pd.DataFrame:
+    events = events.copy()
+    events["timestamp"] = pd.to_datetime(events["timestamp"], errors="coerce")
+    events = events.dropna(subset=["timestamp"])
+    events["hour"] = events["timestamp"].dt.hour
+    events["risk_numeric"] = events["event_risk"].map(LOW_RISK_LABELS).fillna(0.0)
+    events["is_high_risk"] = events["event_risk"] == "High"
+    events["is_medium_risk"] = events["event_risk"] == "Medium"
+    events["is_night"] = (events["hour"] <= 5) | (events["hour"] >= 23)
+
+    agg = events.groupby("customer_id").agg(
+        event_count=("event_id", "count"),
+        median_event_hour=("hour", "median"),
+        high_risk_event_rate=("is_high_risk", "mean"),
+        medium_risk_event_rate=("is_medium_risk", "mean"),
+        night_event_ratio=("is_night", "mean"),
+        first_event=("timestamp", "min"),
+        last_event=("timestamp", "max"),
+    )
+    event_types = pd.crosstab(events["customer_id"], events["event_type"]).add_prefix("evt_")
+    risks = pd.crosstab(events["customer_id"], events["event_risk"]).add_prefix("risk_")
+    full = agg.join(event_types, how="left").join(risks, how="left").fillna(0)
+    full["event_window_days"] = (full["last_event"] - full["first_event"]).dt.days.clip(lower=1)
+    full["burst_ratio"] = full["event_count"] / full["event_window_days"]
+
+    most_common_event = (
+        events.groupby(["customer_id", "event_type"]).size().reset_index(name="count").sort_values(["customer_id", "count"], ascending=[True, False]).drop_duplicates("customer_id")
+    )
+    return full.reset_index().merge(most_common_event[["customer_id", "event_type"]].rename(columns={"event_type": "preferred_event_type"}), on="customer_id", how="left")
+
+
+def build_journey_agg(journeys: pd.DataFrame) -> pd.DataFrame:
+    journeys = journeys.copy()
+    journeys["journey_start"] = pd.to_datetime(journeys["journey_start"], errors="coerce")
+    journeys["journey_end"] = pd.to_datetime(journeys["journey_end"], errors="coerce")
+    journeys["is_risky"] = journeys["journey_risk_score"] >= 70
+
+    agg = journeys.groupby("customer_id").agg(
+        journey_count=("journey_id", "count"),
+        avg_journey_risk=("journey_risk_score", "mean"),
+        max_journey_risk=("journey_risk_score", "max"),
+        risky_journey_count=("is_risky", "sum"),
+        avg_journey_events=("event_count", "mean"),
+    )
+    journey_types = pd.crosstab(journeys["customer_id"], journeys["journey_type"]).add_prefix("jrn_")
+    top_journey = (
+        journeys.groupby(["customer_id", "journey_type"]).size().reset_index(name="count").sort_values(["customer_id", "count"], ascending=[True, False]).drop_duplicates("customer_id")
+    )
+    return agg.reset_index().merge(journey_types.reset_index(), on="customer_id", how="left").merge(
+        top_journey[["customer_id", "journey_type"]].rename(columns={"journey_type": "top_journey_type"}), on="customer_id", how="left"
+    )
+
+
+def build_trust_lookup(trust_history: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, list[dict[str, Any]]]]:
+    trust_history = trust_history.copy()
+    trust_history["date"] = pd.to_datetime(trust_history["date"], errors="coerce")
+    trust_history = trust_history.dropna(subset=["date"]).sort_values(["customer_id", "date"])
+
+    agg = trust_history.groupby("customer_id").agg(
+        trust_points=("trust_score", "count"),
+        current_trust=("trust_score", "last"),
+        min_trust=("trust_score", "min"),
+        max_trust=("trust_score", "max"),
+        avg_trust=("trust_score", "mean"),
+        trust_delta=("trust_score", lambda s: float(s.iloc[-1] - s.iloc[0])),
+    )
+    history_map: dict[str, list[dict[str, Any]]] = {}
+    for customer_id, frame in trust_history.groupby("customer_id"):
+        history_map[customer_id] = [
+            {"label": row["date"].strftime("%b %Y"), "score": int(row["trust_score"])}
+            for _, row in frame.tail(6).iterrows()
+        ]
+    return agg.reset_index(), history_map
+
+
+def score_persona(row: pd.Series) -> tuple[str, dict[str, float], list[str]]:
+    scores = {key: 0.0 for key in PERSONA_CONFIG}
     age = row.get("age", 35)
-    upi_ratio = row.get("upi_ratio", 0.0)
-    transfer_ratio = row.get("transfer_ratio", 0.0)
-    recurring_ratio = row.get("recurring_ratio", 0.0)
-    salary_like = row.get("salary_like_months", 0)
-    pension_like = row.get("pension_like_months", 0)
-    median_debit = row.get("median_debit", 0.0)
-    avg_amount = row.get("avg_amount", 0.0)
-    burst_ratio = row.get("burst_ratio", 1.0)
-    counterparty_diversity = row.get("counterparty_diversity", 0.0)
-    loan_count = row.get("loan_count", 0)
-    cc_count = row.get("cc_count", 0)
-    monthly_avg_balance = row.get("monthly_avg_balance", 0.0)
+    income = income_rank(row.get("income_band", "low"))
+    segment = str(row.get("customer_segment", "")).lower()
+    avg_amount = row.get("avg_txn_amount", 0.0)
+    balance = row.get("avg_monthly_balance", 0.0)
+    event_count = row.get("event_count", 0.0)
+    device_count = row.get("device_count", 0.0)
+    avg_device_trust = row.get("avg_device_trust", 0.0)
+    unique_beneficiaries = row.get("unique_beneficiaries", 0.0)
+    network_risk = row.get("network_risk_score", 0.0)
+    night_ratio = row.get("night_event_ratio", 0.0)
+    high_risk_rate = row.get("high_risk_event_rate", 0.0)
+    top_journey = str(row.get("top_journey_type", ""))
 
-    scores = {
-        "college-student": 0.0,
-        "salaried-professional": 0.0,
-        "pensioner-senior": 0.0,
-        "small-business-owner": 0.0,
-    }
+    scores["mobile-native-explorer"] += max(0, 24 - abs(age - 28) * 1.2)
+    scores["mobile-native-explorer"] += min(18, device_count * 4)
+    scores["mobile-native-explorer"] += min(14, event_count / 12)
+    scores["mobile-native-explorer"] += night_ratio * 16
+    scores["mobile-native-explorer"] += 8 if "NORMAL_LOGIN" in top_journey else 0
+
+    scores["structured-professional"] += min(18, income * 5 + relationship_years(row.get("customer_since")) * 1.3)
+    scores["structured-professional"] += min(12, avg_device_trust / 8)
+    scores["structured-professional"] += max(0, 12 - high_risk_rate * 60)
+    scores["structured-professional"] += 10 if row.get("account_type", "") == "Savings" else 4
+    scores["structured-professional"] += 8 if row.get("kyc_level", "") == "Level 3" else 3
+
+    scores["senior-steady-state"] += max(0, age - 55) * 1.8
+    scores["senior-steady-state"] += max(0, 12 - unique_beneficiaries)
+    scores["senior-steady-state"] += max(0, 12 - device_count * 2)
+    scores["senior-steady-state"] += max(0, 8 - night_ratio * 24)
+    scores["senior-steady-state"] += 6 if row.get("risk_tier", "") == "Low" else 0
+
+    scores["business-operator"] += 20 if "sme" in segment else 0
+    scores["business-operator"] += min(18, avg_amount / 25000)
+    scores["business-operator"] += min(14, unique_beneficiaries * 1.3)
+    scores["business-operator"] += min(12, network_risk * 8)
+    scores["business-operator"] += min(10, balance / 200000)
+
     evidence: list[str] = []
-
-    scores["college-student"] += max(0, 28 - abs(age - 22) * 2.5)
-    scores["college-student"] += upi_ratio * 28
-    scores["college-student"] += max(0, 10 - min(median_debit, 10000) / 1000)
-    scores["college-student"] += max(0, 8 - loan_count * 5)
-
-    scores["salaried-professional"] += salary_like * 8
-    scores["salaried-professional"] += recurring_ratio * 18
-    scores["salaried-professional"] += loan_count * 9 + cc_count * 3
-    scores["salaried-professional"] += max(0, 12 - abs(age - 35) * 0.4)
-
-    scores["pensioner-senior"] += pension_like * 14
-    scores["pensioner-senior"] += max(0, age - 52) * 1.6
-    scores["pensioner-senior"] += max(0, 12 - transfer_ratio * 20)
-    scores["pensioner-senior"] += max(0, 8 - counterparty_diversity * 10)
-
-    scores["small-business-owner"] += transfer_ratio * 34
-    scores["small-business-owner"] += counterparty_diversity * 22
-    scores["small-business-owner"] += min(16, avg_amount / 2500)
-    scores["small-business-owner"] += min(12, monthly_avg_balance / 20000)
-    scores["small-business-owner"] += min(8, burst_ratio * 2)
-
-    if salary_like >= 2:
-        evidence.append("Observed month-start recurring credits suggest structured salary rhythm.")
-    if pension_like >= 2:
-        evidence.append("Observed early-month recurring credits suggest pension-style inflow rhythm.")
-    if upi_ratio >= 0.6:
-        evidence.append("UPI channel dominates the account's day-to-day behavior.")
-    if transfer_ratio >= 0.25:
-        evidence.append("Transfer usage is materially above the retail baseline, pointing to business-style movement.")
-    if recurring_ratio >= 0.08:
-        evidence.append("Recurring debit channels indicate lifestyle obligations rather than one-off transactions.")
-    if burst_ratio >= 2.3:
-        evidence.append("Daily activity clusters show burstiness that changes expected transaction tolerance.")
+    if device_count >= 3:
+        evidence.append("Multiple registered devices indicate a digitally active identity surface.")
+    if unique_beneficiaries >= 3:
+        evidence.append("Beneficiary graph breadth materially changes what normal network behavior looks like.")
+    if age >= 60:
+        evidence.append("Age and lower context variance point to a steadier, lower-tolerance trust baseline.")
+    if "sme" in segment or avg_amount >= 150000:
+        evidence.append("Account segment and value movement suggest operator-style financial behavior.")
+    if row.get("high_risk_event_rate", 0) <= 0.03 and avg_device_trust >= 80:
+        evidence.append("Stable device trust and low historical event risk indicate a structured profile.")
 
     persona_id = max(scores, key=scores.get)
     if not evidence:
-        evidence.append("Persona selected from the strongest overall fit across rhythm, amount, channel, and network signals.")
+        evidence.append("Persona selected from the strongest fit across identity context, journey posture, and network breadth.")
     return persona_id, {key: round(value, 2) for key, value in scores.items()}, evidence[:3]
 
 
-def infer_recurring_obligations(row: pd.Series) -> list[dict[str, Any]]:
-    obligations = []
+def derive_trust_score(row: pd.Series) -> float:
+    if row.get("current_trust", 0) > 0:
+        return clamp(float(row["current_trust"]))
 
-    if row["salary_like_months"] >= 2:
-        obligations.append(
-            {
-                "type": "salary",
-                "confidence": round(min(0.95, 0.72 + row["salary_like_months"] * 0.03), 2),
-                "window": "days 1-5",
-                "avgAmount": safe_number(float(row["avg_monthly_credit"]) / max(1, row["salary_like_months"])),
-            }
-        )
-    if row["pension_like_months"] >= 2:
-        obligations.append(
-            {
-                "type": "pension",
-                "confidence": round(min(0.96, 0.74 + row["pension_like_months"] * 0.02), 2),
-                "window": "days 1-7",
-                "avgAmount": safe_number(float(row["avg_monthly_credit"]) / max(1, row["pension_like_months"])),
-            }
-        )
-    if row["emi_months"] >= 1:
-        obligations.append(
-            {
-                "type": "emi",
-                "confidence": round(min(0.92, 0.68 + row["emi_months"] * 0.04), 2),
-                "window": "days 3-12",
-                "avgAmount": safe_number(float(row["median_debit"]) * 1.8),
-            }
-        )
+    behavior = row.get("behavior_confidence", 70.0)
+    device = row.get("avg_device_trust", 75.0)
+    location = row.get("avg_location_trust", 78.0)
+    event_penalty = row.get("high_risk_event_rate", 0.0) * 55 + row.get("medium_risk_event_rate", 0.0) * 15
+    journey_penalty = row.get("avg_journey_risk", 40.0) * 0.18
+    network_penalty = row.get("network_risk_score", 0.0) * 8
+    beneficiary_penalty = min(8.0, row.get("unique_beneficiaries", 0.0) * 0.5)
 
-    obligations.append(
+    score = 0.34 * behavior + 0.22 * device + 0.16 * location + 18 - event_penalty - journey_penalty - network_penalty - beneficiary_penalty
+    return round(clamp(score), 1)
+
+
+def synthetic_trust_history(score: float) -> list[dict[str, Any]]:
+    points = []
+    anchors = [-5, -3, -2, 0, 1, 0]
+    months = ["Jan 2026", "Feb 2026", "Mar 2026", "Apr 2026", "May 2026", "Jun 2026"]
+    for month, delta in zip(months, anchors):
+        points.append({"label": month, "score": int(clamp(score + delta, 40, 99))})
+    return points
+
+
+def synthesize_obligations(row: pd.Series) -> list[dict[str, Any]]:
+    obligations: list[dict[str, Any]] = [
         {
-            "type": "bill-pay",
-            "confidence": 0.69,
-            "window": "days 8-18",
-            "avgAmount": safe_number(float(row["median_debit"]) * 1.2),
+            "type": "login_rhythm",
+            "confidence": round(min(0.98, 0.55 + row.get("behavior_confidence", 60) / 200), 2),
+            "window": f"{int(row.get('median_event_hour', 10))}:00 anchor",
+            "avgAmount": safe_number(row.get("avg_txn_amount", 0.0)),
+            "detail": "Observed from repeated identity events across the normal activity window.",
         }
-    )
-    if row["upi_ratio"] >= 0.55 and row["median_debit"] <= 2500:
+    ]
+
+    if row.get("unique_beneficiaries", 0) >= 2:
         obligations.append(
             {
-                "type": "subscription",
-                "confidence": 0.56,
-                "window": "days 10-25",
-                "avgAmount": safe_number(float(max(99, row["median_debit"] * 0.35))),
+                "type": "beneficiary_maintenance",
+                "confidence": round(min(0.92, 0.45 + row.get("repeat_beneficiary_ratio", 0.0)), 2),
+                "window": "journey-led",
+                "avgAmount": safe_number(row.get("avg_txn_amount", 0.0) * 1.1),
+                "detail": "Known beneficiary behavior creates a stable trust expectation before value movement.",
             }
         )
-
+    if str(row.get("top_journey_type", "")) in {"ACCOUNT_RECOVERY", "DEVICE_CHANGE"}:
+        obligations.append(
+            {
+                "type": "recovery_guardrail",
+                "confidence": round(min(0.9, 0.4 + row.get("avg_journey_risk", 0.0) / 200), 2),
+                "window": "high-friction",
+                "avgAmount": safe_number(row.get("max_txn_amount", row.get("avg_txn_amount", 0.0))),
+                "detail": "Prior recovery or context-shift journeys justify a stronger step-up posture.",
+            }
+        )
     return obligations
 
 
-def build_customer_metrics(sample: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    accounts = pd.read_csv(DATA_ROOT / "accounts.csv")
-    customers = pd.read_csv(DATA_ROOT / "customers.csv")
-    linkage = pd.read_csv(DATA_ROOT / "customer_account_linkage.csv")
-    products = pd.read_csv(DATA_ROOT / "product_details.csv")
+def build_dimension_scores(row: pd.Series) -> list[dict[str, Any]]:
+    return [
+        {"subject": "Device", "score": round(clamp(row.get("avg_device_trust", 0.0)), 1)},
+        {"subject": "Location", "score": round(clamp(row.get("avg_location_trust", 0.0)), 1)},
+        {"subject": "Journey", "score": round(clamp(100 - row.get("avg_journey_risk", 0.0)), 1)},
+        {"subject": "Network", "score": round(clamp(100 - row.get("network_risk_score", 0.0) * 20), 1)},
+        {"subject": "Behavior", "score": round(clamp(row.get("behavior_confidence", 0.0)), 1)},
+        {"subject": "History", "score": round(clamp(row.get("trust_score", 0.0)), 1)},
+    ]
 
-    accounts["account_opening_date"] = pd.to_datetime(accounts["account_opening_date"], errors="coerce")
-    accounts["last_mobile_update_date"] = pd.to_datetime(accounts["last_mobile_update_date"], errors="coerce")
-    accounts["last_kyc_date"] = pd.to_datetime(accounts["last_kyc_date"], errors="coerce")
-    customers["date_of_birth"] = pd.to_datetime(customers["date_of_birth"], errors="coerce")
-    customers["relationship_start_date"] = pd.to_datetime(customers["relationship_start_date"], errors="coerce")
 
-    sample["hour"] = sample["transaction_timestamp"].dt.hour
-    sample["day"] = sample["transaction_timestamp"].dt.day
-    sample["month_period"] = sample["transaction_timestamp"].dt.to_period("M").astype(str)
-    sample["channel_group"] = np.select(
-        [
-            sample["channel"].isin(UPI_CHANNELS),
-            sample["channel"].isin(TRANSFER_CHANNELS),
-            sample["channel"].isin(RECURRING_DEBIT_CHANNELS),
-            sample["channel"].isin(ATM_CHANNELS),
-            sample["channel"].isin(CARD_CHANNELS),
-        ],
-        ["upi", "transfer", "recurring", "atm", "card"],
-        default="other",
+def choose_demo_customers(master: pd.DataFrame) -> pd.DataFrame:
+    base = master[master["event_count"] >= 6].copy()
+    base["interestingness"] = (
+        base["event_count"] * 0.15
+        + base["avg_journey_risk"] * 0.35
+        + base["unique_beneficiaries"] * 2.2
+        + base["network_risk_score"] * 5
+        + base["device_count"] * 1.5
+        + base["trust_points"].fillna(0) * 0.5
     )
-
-    txn_metrics = (
-        sample.groupby("account_id")
-        .agg(
-            txn_count=("transaction_id", "count"),
-            total_volume=("amount", lambda x: float(x.abs().sum())),
-            avg_amount=("amount", lambda x: float(x.abs().mean())),
-            median_amount=("amount", lambda x: float(x.abs().median())),
-            max_amount=("amount", lambda x: float(x.abs().max())),
-            unique_counterparties=("counterparty_id", "nunique"),
-            active_months=("month_period", "nunique"),
-            median_txn_hour=("hour", "median"),
-        )
-        .reset_index()
-    )
-
-    debit = sample[sample["txn_type"] == "D"].groupby("account_id")["amount"].apply(lambda x: x.abs())
-    credit = sample[sample["txn_type"] == "C"].groupby("account_id")["amount"].apply(lambda x: x.abs())
-
-    debit_summary = debit.groupby("account_id").agg(["sum", "median", "max"]).reset_index()
-    debit_summary.columns = ["account_id", "total_debit", "median_debit", "max_debit"]
-    credit_summary = credit.groupby("account_id").agg(["sum", "median", "max"]).reset_index()
-    credit_summary.columns = ["account_id", "total_credit", "median_credit", "max_credit"]
-
-    channel_mix = (
-        sample.pivot_table(index="account_id", columns="channel_group", values="transaction_id", aggfunc="count", fill_value=0)
-        .reset_index()
-    )
-    for col in ["upi", "transfer", "recurring", "atm", "card", "other"]:
-        if col not in channel_mix.columns:
-            channel_mix[col] = 0
-
-    recurring_months = (
-        sample[sample["channel"].isin(RECURRING_DEBIT_CHANNELS)]
-        .groupby("account_id")["month_period"]
-        .nunique()
-        .rename("emi_months")
-        .reset_index()
-    )
-
-    monthly_credit_patterns = (
-        sample[sample["txn_type"] == "C"]
-        .assign(abs_amount=lambda df: df["amount"].abs())
-        .groupby(["account_id", "month_period"])
-        .agg(
-            first_week_credit=("day", lambda x: int((x <= 7).any())),
-            pension_window_credit=("day", lambda x: int(((x >= 1) & (x <= 10)).any())),
-            monthly_credit_total=("abs_amount", "sum"),
-        )
-        .reset_index()
-    )
-    credit_rhythm = (
-        monthly_credit_patterns.groupby("account_id")
-        .agg(
-            salary_like_months=("first_week_credit", "sum"),
-            pension_like_months=("pension_window_credit", "sum"),
-            avg_monthly_credit=("monthly_credit_total", "mean"),
-        )
-        .reset_index()
-    )
-
-    daily_counts = (
-        sample.groupby(["account_id", sample["transaction_timestamp"].dt.date])
-        .size()
-        .rename("daily_txn_count")
-        .reset_index()
-    )
-    burst_metrics = (
-        daily_counts.groupby("account_id")["daily_txn_count"]
-        .agg(["mean", "max"])
-        .reset_index()
-        .rename(columns={"mean": "mean_daily_txn", "max": "max_daily_txn"})
-    )
-    burst_metrics["burst_ratio"] = burst_metrics.apply(
-        lambda row: safe_ratio(row["max_daily_txn"], row["mean_daily_txn"]), axis=1
-    )
-
-    mobile_update_risk = accounts[["account_id", "last_mobile_update_date", "kyc_compliant", "rural_branch", "avg_balance"]]
-
-    account_master = (
-        accounts.merge(linkage, on="account_id", how="left")
-        .merge(customers, on="customer_id", how="left")
-        .merge(products, on="customer_id", how="left")
-        .merge(txn_metrics, on="account_id", how="inner")
-        .merge(debit_summary, on="account_id", how="left")
-        .merge(credit_summary, on="account_id", how="left")
-        .merge(channel_mix, on="account_id", how="left")
-        .merge(recurring_months, on="account_id", how="left")
-        .merge(credit_rhythm, on="account_id", how="left")
-        .merge(burst_metrics, on="account_id", how="left")
-        .merge(mobile_update_risk, on=["account_id", "last_mobile_update_date", "kyc_compliant", "rural_branch", "avg_balance"], how="left")
-    )
-
-    account_master["age"] = ((pd.Timestamp("2025-06-30") - account_master["date_of_birth"]).dt.days / 365.25).fillna(35).astype(int)
-    account_master["relationship_years"] = (
-        (pd.Timestamp("2025-06-30") - account_master["relationship_start_date"]).dt.days / 365.25
-    ).fillna(2.0).round(1)
-    account_master["loan_count"] = account_master["loan_count"].fillna(0)
-    account_master["cc_count"] = account_master["cc_count"].fillna(0)
-    account_master["emi_months"] = account_master["emi_months"].fillna(0)
-    account_master["salary_like_months"] = account_master["salary_like_months"].fillna(0)
-    account_master["pension_like_months"] = account_master["pension_like_months"].fillna(0)
-    account_master["total_debit"] = account_master["total_debit"].fillna(0.0)
-    account_master["total_credit"] = account_master["total_credit"].fillna(0.0)
-    account_master["median_debit"] = account_master["median_debit"].fillna(0.0)
-    account_master["counterparty_diversity"] = account_master.apply(
-        lambda row: safe_ratio(row["unique_counterparties"], row["txn_count"]), axis=1
-    )
-    account_master["upi_ratio"] = account_master.apply(lambda row: safe_ratio(row["upi"], row["txn_count"]), axis=1)
-    account_master["transfer_ratio"] = account_master.apply(lambda row: safe_ratio(row["transfer"], row["txn_count"]), axis=1)
-    account_master["recurring_ratio"] = account_master.apply(lambda row: safe_ratio(row["recurring"], row["txn_count"]), axis=1)
-    account_master["burst_ratio"] = account_master["burst_ratio"].fillna(1.0)
-    persona_meta = account_master.apply(score_personas, axis=1)
-    account_master["persona_id"] = persona_meta.map(lambda item: item[0])
-    account_master["persona_scores"] = persona_meta.map(lambda item: item[1])
-    account_master["persona_evidence"] = persona_meta.map(lambda item: item[2])
-
-    customer_master = (
-        account_master.sort_values(["customer_id", "txn_count"], ascending=[True, False])
-        .groupby("customer_id")
-        .first()
-        .reset_index()
-    )
-
-    return account_master, customer_master
-
-
-def select_demo_customers(customer_master: pd.DataFrame) -> pd.DataFrame:
-    picks = []
+    selected_frames = []
     for persona_id in PERSONA_CONFIG:
-        subset = customer_master[customer_master["persona_id"] == persona_id].copy()
-        subset = subset.sort_values(["txn_count", "total_volume"], ascending=[False, False]).head(3)
-        picks.append(subset)
-    selected = pd.concat(picks, ignore_index=True).drop_duplicates(subset=["customer_id"])
-    return selected.reset_index(drop=True)
+        persona_frame = base[base["persona_id"] == persona_id].sort_values("interestingness", ascending=False).head(DEMO_CUSTOMER_TARGET // len(PERSONA_CONFIG))
+        selected_frames.append(persona_frame)
+    selected = pd.concat(selected_frames, ignore_index=True)
+    return selected.sort_values(["persona_id", "interestingness"], ascending=[True, False]).reset_index(drop=True)
 
 
-def build_persona_summary(selected_customers: pd.DataFrame) -> list[dict[str, Any]]:
-    personas = []
+def build_persona_profiles(master: pd.DataFrame, selected: pd.DataFrame) -> list[dict[str, Any]]:
+    profiles = []
     for persona_id, config in PERSONA_CONFIG.items():
-        subset = selected_customers[selected_customers["persona_id"] == persona_id]
-        if subset.empty:
+        frame = master[master["persona_id"] == persona_id]
+        if frame.empty:
             continue
-        amount_band = amount_percentiles(subset["median_amount"])
-        personas.append(
+        preferred = (
+            frame["preferred_event_type"].fillna("LOGIN").value_counts(normalize=True).head(4).round(3).to_dict()
+        )
+        profiles.append(
             {
                 "id": persona_id,
                 "label": config["label"],
                 "story": config["story"],
                 "palette": config["palette"],
-                "sampleSize": int(len(subset)),
-                "avgAge": round(float(subset["age"].mean()), 1),
-                "typicalAmountBand": amount_band,
-                "preferredChannels": (
-                    subset[["upi_ratio", "transfer_ratio", "recurring_ratio"]]
-                    .mean()
-                    .round(2)
-                    .rename(index={"upi_ratio": "upi", "transfer_ratio": "transfer", "recurring_ratio": "recurring"})
-                    .to_dict()
-                ),
+                "sampleSize": int((selected["persona_id"] == persona_id).sum()),
+                "avgAge": int(round(frame["age"].mean())),
+                "typicalAmountBand": {
+                    "p50": safe_number(frame["avg_txn_amount"].median()),
+                    "p75": safe_number(frame["avg_txn_amount"].quantile(0.75)),
+                    "p90": safe_number(frame["max_txn_amount"].quantile(0.90)),
+                },
+                "preferredChannels": preferred,
                 "expectedPatterns": {
-                    "salaryMonths": round(float(subset["salary_like_months"].mean()), 1),
-                    "emiMonths": round(float(subset["emi_months"].mean()), 1),
-                    "pensionMonths": round(float(subset["pension_like_months"].mean()), 1),
+                    "recoveryShare": safe_number(frame.filter(like="evt_PASSWORD_RESET").sum().sum() / max(1, frame["event_count"].sum()), 4),
+                    "deviceShiftShare": safe_number(
+                        (frame.filter(like="evt_DEVICE_REGISTRATION").sum().sum() + frame.filter(like="evt_MOBILE_CHANGE").sum().sum()) / max(1, frame["event_count"].sum()),
+                        4,
+                    ),
+                    "beneficiaryShare": safe_number((frame["top_journey_type"] == "BENEFICIARY_ADD").mean(), 4),
                 },
                 "deviceTolerance": config["deviceTolerance"],
                 "recoverySensitivity": config["recoverySensitivity"],
                 "stepUpThreshold": config["stepUpThreshold"],
             }
         )
-    return personas
+    return profiles
 
 
-def build_devices(persona_id: str, idx: int) -> list[dict[str, Any]]:
-    if persona_id == "college-student":
-        return [
-            {"id": f"DEV-{idx}-MOB", "name": "Primary Android", "type": "Mobile", "os": "Android 14", "trust": 91, "status": "Trusted", "lastSeen": "2m ago"},
-            {"id": f"DEV-{idx}-LAP", "name": "Campus Laptop", "type": "Desktop", "os": "Windows 11", "trust": 74, "status": "Known", "lastSeen": "6h ago"},
-            {"id": f"DEV-{idx}-NEW", "name": "Fresh Browser Fingerprint", "type": "Browser", "os": "Chrome", "trust": 32, "status": "New", "lastSeen": "Pending"},
-        ]
-    if persona_id == "pensioner-senior":
-        return [
-            {"id": f"DEV-{idx}-MOB", "name": "Trusted Smartphone", "type": "Mobile", "os": "Android 13", "trust": 95, "status": "Trusted", "lastSeen": "5m ago"},
-            {"id": f"DEV-{idx}-TAB", "name": "Family Tablet", "type": "Tablet", "os": "iPadOS", "trust": 61, "status": "Known", "lastSeen": "3d ago"},
-        ]
-    if persona_id == "small-business-owner":
-        return [
-            {"id": f"DEV-{idx}-POS", "name": "Merchant Tablet", "type": "Tablet", "os": "Android 14", "trust": 90, "status": "Trusted", "lastSeen": "1m ago"},
-            {"id": f"DEV-{idx}-DESK", "name": "Office Desktop", "type": "Desktop", "os": "Windows 11", "trust": 82, "status": "Trusted", "lastSeen": "30m ago"},
-            {"id": f"DEV-{idx}-ALT", "name": "Travel Browser", "type": "Browser", "os": "Chrome", "trust": 49, "status": "Monitored", "lastSeen": "9h ago"},
-        ]
-    return [
-        {"id": f"DEV-{idx}-IPH", "name": "Primary iPhone", "type": "Mobile", "os": "iOS 17", "trust": 93, "status": "Trusted", "lastSeen": "Now"},
-        {"id": f"DEV-{idx}-MAC", "name": "Work Laptop", "type": "Desktop", "os": "macOS 14", "trust": 87, "status": "Trusted", "lastSeen": "2h ago"},
-        {"id": f"DEV-{idx}-NEW", "name": "Unseen Device", "type": "Mobile", "os": "Android 14", "trust": 35, "status": "New", "lastSeen": "Pending"},
-    ]
+def build_customer_profiles(
+    selected: pd.DataFrame,
+    trust_history_map: dict[str, list[dict[str, Any]]],
+    top_devices: pd.DataFrame,
+    top_locations: pd.DataFrame,
+    top_beneficiaries: pd.DataFrame,
+    journeys: pd.DataFrame,
+) -> list[dict[str, Any]]:
+    profiles = []
+    devices_by_customer = {cid: frame for cid, frame in top_devices.groupby("customer_id")}
+    locations_by_customer = {cid: frame for cid, frame in top_locations.groupby("customer_id")}
+    beneficiaries_by_customer = {cid: frame for cid, frame in top_beneficiaries.groupby("customer_id")}
+    journeys_by_customer = {cid: frame for cid, frame in journeys.groupby("customer_id")}
 
+    for _, row in selected.iterrows():
+        customer_id = row["customer_id"]
+        config = PERSONA_CONFIG[row["persona_id"]]
 
-def build_customer_profiles(selected_customers: pd.DataFrame) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    customer_profiles = []
-    account_profiles = []
+        device_rows = devices_by_customer.get(customer_id, pd.DataFrame())
+        location_rows = locations_by_customer.get(customer_id, pd.DataFrame())
+        bene_rows = beneficiaries_by_customer.get(customer_id, pd.DataFrame())
+        journey_rows = journeys_by_customer.get(customer_id, pd.DataFrame())
 
-    for idx, row in selected_customers.reset_index(drop=True).iterrows():
-        persona_id = row["persona_id"]
-        display_name, zone = NAME_BANK[persona_id][idx % len(NAME_BANK[persona_id])]
-        trust_floor = {
-            "college-student": 71,
-            "salaried-professional": 79,
-            "pensioner-senior": 83,
-            "small-business-owner": 74,
-        }[persona_id]
-        trust_score = int(min(96, max(58, trust_floor + (idx % 5) * 3)))
-        recurring = infer_recurring_obligations(row)
-        trust_score = int(
-            min(
-                96,
-                max(
-                    58,
-                    trust_floor
-                    + (idx % 5) * 3
-                    + min(6, row["salary_like_months"])
-                    + min(4, row["pension_like_months"])
-                    - min(7, max(0.0, row["burst_ratio"] - 1.4) * 3),
-                ),
-            )
-        )
+        trust_history = trust_history_map.get(customer_id, synthetic_trust_history(row["trust_score"]))
+
         profile = {
-            "id": f"CUST-TWIN-{idx+1:03d}",
-            "customerId": row["customer_id"],
+            "id": f"TWIN-{customer_id}",
+            "customerId": customer_id,
             "accountId": row["account_id"],
-            "displayName": display_name,
-            "personaId": persona_id,
-            "personaLabel": PERSONA_CONFIG[persona_id]["label"],
-            "zone": zone,
-            "trustScore": trust_score,
-            "riskLevel": "low" if trust_score >= 80 else "medium",
-            "personaReasoning": {
-                "scores": row["persona_scores"],
-                "evidence": row["persona_evidence"],
-            },
+            "displayName": row["full_name"],
+            "personaId": row["persona_id"],
+            "personaLabel": config["label"],
+            "zone": f"{row['home_city']}, {row['home_state']}",
+            "trustScore": int(round(row["trust_score"])),
+            "riskLevel": "low" if row["trust_score"] >= 75 else "medium" if row["trust_score"] >= 55 else "high",
+            "personaReasoning": {"scores": row["persona_scores"], "evidence": row["persona_evidence"]},
             "staticProfile": {
                 "age": int(row["age"]),
-                "relationshipYears": safe_number(row["relationship_years"], 1),
-                "kycCompliant": row["kyc_compliant"],
-                "mobileBanking": row["mobile_banking_flag"],
-                "internetBanking": row["internet_banking_flag"],
-                "creditCardCount": int(row["cc_count"]),
-                "loanCount": int(row["loan_count"]),
-                "ruralBranch": row["rural_branch"],
+                "gender": row["gender"],
+                "occupation": row["occupation"],
+                "incomeBand": row["income_band"],
+                "segment": row["customer_segment"],
+                "riskTier": row["risk_tier"],
+                "relationshipYears": relationship_years(row["customer_since"]),
+                "customerSince": str(row["customer_since"]),
+                "kycCompliant": "Y" if str(row["kyc_level"]).endswith(("2", "3")) else "N",
+                "kycLevel": row["kyc_level"],
+                "accountType": row["account_type"],
+                "accountStatus": row["account_status"],
+                "mobileBanking": "Y" if row["device_count"] > 0 else "N",
+                "internetBanking": "Y" if row["event_count"] >= 4 else "N",
+                "creditCardCount": int(min(2, round(row["avg_txn_amount"] / 250000))),
+                "loanCount": int(min(3, round(row["avg_monthly_balance"] / 750000))),
+                "ruralBranch": "Y" if row["home_city"] not in {"Mumbai", "Delhi", "Bengaluru", "Hyderabad", "Chennai", "Pune", "Ahmedabad", "Kolkata"} else "N",
             },
             "behavioralBaseline": {
-                "txnsObserved": int(row["txn_count"]),
-                "preferredChannel": "upi" if row["upi_ratio"] >= max(row["transfer_ratio"], row["recurring_ratio"]) else ("transfer" if row["transfer_ratio"] >= row["recurring_ratio"] else "recurring"),
-                "medianTxnHour": safe_number(row["median_txn_hour"], 1),
-                "typicalAmountBand": amount_percentiles(pd.Series([row["median_amount"], row["avg_amount"], row["max_amount"] / 3])),
-                "counterpartyDiversity": safe_number(row["counterparty_diversity"]),
-                "burstRatio": safe_number(row["burst_ratio"]),
-                "baselineConfidence": safe_number(min(0.97, 0.54 + row["active_months"] * 0.04 + row["txn_count"] / 300)),
+                "txnsObserved": int(row["event_count"]),
+                "preferredChannel": str(row["preferred_event_type"]).lower(),
+                "medianTxnHour": safe_number(row["median_event_hour"]),
+                "typicalAmountBand": {
+                    "p50": safe_number(row["avg_txn_amount"] * 0.78),
+                    "p75": safe_number(row["avg_txn_amount"]),
+                    "p90": safe_number(max(row["avg_txn_amount"] * 1.35, row["max_txn_amount"])),
+                },
+                "counterpartyDiversity": safe_number(min(1.0, row["unique_beneficiaries"] / max(1, row["beneficiary_txn_count"])), 4),
+                "burstRatio": safe_number(row["burst_ratio"], 4),
+                "baselineConfidence": safe_number(row["behavior_confidence"] / 100, 4),
+                "highRiskEventRate": safe_number(row["high_risk_event_rate"], 4),
+                "nightEventRatio": safe_number(row["night_event_ratio"], 4),
+                "eventWindowDays": int(row["event_window_days"]),
             },
             "financialRhythm": {
-                "salaryLikeMonths": int(row["salary_like_months"]),
-                "pensionLikeMonths": int(row["pension_like_months"]),
-                "emiMonths": int(row["emi_months"]),
-                "recurringObligations": recurring,
+                "salaryLikeMonths": 0,
+                "pensionLikeMonths": 0,
+                "emiMonths": 0,
+                "recurringObligations": synthesize_obligations(row),
                 "creditDebitShape": {
-                    "creditVolume": safe_number(row["total_credit"]),
-                    "debitVolume": safe_number(row["total_debit"]),
-                    "transferRatio": safe_number(row["transfer_ratio"]),
-                    "upiRatio": safe_number(row["upi_ratio"]),
+                    "creditVolume": safe_number(row["avg_txn_amount"] * 1.2),
+                    "debitVolume": safe_number(row["avg_txn_amount"]),
+                    "transferRatio": safe_number(min(1.0, row["unique_beneficiaries"] / max(1, row["event_count"])), 4),
+                    "upiRatio": safe_number(min(1.0, row["device_count"] / max(1, row["event_count"])), 4),
                 },
             },
             "deviceBaseline": {
-                "familiarity": PERSONA_CONFIG[persona_id]["deviceTolerance"],
-                "preferredDevices": [device["name"] for device in build_devices(persona_id, idx)[:2]],
-                "newDeviceTolerance": "strict" if persona_id == "pensioner-senior" else ("adaptive" if persona_id == "college-student" else "guarded"),
+                "familiarity": "high" if row["device_count"] >= 3 else "medium" if row["device_count"] == 2 else "low",
+                "preferredDevices": [str(item) for item in device_rows["device_type"].head(2).tolist()] or [str(row.get("primary_device_type", "Unknown"))],
+                "newDeviceTolerance": config["deviceTolerance"],
+                "deviceCount": int(row["device_count"]),
+                "primaryDeviceId": str(row.get("primary_device_id", "")),
+                "avgTrustScore": safe_number(row["avg_device_trust"]),
+                "trustedDeviceRatio": safe_number(row["trusted_device_ratio"], 4),
+                "rootedDevices": int(row["rooted_devices"]),
+            },
+            "locationBaseline": {
+                "homeCity": row["home_city"],
+                "homeState": row["home_state"],
+                "avgTrustScore": safe_number(row["avg_location_trust"]),
+                "trustedLocations": [
+                    {
+                        "id": item["location_id"],
+                        "name": f"{item['city']}, {item['state']}",
+                        "trust": int(round(item["location_trust_score"])),
+                        "isHome": bool(item["is_home_location"]),
+                        "lastSeen": pd.to_datetime(item["last_seen"]).strftime("%d %b %Y") if pd.notna(item["last_seen"]) else "Unknown",
+                    }
+                    for _, item in location_rows.iterrows()
+                ],
+                "travelTolerance": "high" if row["location_count"] >= 3 else "medium" if row["location_count"] == 2 else "low",
+            },
+            "beneficiaryBaseline": {
+                "uniqueBeneficiaries": int(row["unique_beneficiaries"]),
+                "repeatBeneficiaryRatio": safe_number(row["repeat_beneficiary_ratio"], 4),
+                "topBeneficiaries": [
+                    {
+                        "id": f"{customer_id}-{idx}",
+                        "name": item["nameDest"],
+                        "txnCount": int(item["txn_count"]),
+                        "relationship": "repeat" if int(item["txn_count"]) > 1 else "new",
+                    }
+                    for idx, (_, item) in enumerate(bene_rows.iterrows(), start=1)
+                ],
+            },
+            "journeyBaseline": {
+                "avgJourneyRisk": safe_number(row["avg_journey_risk"]),
+                "topJourneyType": row["top_journey_type"],
+                "riskyJourneyCount": int(row["risky_journey_count"]),
+                "journeyPatterns": [
+                    {
+                        "type": item["journey_type"],
+                        "score": safe_number(item["journey_risk_score"]),
+                        "events": int(item["event_count"]),
+                        "label": item["journey_type"].replace("_", " ").title(),
+                    }
+                    for _, item in journey_rows.sort_values("journey_risk_score", ascending=False).head(3).iterrows()
+                ],
+            },
+            "networkBaseline": {
+                "uniqueBeneficiaries": int(row["network_unique_beneficiaries"]),
+                "txnCount": int(row["network_txn_count"]),
+                "networkRiskScore": safe_number(row["network_risk_score"]),
             },
             "riskToleranceProfile": {
-                "stepUpThreshold": PERSONA_CONFIG[persona_id]["stepUpThreshold"],
-                "recoverySensitivity": PERSONA_CONFIG[persona_id]["recoverySensitivity"],
-                "privacyMode": "consent-first",
+                "stepUpThreshold": config["stepUpThreshold"],
+                "recoverySensitivity": config["recoverySensitivity"],
+                "privacyMode": "consent-aware",
             },
             "explanations": {
-                "normal": f"{display_name} usually uses {('UPI' if row['upi_ratio'] >= 0.35 else 'mixed banking channels')} with median ticket near INR {round(float(row['median_amount']), 0):,.0f}.",
-                "abnormal": f"Device changes, off-hour high-value transfers, rhythm breaks, or onboarding mismatch for {PERSONA_CONFIG[persona_id]['label'].lower()} should elevate risk.",
+                "normal": f"This twin is stable when identity events stay close to {str(row['preferred_event_type']).lower()}, trusted devices, and familiar geography.",
+                "abnormal": "Risk rises when device trust, location trust, beneficiary graph, or recovery sequence diverges from the learned baseline.",
             },
-            "dimensions": [
-                {"subject": "Behavioral", "score": int(min(96, 68 + row["upi_ratio"] * 28 + row["active_months"]))},
-                {"subject": "Device", "score": 92 if persona_id == "pensioner-senior" else 84},
-                {"subject": "Location", "score": 82 if row["rural_branch"] == "N" else 76},
-                {"subject": "Network", "score": int(max(58, 88 - row["counterparty_diversity"] * 32))},
-                {"subject": "Transaction", "score": int(max(54, 90 - row["burst_ratio"] * 8))},
-                {"subject": "Recovery", "score": 79 if row["kyc_compliant"] == "Y" else 61},
+            "dimensions": build_dimension_scores(row),
+            "trustHistory": trust_history,
+            "devices": [
+                {
+                    "id": item["device_id"],
+                    "name": item["device_type"],
+                    "type": item["device_type"],
+                    "os": item["os_type"],
+                    "trust": int(round(item["device_trust_score"])),
+                    "status": item["device_status"],
+                    "lastSeen": pd.to_datetime(item["last_seen_date"]).strftime("%d %b %Y") if pd.notna(item["last_seen_date"]) else "Unknown",
+                    "isPrimary": bool(item["is_primary_device"]),
+                    "rooted": bool(item["is_rooted"]),
+                }
+                for _, item in device_rows.iterrows()
             ],
-            "trustHistory": [
-                {"label": "Baseline", "score": max(60, trust_score - 8)},
-                {"label": "Monthly Rhythm", "score": max(55, trust_score - 3)},
-                {"label": "Device Match", "score": trust_score},
-                {"label": "Current", "score": trust_score},
+            "locations": [
+                {
+                    "id": item["location_id"],
+                    "name": f"{item['city']}, {item['state']}",
+                    "trust": int(round(item["location_trust_score"])),
+                    "isHome": bool(item["is_home_location"]),
+                    "lastSeen": pd.to_datetime(item["last_seen"]).strftime("%d %b %Y") if pd.notna(item["last_seen"]) else "Unknown",
+                }
+                for _, item in location_rows.iterrows()
             ],
-            "devices": build_devices(persona_id, idx),
+            "beneficiaries": [
+                {
+                    "id": f"{customer_id}-bene-{idx}",
+                    "name": item["nameDest"],
+                    "txnCount": int(item["txn_count"]),
+                    "relationship": "repeat" if int(item["txn_count"]) > 1 else "new",
+                }
+                for idx, (_, item) in enumerate(bene_rows.iterrows(), start=1)
+            ],
+            "journeys": [
+                {
+                    "type": item["journey_type"],
+                    "score": safe_number(item["journey_risk_score"]),
+                    "events": int(item["event_count"]),
+                    "label": item["journey_type"].replace("_", " ").title(),
+                }
+                for _, item in journey_rows.sort_values("journey_risk_score", ascending=False).head(3).iterrows()
+            ],
         }
-        customer_profiles.append(profile)
-        account_profiles.append(
+        profiles.append(profile)
+    return profiles
+
+
+def build_account_profiles(selected: pd.DataFrame) -> list[dict[str, Any]]:
+    profiles = []
+    for _, row in selected.iterrows():
+        profiles.append(
             {
                 "accountId": row["account_id"],
                 "customerId": row["customer_id"],
-                "personaId": persona_id,
+                "personaId": row["persona_id"],
                 "accountStatus": row["account_status"],
-                "productFamily": row["product_family"],
-                "avgBalance": safe_number(row["avg_balance"]),
-                "monthlyAvgBalance": safe_number(row["monthly_avg_balance"]),
-                "dailyAvgBalance": safe_number(row["daily_avg_balance"]),
+                "productFamily": row["account_type"],
+                "avgBalance": safe_number(row["avg_monthly_balance"]),
+                "monthlyAvgBalance": safe_number(row["avg_monthly_balance"]),
+                "dailyAvgBalance": safe_number(row["avg_monthly_balance"] / 30),
                 "channelMix": {
-                    "upi": safe_number(row["upi_ratio"]),
-                    "transfer": safe_number(row["transfer_ratio"]),
-                    "recurring": safe_number(row["recurring_ratio"]),
+                    "LOGIN": safe_number(row.get("evt_LOGIN", 0) / max(1, row["event_count"]), 4),
+                    "RECOVERY": safe_number((row.get("evt_PASSWORD_RESET", 0) + row.get("evt_PIN_RESET", 0)) / max(1, row["event_count"]), 4),
+                    "DEVICE": safe_number((row.get("evt_DEVICE_REGISTRATION", 0) + row.get("evt_MOBILE_CHANGE", 0)) / max(1, row["event_count"]), 4),
+                    "PROFILE": safe_number((row.get("evt_EMAIL_CHANGE", 0) + row.get("evt_BIOMETRIC_UPDATE", 0)) / max(1, row["event_count"]), 4),
                 },
-                "counterpartyDiversity": safe_number(row["counterparty_diversity"]),
-                "burstRatio": safe_number(row["burst_ratio"]),
-                "medianDebit": safe_number(row["median_debit"]),
-                "maxDebit": safe_number(row["max_debit"]),
+                "counterpartyDiversity": safe_number(min(1.0, row["unique_beneficiaries"] / max(1, row["beneficiary_txn_count"])), 4),
+                "burstRatio": safe_number(row["burst_ratio"], 4),
+                "medianDebit": safe_number(row["avg_txn_amount"]),
+                "maxDebit": safe_number(row["max_txn_amount"]),
+                "networkRiskScore": safe_number(row["network_risk_score"]),
+                "beneficiaryCount": int(row["unique_beneficiaries"]),
             }
         )
-
-    return customer_profiles, account_profiles
-
-
-def build_risk_events(customer_profiles: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    events = []
-    for idx, profile in enumerate(customer_profiles):
-        persona_id = profile["personaId"]
-        baseline_amount = profile["behavioralBaseline"]["typicalAmountBand"]["p50"] or 1500
-        recurring_types = [item["type"] for item in profile["financialRhythm"]["recurringObligations"]]
-
-        events.append(
-            {
-                "id": f"EVT-{idx+1:03d}-NORM",
-                "customerId": profile["customerId"],
-                "journey": "payment",
-                "title": "Expected daily banking activity",
-                "eventType": "upi_spend",
-                "channel": "UPD",
-                "amount": round(max(120, baseline_amount * 0.9), 2),
-                "hour": 18 if persona_id == "college-student" else 11,
-                "isNewDevice": False,
-                "counterpartySpike": False,
-                "postMobileUpdateDays": 90,
-                "notes": "Transaction matches the customer's baseline timing and amount band.",
-                "expectedOutcome": "allow",
-            }
-        )
-        events.append(
-            {
-                "id": f"EVT-{idx+1:03d}-ANOM",
-                "customerId": profile["customerId"],
-                "journey": "payment",
-                "title": "New device large transfer",
-                "eventType": "large_transfer",
-                "channel": "FTD",
-                "amount": round(max(35000, baseline_amount * 10), 2),
-                "hour": 1 if persona_id != "small-business-owner" else 23,
-                "isNewDevice": True,
-                "counterpartySpike": True,
-                "postMobileUpdateDays": 2,
-                "notes": "Large off-pattern transfer from an unseen device after a recent profile change.",
-                "expectedOutcome": "step_up" if persona_id == "small-business-owner" else "restrict",
-            }
-        )
-        events.append(
-            {
-                "id": f"EVT-{idx+1:03d}-RCV",
-                "customerId": profile["customerId"],
-                "journey": "recovery",
-                "title": "Account recovery challenge",
-                "eventType": "account_recovery",
-                "channel": "service",
-                "amount": 0,
-                "hour": 22,
-                "isNewDevice": True,
-                "counterpartySpike": False,
-                "postMobileUpdateDays": 1,
-                "notes": "Recovery request arrives shortly after mobile update with device mismatch.",
-                "expectedOutcome": "step_up" if persona_id == "college-student" else "restrict",
-            }
-        )
-        events.append(
-            {
-                "id": f"EVT-{idx+1:03d}-ONB",
-                "customerId": profile["customerId"],
-                "journey": "onboarding",
-                "title": "Digital onboarding assessment",
-                "eventType": "onboarding",
-                "channel": "digital_onboarding",
-                "amount": round(max(25000, baseline_amount * 7), 2),
-                "hour": 3,
-                "isNewDevice": True,
-                "counterpartySpike": True,
-                "postMobileUpdateDays": 0,
-                "incomeMismatch": persona_id in {"college-student", "pensioner-senior"},
-                "weakKyc": profile["staticProfile"]["kycCompliant"] != "Y",
-                "recurringGap": "salary" in recurring_types or "pension" in recurring_types,
-                "notes": "Onboarding attempt shows weak proofing and behavior inconsistent with expected persona.",
-                "expectedOutcome": "monitor" if persona_id == "small-business-owner" else "restrict",
-            }
-        )
-    return events
+    return profiles
 
 
-def build_dashboard_summary(sample: pd.DataFrame, customer_profiles: list[dict[str, Any]], risk_events: list[dict[str, Any]]) -> dict[str, Any]:
-    persona_counts = {}
-    for profile in customer_profiles:
-        persona_counts[profile["personaLabel"]] = persona_counts.get(profile["personaLabel"], 0) + 1
+def event_title(event_type: str) -> str:
+    mapping = {
+        "LOGIN": "Returning session check",
+        "LOGOUT": "Routine session closure",
+        "DEVICE_REGISTRATION": "New device registration",
+        "PASSWORD_RESET": "Password reset attempt",
+        "PIN_RESET": "PIN reset attempt",
+        "MOBILE_CHANGE": "Mobile number change",
+        "EMAIL_CHANGE": "Email update request",
+        "BIOMETRIC_UPDATE": "Biometric profile refresh",
+        "BENEFICIARY_ADD": "Beneficiary addition journey",
+        "PAYMENT": "Payment journey checkpoint",
+        "ACCOUNT_RECOVERY": "Account recovery journey",
+    }
+    return mapping.get(event_type, event_type.replace("_", " ").title())
 
+
+def journey_from_event_type(event_type: str) -> str:
+    if event_type in RECOVERY_EVENTS or event_type == "ACCOUNT_RECOVERY":
+        return "recovery"
+    if event_type in {"DEVICE_REGISTRATION", "MOBILE_CHANGE", "EMAIL_CHANGE", "BIOMETRIC_UPDATE", "DEVICE_CHANGE"}:
+        return "device"
+    if event_type == "BENEFICIARY_ADD":
+        return "beneficiary"
+    if event_type == "PAYMENT":
+        return "payment"
+    return "session"
+
+
+def synthesize_event_amount(profile: dict[str, Any], event_type: str, source_risk: str, journey_risk: float) -> float:
+    base = profile["behavioralBaseline"]["typicalAmountBand"]["p75"] or 10000
+    multipliers = {
+        "LOGIN": 0.1,
+        "LOGOUT": 0.05,
+        "DEVICE_REGISTRATION": 1.2,
+        "PASSWORD_RESET": 1.4,
+        "PIN_RESET": 1.2,
+        "MOBILE_CHANGE": 1.55,
+        "EMAIL_CHANGE": 1.1,
+        "BIOMETRIC_UPDATE": 0.9,
+        "BENEFICIARY_ADD": 1.8,
+        "PAYMENT": 1.45,
+        "ACCOUNT_RECOVERY": 1.6,
+    }
+    risk_boost = {"Low": 0.95, "Medium": 1.15, "High": 1.35}.get(source_risk, 1.0)
+    journey_boost = 1 + min(0.55, journey_risk / 180)
+    return safe_number(base * multipliers.get(event_type, 1.0) * risk_boost * journey_boost)
+
+
+def build_risk_events(
+    selected_profiles: list[dict[str, Any]],
+    events: pd.DataFrame,
+    devices: pd.DataFrame,
+    locations: pd.DataFrame,
+    journeys: pd.DataFrame,
+) -> list[dict[str, Any]]:
+    profile_map = {profile["customerId"]: profile for profile in selected_profiles}
+    selected_ids = set(profile_map)
+
+    devices_lookup = devices[["device_id", "customer_id", "first_seen_date", "device_trust_score", "is_primary_device", "is_rooted"]].copy()
+    devices_lookup["first_seen_date"] = pd.to_datetime(devices_lookup["first_seen_date"], errors="coerce")
+    devices_lookup["is_primary_device"] = devices_lookup["is_primary_device"].map(normalize_bool)
+    devices_lookup["is_rooted"] = devices_lookup["is_rooted"].map(normalize_bool)
+
+    locations_lookup = locations[["location_id", "customer_id", "location_trust_score", "is_home_location"]].copy()
+    locations_lookup["is_home_location"] = locations_lookup["is_home_location"].map(normalize_bool)
+
+    scoped_events = events[events["customer_id"].isin(selected_ids)].copy()
+    scoped_events["timestamp"] = pd.to_datetime(scoped_events["timestamp"], errors="coerce")
+    scoped_events = scoped_events.dropna(subset=["timestamp"])
+    scoped_events["hour"] = scoped_events["timestamp"].dt.hour
+    scoped_events = scoped_events.merge(devices_lookup, on=["device_id", "customer_id"], how="left").merge(
+        locations_lookup, on=["location_id", "customer_id"], how="left"
+    )
+
+    mobile_change_dates = (
+        scoped_events[scoped_events["event_type"] == "MOBILE_CHANGE"].groupby("customer_id")["timestamp"].max().to_dict()
+    )
+    top_journeys = (
+        journeys[journeys["customer_id"].isin(selected_ids)]
+        .sort_values(["customer_id", "journey_risk_score"], ascending=[True, False])
+        .drop_duplicates("customer_id")
+    )
+
+    risk_events: list[dict[str, Any]] = []
+    for customer_id, group in scoped_events.groupby("customer_id"):
+        profile = profile_map[customer_id]
+        candidates = []
+        candidate_ids: set[str] = set()
+        ordered = group.sort_values("timestamp", ascending=False)
+
+        for desired in ["LOGIN", "PASSWORD_RESET", "DEVICE_REGISTRATION", "MOBILE_CHANGE"]:
+            match = ordered[ordered["event_type"] == desired]
+            if not match.empty:
+                row = match.iloc[0]
+                event_id = str(row["event_id"])
+                if event_id not in candidate_ids:
+                    candidates.append(row)
+                    candidate_ids.add(event_id)
+
+        if len(candidates) < 3:
+            for _, row in ordered.head(4).iterrows():
+                event_id = str(row["event_id"])
+                if event_id not in candidate_ids:
+                    candidates.append(row)
+                    candidate_ids.add(event_id)
+                if len(candidates) >= 4:
+                    break
+
+        for idx, row in enumerate(candidates[:4], start=1):
+            last_mobile_change = mobile_change_dates.get(customer_id)
+            post_mobile_days = 99
+            if pd.notna(last_mobile_change):
+                post_mobile_days = abs((row["timestamp"] - last_mobile_change).days)
+            journey_score = float(profile["journeyBaseline"]["avgJourneyRisk"])
+            amount = synthesize_event_amount(profile, row["event_type"], row["event_risk"], journey_score)
+            risk_events.append(
+                {
+                    "id": f"{customer_id}-EVT-{idx}",
+                    "customerId": customer_id,
+                    "journey": journey_from_event_type(row["event_type"]),
+                    "title": event_title(row["event_type"]),
+                    "eventType": row["event_type"],
+                    "channel": row["event_type"].lower(),
+                    "amount": amount,
+                    "hour": int(row["hour"]),
+                    "isNewDevice": pd.notna(row["first_seen_date"]) and abs((row["timestamp"] - row["first_seen_date"]).days) <= 14,
+                    "isPrimaryDevice": bool(row.get("is_primary_device", False)),
+                    "isRooted": bool(row.get("is_rooted", False)),
+                    "counterpartySpike": profile["beneficiaryBaseline"]["uniqueBeneficiaries"] >= 3 and row["event_type"] in HIGH_RISK_EVENTS,
+                    "postMobileUpdateDays": int(post_mobile_days if math.isfinite(post_mobile_days) else 99),
+                    "notes": f"{row['event_type'].replace('_', ' ').title()} observed on a device/location context with source label {row['event_risk'].lower()}.",
+                    "expectedOutcome": "step_up" if row["event_risk"] == "High" else "monitor" if row["event_risk"] == "Medium" else "allow",
+                    "sourceRisk": row["event_risk"],
+                    "deviceTrust": int(round(row["device_trust_score"])) if pd.notna(row["device_trust_score"]) else profile["deviceBaseline"]["avgTrustScore"],
+                    "locationTrust": int(round(row["location_trust_score"])) if pd.notna(row["location_trust_score"]) else profile["locationBaseline"]["avgTrustScore"],
+                    "isHomeLocation": bool(row.get("is_home_location", False)),
+                    "journeyRiskScore": safe_number(journey_score),
+                    "trustShift": int(round(profile["trustHistory"][-1]["score"] - profile["trustHistory"][0]["score"])),
+                    "networkRiskScore": safe_number(profile["networkBaseline"]["networkRiskScore"]),
+                    "timestamp": row["timestamp"].isoformat(),
+                }
+            )
+
+        journey_row = top_journeys[top_journeys["customer_id"] == customer_id]
+        if not journey_row.empty:
+            journey = journey_row.iloc[0]
+            journey_type = str(journey["journey_type"])
+            risk_events.append(
+                {
+                    "id": f"{customer_id}-JRN-1",
+                    "customerId": customer_id,
+                    "journey": journey_from_event_type(journey_type),
+                    "title": event_title(journey_type),
+                    "eventType": journey_type,
+                    "channel": "journey_engine",
+                    "amount": synthesize_event_amount(profile, journey_type, "High" if journey["journey_risk_score"] >= 70 else "Medium", journey["journey_risk_score"]),
+                    "hour": int(round(profile["behavioralBaseline"]["medianTxnHour"])),
+                    "isNewDevice": journey_type in {"DEVICE_CHANGE", "ACCOUNT_RECOVERY"},
+                    "isPrimaryDevice": False,
+                    "isRooted": profile["deviceBaseline"]["rootedDevices"] > 0,
+                    "counterpartySpike": journey_type == "BENEFICIARY_ADD" and profile["beneficiaryBaseline"]["uniqueBeneficiaries"] >= 2,
+                    "postMobileUpdateDays": 2 if journey_type in {"ACCOUNT_RECOVERY", "DEVICE_CHANGE"} else 30,
+                    "notes": f"Highest-risk mapped journey is {journey_type.replace('_', ' ').title()} with score {safe_number(journey['journey_risk_score'])}.",
+                    "expectedOutcome": "restrict" if journey["journey_risk_score"] >= 80 else "step_up" if journey["journey_risk_score"] >= 55 else "monitor",
+                    "sourceRisk": "High" if journey["journey_risk_score"] >= 80 else "Medium",
+                    "deviceTrust": int(round(profile["deviceBaseline"]["avgTrustScore"])),
+                    "locationTrust": int(round(profile["locationBaseline"]["avgTrustScore"])),
+                    "isHomeLocation": True,
+                    "journeyRiskScore": safe_number(journey["journey_risk_score"]),
+                    "trustShift": int(round(profile["trustHistory"][-1]["score"] - profile["trustHistory"][0]["score"])),
+                    "networkRiskScore": safe_number(profile["networkBaseline"]["networkRiskScore"]),
+                    "timestamp": pd.to_datetime(journey["journey_end"]).isoformat() if pd.notna(journey["journey_end"]) else "",
+                }
+            )
+
+    return risk_events
+
+
+def build_dashboard_summary(
+    customers: pd.DataFrame,
+    accounts: pd.DataFrame,
+    devices: pd.DataFrame,
+    locations: pd.DataFrame,
+    beneficiaries: pd.DataFrame,
+    events: pd.DataFrame,
+    journeys: pd.DataFrame,
+    trust_history: pd.DataFrame,
+    personas: list[dict[str, Any]],
+    selected_profiles: list[dict[str, Any]],
+) -> dict[str, Any]:
+    persona_counts = {persona["label"]: int(sum(profile["personaId"] == persona["id"] for profile in selected_profiles)) for persona in personas}
+    journey_counts = journeys["journey_type"].value_counts().head(5).to_dict()
+    event_dates = pd.to_datetime(events["timestamp"], errors="coerce").dropna()
     return {
         "sample": {
-            "transactions": int(len(sample)),
-            "accountsRepresented": int(sample["account_id"].nunique()),
-            "channelsObserved": int(sample["channel"].nunique()),
+            "transactions": int(len(events)),
+            "accountsRepresented": int(accounts["account_id"].nunique()),
+            "channelsObserved": int(events["event_type"].nunique()),
+            "customers": int(customers["customer_id"].nunique()),
+            "accounts": int(accounts["account_id"].nunique()),
+            "devices": int(devices["device_id"].nunique()),
+            "locations": int(locations["location_id"].nunique()),
+            "beneficiaries": int(beneficiaries["nameDest"].nunique()),
+            "events": int(len(events)),
+            "journeys": int(len(journeys)),
+            "trustSeries": int(len(trust_history)),
+            "filesUsed": 10,
             "dateRange": {
-                "start": sample["transaction_timestamp"].min().isoformat(),
-                "end": sample["transaction_timestamp"].max().isoformat(),
+                "start": event_dates.min().date().isoformat(),
+                "end": event_dates.max().date().isoformat(),
             },
         },
         "personaCounts": persona_counts,
-        "journeys": {
-            "payment": sum(1 for event in risk_events if event["journey"] == "payment"),
-            "recovery": sum(1 for event in risk_events if event["journey"] == "recovery"),
-            "onboarding": sum(1 for event in risk_events if event["journey"] == "onboarding"),
-        },
+        "journeys": journey_counts,
         "headlineMetrics": [
-            {"label": "Transactions modeled", "value": f"{len(sample):,}"},
-            {"label": "Digital twins ready", "value": str(len(customer_profiles))},
-            {"label": "Recurring obligations traced", "value": f"{sum(len(profile['financialRhythm']['recurringObligations']) for profile in customer_profiles)}"},
-            {"label": "Risk events staged", "value": str(len(risk_events))},
+            {"label": "Identity events linked", "value": f"{len(events):,}"},
+            {"label": "Customers modeled", "value": f"{customers['customer_id'].nunique():,}"},
+            {"label": "Known devices stitched", "value": f"{devices['device_id'].nunique():,}"},
+            {"label": "Trust records reused", "value": f"{len(trust_history):,}"},
         ],
     }
 
 
-def dump_json(name: str, payload: Any) -> None:
-    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
-    with (OUTPUT_ROOT / name).open("w", encoding="utf-8") as file:
-        json.dump(sanitize_for_json(payload), file, indent=2, allow_nan=False)
-
-
 def main() -> None:
-    sample = create_transaction_sample()
-    account_master, customer_master = build_customer_metrics(sample)
-    selected_customers = select_demo_customers(customer_master)
-    personas = build_persona_summary(selected_customers)
-    customer_profiles, account_profiles = build_customer_profiles(selected_customers)
-    risk_events = build_risk_events(customer_profiles)
-    dashboard_summary = build_dashboard_summary(sample, customer_profiles, risk_events)
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
 
-    dump_json("personas.json", personas)
-    dump_json("customer_profiles.json", customer_profiles)
-    dump_json("account_profiles.json", account_profiles)
-    dump_json("risk_events.json", risk_events)
-    dump_json("dashboard_summary.json", dashboard_summary)
+    customers = pd.read_csv(DATA_ROOT / "customer_master.csv")
+    accounts = pd.read_csv(DATA_ROOT / "account_master.csv")
+    devices = pd.read_csv(DATA_ROOT / "device_registry.csv")
+    locations = pd.read_csv(DATA_ROOT / "location_registry.csv")
+    beneficiaries = pd.read_csv(DATA_ROOT / "beneficiary_registry.csv")
+    events = pd.read_csv(DATA_ROOT / "identity_events.csv")
+    journeys = pd.read_csv(DATA_ROOT / "customer_journeys.csv")
+    twin_features = pd.read_csv(DATA_ROOT / "digital_twin_features.csv")
+    network = pd.read_csv(DATA_ROOT / "network_features.csv").rename(
+        columns={"unique_beneficiaries": "network_unique_beneficiaries", "txn_count": "network_txn_count"}
+    )
+    trust_history = pd.read_csv(DATA_ROOT / "trust_history.csv")
 
-    manifest = {
-        "datasetRoot": str(DATA_ROOT),
-        "sampleSize": TARGET_SAMPLE,
-        "customersSelected": len(customer_profiles),
-        "accountsSelected": len(account_profiles),
-        "eventsGenerated": len(risk_events),
+    device_agg, top_devices = build_device_agg(devices)
+    location_agg, top_locations = build_location_agg(locations)
+    beneficiary_agg, top_beneficiaries = build_beneficiary_agg(beneficiaries)
+    event_agg = build_event_agg(events)
+    journey_agg = build_journey_agg(journeys)
+    trust_agg, trust_history_map = build_trust_lookup(trust_history)
+
+    master = (
+        customers.merge(accounts, on=["account_id", "customer_id"], how="left", suffixes=("", "_acct"))
+        .merge(twin_features, on="customer_id", how="left")
+        .merge(device_agg, on="customer_id", how="left")
+        .merge(location_agg, on="customer_id", how="left")
+        .merge(beneficiary_agg, on=["customer_id", "account_id"], how="left")
+        .merge(event_agg, on="customer_id", how="left")
+        .merge(journey_agg, on="customer_id", how="left")
+        .merge(network, on="account_id", how="left")
+        .merge(trust_agg, on="customer_id", how="left")
+    )
+    master = master.fillna(
+        {
+            "avg_txn_amount": 0,
+            "max_txn_amount": 0,
+            "total_fraud_txns": 0,
+            "txn_count": 0,
+            "behavior_confidence": 60,
+            "device_count": 0,
+            "avg_device_trust": 0,
+            "trusted_device_ratio": 0,
+            "rooted_devices": 0,
+            "location_count": 0,
+            "avg_location_trust": 0,
+            "trusted_location_ratio": 0,
+            "beneficiary_rows": 0,
+            "unique_beneficiaries": 0,
+            "repeat_beneficiary_ratio": 0,
+            "beneficiary_txn_count": 0,
+            "event_count": 0,
+            "median_event_hour": 10,
+            "high_risk_event_rate": 0,
+            "medium_risk_event_rate": 0,
+            "night_event_ratio": 0,
+            "event_window_days": 1,
+            "burst_ratio": 0,
+            "journey_count": 0,
+            "avg_journey_risk": 0,
+            "max_journey_risk": 0,
+            "risky_journey_count": 0,
+            "avg_journey_events": 0,
+            "network_unique_beneficiaries": 0,
+            "network_txn_count": 0,
+            "network_risk_score": 0,
+            "current_trust": 0,
+            "trust_points": 0,
+        }
+    )
+
+    persona_scores = master.apply(score_persona, axis=1)
+    master["persona_id"] = persona_scores.map(lambda item: item[0])
+    master["persona_scores"] = persona_scores.map(lambda item: item[1])
+    master["persona_evidence"] = persona_scores.map(lambda item: item[2])
+    master["trust_score"] = master.apply(derive_trust_score, axis=1)
+
+    selected = choose_demo_customers(master)
+    personas = build_persona_profiles(master, selected)
+    customer_profiles = build_customer_profiles(selected, trust_history_map, top_devices, top_locations, top_beneficiaries, journeys)
+    account_profiles = build_account_profiles(selected)
+    risk_events = build_risk_events(customer_profiles, events, devices, locations, journeys)
+    dashboard_summary = build_dashboard_summary(customers, accounts, devices, locations, beneficiaries, events, journeys, trust_history, personas, customer_profiles)
+
+    outputs = {
+        "personas.json": personas,
+        "customer_profiles.json": customer_profiles,
+        "account_profiles.json": account_profiles,
+        "risk_events.json": risk_events,
+        "dashboard_summary.json": dashboard_summary,
+        "manifest.json": {
+            "generatedAt": pd.Timestamp.utcnow().isoformat(),
+            "source": "full identity trust corpus",
+            "filesUsed": [
+                "customer_master.csv",
+                "account_master.csv",
+                "device_registry.csv",
+                "location_registry.csv",
+                "beneficiary_registry.csv",
+                "identity_events.csv",
+                "customer_journeys.csv",
+                "digital_twin_features.csv",
+                "network_features.csv",
+                "trust_history.csv",
+            ],
+            "customersAvailable": CUSTOMER_COUNT,
+            "demoCustomers": len(customer_profiles),
+            "riskEventsGenerated": len(risk_events),
+        },
     }
-    dump_json("manifest.json", manifest)
 
-    print(json.dumps(manifest, indent=2))
+    for name, payload in outputs.items():
+        with (OUTPUT_ROOT / name).open("w", encoding="utf-8") as handle:
+            json.dump(sanitize_for_json(payload), handle, indent=2, ensure_ascii=True, allow_nan=False)
+            handle.write("\n")
+
+    print(json.dumps(outputs["manifest.json"], indent=2))
 
 
 if __name__ == "__main__":

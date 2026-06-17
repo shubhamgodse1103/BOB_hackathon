@@ -1,149 +1,154 @@
-import { Brain, Activity, Lock, Fingerprint, Shield, Cloud, Database, Cpu, Network } from "lucide-react";
+import { Activity, BarChart3, Database, MonitorSmartphone, Radar, Shield, Workflow } from "lucide-react";
 
-const techStack = [
+const implementationStack = [
   {
-    category: "AI / Machine Learning",
-    icon: Brain,
-    color: "#7c3aed",
-    items: [
-      { name: "XGBoost", desc: "Gradient boosted tree ensemble for tabular fraud features" },
-      { name: "PyTorch", desc: "Deep learning for sequence modeling and behavioral patterns" },
-      { name: "Apache Flink", desc: "Stateful streaming compute for real-time feature engineering" },
-      { name: "MLflow", desc: "Model registry, versioning, and experiment tracking" },
-      { name: "ONNX Runtime", desc: "Cross-platform model serving at sub-millisecond latency" },
-    ],
-  },
-  {
-    category: "Behavioral Analytics",
-    icon: Activity,
+    category: "Frontend Application",
+    icon: MonitorSmartphone,
     color: "#00d4ff",
     items: [
-      { name: "Keystroke Dynamics SDK", desc: "Browser JS + mobile SDK for typing pattern capture" },
-      { name: "WebGL Fingerprinting", desc: "GPU-based canvas rendering for device identification" },
-      { name: "Session Recording Engine", desc: "Mouse movement, scroll, and click entropy analysis" },
-      { name: "Sequence Modeling", desc: "LSTM-based navigation graph analysis" },
-      { name: "Anomaly Detection", desc: "Isolation Forest + Autoencoder hybrid approach" },
+      { name: "React 18", desc: "Interactive single-page product shell for dashboard, simulator, and story pages." },
+      { name: "TypeScript", desc: "Typed contracts for customer twins, risk signals, rules, and investigation layers." },
+      { name: "Vite 6", desc: "Fast local development and production build pipeline for the demo app." },
     ],
   },
   {
-    category: "Zero Trust Security",
-    icon: Lock,
-    color: "#ff4757",
-    items: [
-      { name: "SPIFFE / SPIRE", desc: "Workload identity and attestation for service mesh" },
-      { name: "Open Policy Agent", desc: "Policy-as-code for fine-grained access control" },
-      { name: "mTLS Everywhere", desc: "Mutual TLS authentication across all service boundaries" },
-      { name: "Envoy Proxy", desc: "L7 proxy with identity-aware policy enforcement" },
-      { name: "Vault (HashiCorp)", desc: "Secrets management and dynamic credential rotation" },
-    ],
-  },
-  {
-    category: "Device Fingerprinting",
-    icon: Fingerprint,
-    color: "#ff6b35",
-    items: [
-      { name: "FingerprintJS Pro", desc: "200+ browser signals with 99.5% accuracy" },
-      { name: "iOS / Android SDK", desc: "Native mobile device attestation with hardware keys" },
-      { name: "Bot Detection", desc: "Headless browser, automation, and CAPTCHA bypass detection" },
-      { name: "Network Intelligence", desc: "VPN, proxy, Tor, datacenter IP detection" },
-      { name: "Risk Scoring API", desc: "Real-time device trust score via REST + gRPC" },
-    ],
-  },
-  {
-    category: "Privacy Layer",
-    icon: Shield,
+    category: "UI & Visualization",
+    icon: BarChart3,
     color: "#00ff88",
     items: [
-      { name: "Differential Privacy", desc: "Laplace mechanism noise injection on behavioral features" },
-      { name: "Federated Learning", desc: "On-device model training without raw data egress" },
-      { name: "Secure Enclaves", desc: "Intel SGX / AWS Nitro for confidential computation" },
-      { name: "Data Minimization", desc: "Automated PII stripping with feature-only storage" },
-      { name: "GDPR Automation", desc: "Right-to-erasure with model data purging pipelines" },
+      { name: "Tailwind CSS 4", desc: "Custom cyber-grid styling, responsive layouts, and design tokens." },
+      { name: "Recharts", desc: "Used for the dashboard visual layers, trust trends, and investigation charts." },
+      { name: "Lucide Icons", desc: "Consistent icon system across navigation, architecture, and analysis cards." },
     ],
   },
   {
-    category: "Cloud Scalability",
-    icon: Cloud,
-    color: "#0088ff",
+    category: "Data Engineering",
+    icon: Database,
+    color: "#ffb347",
     items: [
-      { name: "Kubernetes (EKS/GKE)", desc: "Container orchestration with auto-scaling to 1M+ TPS" },
-      { name: "Apache Kafka", desc: "Event streaming backbone — 99.99% durability SLA" },
-      { name: "Redis Cluster", desc: "Sub-1ms feature store with multi-region replication" },
-      { name: "Cassandra", desc: "Time-series behavioral history at petabyte scale" },
-      { name: "Multi-Cloud", desc: "Active-active deployment across AWS, GCP, and Azure" },
+      { name: "Python Pipeline", desc: "Local generator converts raw CSV sources into compact demo-ready JSON outputs." },
+      { name: "Pandas + NumPy", desc: "Profile derivation, persona mapping, aggregation, and synthetic feature shaping." },
+      { name: "CSV -> JSON Layer", desc: "Builds app-consumable fixtures instead of loading large raw files in the UI." },
+    ],
+  },
+  {
+    category: "Detection Runtime",
+    icon: Workflow,
+    color: "#8f7cff",
+    items: [
+      { name: "Context Builder", desc: "Enriches each event with customer, device, journey, trust, and network context." },
+      { name: "Signal Extractor", desc: "Produces reusable device, behavior, transit, flow, and identity signals." },
+      { name: "Rule + Decision Engine", desc: "Evaluates deterministic rules and returns explainable actions." },
+    ],
+  },
+  {
+    category: "Mule & Twin Intelligence",
+    icon: Radar,
+    color: "#ff6b6b",
+    items: [
+      { name: "Flow Tracker", desc: "Builds money-trail entities and path summaries for investigation views." },
+      { name: "Layered Risk Model", desc: "Screening, transit, flow, identity, network, and aggregation layers." },
+      { name: "Digital Twin Baselines", desc: "Persona-aware behavioral ranges, rhythm patterns, and trust posture." },
+    ],
+  },
+  {
+    category: "Demo Delivery Model",
+    icon: Shield,
+    color: "#4ecdc4",
+    items: [
+      { name: "Generated JSON Fixtures", desc: "Serves realistic demo data directly inside the frontend runtime." },
+      { name: "Local Simulation Loop", desc: "Transaction simulator pushes events into the scoring pipeline instantly." },
+      { name: "Explainable Outputs", desc: "Every action includes layer scores, triggers, and investigation reasoning." },
     ],
   },
 ];
 
-const integrations = [
-  "Core Banking Systems", "Mobile Banking Apps", "Open Banking APIs",
-  "SIEM Platforms", "Identity Providers (OIDC/SAML)", "Card Processing Networks",
-  "Fraud Management Tools", "SOAR Platforms", "Risk Engines",
-  "AML Systems", "KYC Providers", "HSM / Key Management",
+const dataSources = [
+  "customer_master",
+  "account_master",
+  "device_registry",
+  "location_registry",
+  "beneficiary_registry",
+  "identity_events",
+  "customer_journeys",
+  "digital_twin_features",
+  "network_features",
+  "trust_history",
 ];
 
-const compliance = [
-  { name: "GDPR", desc: "Art. 25 Privacy by Design" },
-  { name: "PSD2 / RTS SCA", desc: "Strong Customer Authentication" },
-  { name: "DORA", desc: "Digital Operational Resilience" },
-  { name: "Basel IV", desc: "Operational Risk Framework" },
-  { name: "SOC 2 Type II", desc: "Security & Availability" },
-  { name: "ISO 27001", desc: "Information Security Mgmt" },
-  { name: "FIPS 140-2", desc: "Cryptographic Module Standard" },
-  { name: "PCI DSS v4", desc: "Payment Card Data Security" },
+const runtimeNotes = [
+  {
+    title: "Current Runtime",
+    value: "Local demo engine",
+    desc: "The app currently runs on generated JSON and in-app scoring logic, not a live bank feed.",
+  },
+  {
+    title: "Scoring Style",
+    value: "Explainable rules",
+    desc: "Signals and rules are deterministic so the dashboard can clearly show why something was flagged.",
+  },
+  {
+    title: "Money Flow Support",
+    value: "Derived + tracked",
+    desc: "Transit and path logic use the available synthetic ecosystem and tracked flow entities in the current build.",
+  },
+  {
+    title: "Upgrade Path",
+    value: "Realtime-ready architecture",
+    desc: "The same pipeline can later sit behind APIs, streams, or a core banking event bus.",
+  },
 ];
 
 export function TechnologyPage() {
   return (
     <div className="relative min-h-screen cyber-grid pt-24 pb-20 px-6">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <div className="text-center mb-16">
-          <div className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "#00d4ff" }}>TECHNOLOGY STACK</div>
+          <div className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: "#00d4ff" }}>
+            IMPLEMENTED TECHNOLOGY STACK
+          </div>
           <h2 style={{ color: "#e8f4fd" }}>
-            Enterprise-Grade <span className="gradient-text">Infrastructure</span>
+            Built As A <span className="gradient-text">Digital Twin Investigation Platform</span>
           </h2>
-          <p className="mt-4 text-lg max-w-2xl mx-auto" style={{ color: "#8db0c8" }}>
-            Built on battle-tested open-source foundations with proprietary AI layers for banking-grade performance.
+          <p className="mt-4 text-lg max-w-3xl mx-auto" style={{ color: "#8db0c8" }}>
+            This screen reflects the stack we are actually using today: a React and Vite product shell, a Python
+            derived-data pipeline, and an explainable layered detection engine for money flow and identity trust.
           </p>
         </div>
 
-        {/* Tech stack grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-          {techStack.map((tech) => {
-            const Icon = tech.icon;
+          {implementationStack.map((section) => {
+            const Icon = section.icon;
+
             return (
               <div
-                key={tech.category}
-                className="rounded-2xl p-6 group transition-all duration-300"
+                key={section.category}
+                className="rounded-2xl p-6 transition-all duration-300"
                 style={{
-                  background: "rgba(10, 22, 40, 0.6)",
-                  border: "1px solid rgba(0,212,255,0.1)",
+                  background: "rgba(10, 22, 40, 0.7)",
+                  border: "1px solid rgba(0,212,255,0.12)",
                   backdropFilter: "blur(12px)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = `${tech.color}35`;
-                  (e.currentTarget as HTMLDivElement).style.background = "rgba(10, 22, 40, 0.85)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(0,212,255,0.1)";
-                  (e.currentTarget as HTMLDivElement).style.background = "rgba(10, 22, 40, 0.6)";
                 }}
               >
                 <div className="flex items-center gap-3 mb-5">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ background: `${tech.color}15`, border: `1px solid ${tech.color}25` }}
+                    style={{ background: `${section.color}18`, border: `1px solid ${section.color}30` }}
                   >
-                    <Icon className="w-5 h-5" style={{ color: tech.color }} />
+                    <Icon className="w-5 h-5" style={{ color: section.color }} />
                   </div>
-                  <h3 style={{ color: "#e8f4fd", fontSize: "1rem" }}>{tech.category}</h3>
+                  <h3 style={{ color: "#e8f4fd", fontSize: "1rem" }}>{section.category}</h3>
                 </div>
+
                 <div className="space-y-3">
-                  {tech.items.map((item) => (
-                    <div key={item.name} className="flex flex-col gap-0.5">
-                      <span className="text-sm font-semibold" style={{ color: tech.color }}>{item.name}</span>
-                      <span className="text-xs" style={{ color: "#6b9ab8" }}>{item.desc}</span>
+                  {section.items.map((item) => (
+                    <div key={item.name} className="rounded-xl p-3" style={{ background: "rgba(255,255,255,0.02)" }}>
+                      <div className="text-sm font-semibold mb-1" style={{ color: section.color }}>
+                        {item.name}
+                      </div>
+                      <div className="text-xs leading-5" style={{ color: "#7ea3bd" }}>
+                        {item.desc}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -152,77 +157,146 @@ export function TechnologyPage() {
           })}
         </div>
 
-        {/* Integrations */}
         <div className="mb-16">
-          <div className="text-center mb-8">
-            <h3 style={{ color: "#e8f4fd" }}>
-              Native <span className="gradient-text">Integrations</span>
-            </h3>
-            <p className="text-sm mt-2" style={{ color: "#8db0c8" }}>Pre-built connectors for the entire banking technology ecosystem</p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3">
-            {integrations.map((int) => (
+          <div
+            className="rounded-3xl p-8"
+            style={{ background: "rgba(10, 22, 40, 0.72)", border: "1px solid rgba(0,212,255,0.14)" }}
+          >
+            <div className="flex items-center gap-3 mb-6">
               <div
-                key={int}
-                className="px-5 py-2.5 rounded-full text-sm transition-all duration-200"
-                style={{
-                  background: "rgba(0,212,255,0.06)",
-                  border: "1px solid rgba(0,212,255,0.15)",
-                  color: "#c8e6f0",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.background = "rgba(0,212,255,0.12)";
-                  (e.currentTarget as HTMLDivElement).style.color = "#00d4ff";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.background = "rgba(0,212,255,0.06)";
-                  (e.currentTarget as HTMLDivElement).style.color = "#c8e6f0";
-                }}
+                className="w-11 h-11 rounded-2xl flex items-center justify-center"
+                style={{ background: "rgba(0,212,255,0.14)", border: "1px solid rgba(0,212,255,0.2)" }}
               >
-                {int}
+                <Database className="w-5 h-5" style={{ color: "#00d4ff" }} />
+              </div>
+              <div>
+                <h3 style={{ color: "#e8f4fd" }}>Data Foundation</h3>
+                <p className="text-sm" style={{ color: "#8db0c8" }}>
+                  The digital twin is generated from ten linked synthetic banking datasets.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3 mb-6">
+              {dataSources.map((source) => (
+                <div
+                  key={source}
+                  className="px-4 py-2 rounded-full text-sm font-mono"
+                  style={{
+                    background: "rgba(0,212,255,0.06)",
+                    border: "1px solid rgba(0,212,255,0.15)",
+                    color: "#c8e6f0",
+                  }}
+                >
+                  {source}
+                </div>
+              ))}
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-4">
+              {[
+                { label: "Raw sources", value: "10" },
+                { label: "Generated outputs", value: "6+" },
+                { label: "Primary delivery", value: "JSON fixtures" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl p-4"
+                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}
+                >
+                  <div className="text-2xl font-bold gradient-text">{stat.value}</div>
+                  <div className="text-xs mt-1 uppercase tracking-[0.16em]" style={{ color: "#6b9ab8" }}>
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="rounded-3xl p-8 mb-16"
+          style={{ background: "rgba(10, 22, 40, 0.75)", border: "1px solid rgba(255,179,71,0.15)" }}
+        >
+          <div className="text-center mb-8">
+            <div className="text-xs font-mono uppercase tracking-widest mb-3" style={{ color: "#ffb347" }}>
+              Runtime Characteristics
+            </div>
+            <h3 style={{ color: "#e8f4fd" }}>
+              What The <span className="gradient-text">Current Build</span> Actually Does
+            </h3>
+          </div>
+
+          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+            {runtimeNotes.map((note) => (
+              <div
+                key={note.title}
+                className="rounded-2xl p-5"
+                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)" }}
+              >
+                <div className="text-xs uppercase tracking-[0.16em] mb-2" style={{ color: "#6b9ab8" }}>
+                  {note.title}
+                </div>
+                <div className="text-lg font-semibold mb-2" style={{ color: "#ffb347" }}>
+                  {note.value}
+                </div>
+                <div className="text-sm leading-6" style={{ color: "#8db0c8" }}>
+                  {note.desc}
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Compliance */}
-        <div
-          className="rounded-3xl p-8"
-          style={{ background: "rgba(10, 22, 40, 0.7)", border: "1px solid rgba(0,212,255,0.15)", backdropFilter: "blur(20px)" }}
-        >
-          <div className="text-center mb-8">
-            <h3 style={{ color: "#e8f4fd" }}>
-              Regulatory <span className="gradient-text">Compliance</span>
-            </h3>
-            <p className="text-sm mt-2" style={{ color: "#8db0c8" }}>Certified and aligned with global banking regulatory frameworks</p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {compliance.map((c) => (
-              <div
-                key={c.name}
-                className="p-5 rounded-xl text-center"
-                style={{ background: "rgba(0, 255, 136, 0.04)", border: "1px solid rgba(0, 255, 136, 0.12)" }}
-              >
-                <div className="text-sm font-bold mb-1" style={{ color: "#00ff88" }}>{c.name}</div>
-                <div className="text-xs" style={{ color: "#6b9ab8" }}>{c.desc}</div>
-              </div>
-            ))}
-          </div>
+        <div className="grid lg:grid-cols-3 gap-6">
+          {[
+            {
+              title: "Development Stack",
+              icon: Activity,
+              color: "#00d4ff",
+              lines: ["`npm run dev` for local runtime", "`npm run build` for production bundle", "`npm run generate:data` for dataset refresh"],
+            },
+            {
+              title: "Scoring Philosophy",
+              icon: Shield,
+              color: "#00ff88",
+              lines: ["Context first", "Signals second", "Rules and layers after enrichment"],
+            },
+            {
+              title: "Investigation Focus",
+              icon: Workflow,
+              color: "#ff6b6b",
+              lines: ["Money flow follows the account trail", "Identity trust explains the movement", "Dashboard surfaces the final decision"],
+            },
+          ].map((panel) => {
+            const Icon = panel.icon;
 
-          {/* SLA row */}
-          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 pt-8" style={{ borderTop: "1px solid rgba(0,212,255,0.08)" }}>
-            {[
-              { val: "99.99%", label: "Availability SLA" },
-              { val: "< 2ms", label: "p99 Scoring Latency" },
-              { val: "1M+", label: "Events per Second" },
-              { val: "0 RTO", label: "Zero Downtime Deploy" },
-            ].map((sla) => (
-              <div key={sla.label} className="text-center">
-                <div className="text-2xl font-bold gradient-text">{sla.val}</div>
-                <div className="text-xs mt-1" style={{ color: "#6b9ab8" }}>{sla.label}</div>
+            return (
+              <div
+                key={panel.title}
+                className="rounded-2xl p-6"
+                style={{ background: "rgba(10, 22, 40, 0.68)", border: "1px solid rgba(0,212,255,0.1)" }}
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center"
+                    style={{ background: `${panel.color}16`, border: `1px solid ${panel.color}26` }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: panel.color }} />
+                  </div>
+                  <h3 style={{ color: "#e8f4fd", fontSize: "1rem" }}>{panel.title}</h3>
+                </div>
+
+                <div className="space-y-3">
+                  {panel.lines.map((line) => (
+                    <div key={line} className="text-sm leading-6" style={{ color: "#8db0c8" }}>
+                      {line}
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>
